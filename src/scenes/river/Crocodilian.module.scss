@@ -1,0 +1,423 @@
+.scene {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    100deg,
+    transparent calc(var(--chapter-wipe-x, 120%) - 18%),
+    #000 calc(var(--chapter-wipe-x, 120%) + 18%)
+  );
+  mask-image: linear-gradient(
+    100deg,
+    transparent calc(var(--chapter-wipe-x, 120%) - 18%),
+    #000 calc(var(--chapter-wipe-x, 120%) + 18%)
+  );
+  pointer-events: none;
+}
+.viewport {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #26382d;
+}
+.world {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(
+      var(--croc-handoff-pan, 0px),
+      var(--croc-camera-y, 0px),
+      0
+    )
+    scale(var(--croc-camera-scale, 1.05));
+  transform-origin: 50% 62%;
+  pointer-events: none;
+}
+.riverGroup,
+.scroll,
+.pointer,
+.idle,
+.canopy {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.scroll {
+  transform: translate3d(
+    var(--river-scroll-x, 0px),
+    var(--river-scroll-y, 0px),
+    0
+  );
+}
+.pointer {
+  transform: translate3d(
+    var(--river-pointer-x, 0px),
+    var(--river-pointer-y, 0px),
+    0
+  );
+}
+.idle {
+  transform: translate3d(var(--river-idle-x, 0px), var(--river-idle-y, 0px), 0);
+}
+.riverGroup {
+  z-index: 1;
+}
+.base,
+.surface,
+.jaws,
+.atmosphere,
+.waterCanvas,
+.droplets {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.base {
+  z-index: 1;
+}
+.atmosphere {
+  z-index: 2;
+  overflow: hidden;
+}
+.surface {
+  z-index: 12;
+}
+.jaws {
+  z-index: 13;
+  visibility: hidden;
+}
+.scene[data-croc-shot="jaws"] .surface {
+  visibility: hidden;
+}
+.scene[data-croc-shot="jaws"] .jaws {
+  visibility: visible;
+}
+.baseFrame,
+.surfaceFrame,
+.jawsFrame {
+  position: absolute;
+  left: 50%;
+  width: max(100%, 177.68svh);
+  aspect-ratio: 1672 / 941;
+}
+.baseFrame {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.surfaceFrame {
+  width: min(100%, 112svh);
+  aspect-ratio: 1916 / 821;
+  top: 62.1%;
+  transform: translate(-50%, -78%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0 77.3%,
+    transparent 78.3%
+  );
+  mask-image: linear-gradient(to bottom, #000 0 77.3%, transparent 78.3%);
+}
+.jawsFrame {
+  aspect-ratio: 1774 / 887;
+  top: 76.5%;
+  transform: translate(-50%, -80%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 79%, transparent 80%);
+  mask-image: linear-gradient(to bottom, #000 0 79%, transparent 80%);
+}
+.baseFrame > img,
+.surfaceFrame > img,
+.jawsFrame > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.surfaceImage {
+  transform: translateY(var(--croc-lift, 38.3%));
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse 6.3% 10% at 29% 42%,
+      rgba(0, 0, 0, var(--croc-eye-alpha, 0)) 70%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 6.3% 10% at 62% 42%,
+      rgba(0, 0, 0, var(--croc-eye-alpha, 0)) 70%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 22% 11% at 46% 46%,
+      rgba(0, 0, 0, var(--croc-bridge-alpha, 0)) 70%,
+      transparent 100%
+    ),
+    linear-gradient(
+      rgba(0, 0, 0, var(--croc-full-alpha, 0)),
+      rgba(0, 0, 0, var(--croc-full-alpha, 0))
+    );
+  mask-image:
+    radial-gradient(
+      ellipse 6.3% 10% at 29% 42%,
+      rgba(0, 0, 0, var(--croc-eye-alpha, 0)) 70%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 6.3% 10% at 62% 42%,
+      rgba(0, 0, 0, var(--croc-eye-alpha, 0)) 70%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 22% 11% at 46% 46%,
+      rgba(0, 0, 0, var(--croc-bridge-alpha, 0)) 70%,
+      transparent 100%
+    ),
+    linear-gradient(
+      rgba(0, 0, 0, var(--croc-full-alpha, 0)),
+      rgba(0, 0, 0, var(--croc-full-alpha, 0))
+    );
+}
+.registration {
+  visibility: hidden;
+}
+.waterCanvas {
+  z-index: 20;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.scene[data-croc-running="true"] .waterCanvas[data-water-state="ready"] {
+  opacity: 0.999;
+}
+.droplets {
+  z-index: 21;
+}
+.droplet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 9px;
+  height: 12px;
+  border-radius: 55% 55% 65% 65%;
+  background: radial-gradient(
+    circle at 32% 25%,
+    #f7f4decc 0,
+    #a8c2b7bb 22%,
+    #537b7988 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 5px #dde7dc88;
+  opacity: 0;
+}
+.mistPlate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(48% 2% 24% 2%);
+  opacity: 0.07;
+  transform: translate3d(var(--croc-haze-x, 0px), 0, 0);
+}
+.sunRay {
+  position: absolute;
+  left: 5%;
+  top: 0;
+  width: 30%;
+  height: 60%;
+  clip-path: polygon(8% 0, 45% 0, 96% 100%, 50% 100%);
+  background: linear-gradient(
+    105deg,
+    transparent 8%,
+    #f3d3932c 45%,
+    transparent 88%
+  );
+  opacity: var(--croc-ray-opacity, 0.26);
+  filter: blur(18px);
+}
+.canopy {
+  z-index: 32;
+}
+.canopy img {
+  position: absolute;
+  display: block;
+  width: max(100%, 177.68svh);
+  left: 50%;
+  top: -8%;
+  max-width: none;
+  height: auto;
+  user-select: none;
+  opacity: 0.58;
+  filter: saturate(0.82) brightness(0.9);
+  transform: translateX(-50%) skewX(var(--river-wind-left, 0deg));
+  transform-origin: 26% 0;
+  clip-path: polygon(13% 0, 57% 0, 57% 30%, 48% 34%, 35% 30%, 22% 24%, 13% 15%);
+}
+.copy {
+  position: absolute;
+  z-index: 70;
+  left: clamp(24px, 5.4vw, 108px);
+  top: clamp(92px, 15svh, 180px);
+  width: min(440px, 34vw);
+  color: #f8f4e4;
+  text-shadow: 0 2px 20px #142119a6;
+  pointer-events: none;
+  opacity: calc(1 - var(--croc-splash, 0) * 0.95);
+}
+.overline {
+  margin: 0 0 17px;
+  color: #dfc58d;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+.copyBeat {
+  animation: copyEnter 0.65s ease both;
+}
+.copy h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.1rem, 5vw, 5.8rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+.copy p:last-child {
+  max-width: 24rem;
+  margin: 20px 0 0;
+  font-size: clamp(0.87rem, 1vw, 1.03rem);
+  line-height: 1.55;
+}
+.scene[data-croc-beat="predator"] .copy,
+.scene[data-croc-beat="approach"] .copy {
+  width: min(340px, 26vw);
+}
+.scene[data-croc-beat="predator"] .copy h2,
+.scene[data-croc-beat="approach"] .copy h2 {
+  font-size: clamp(2.7rem, 3.6vw, 4.2rem);
+}
+.scene[data-croc-shot="jaws"] .copy {
+  top: 59svh;
+  width: min(390px, 33vw);
+}
+.scene[data-croc-shot="jaws"] .copy h2 {
+  font-size: clamp(2.6rem, 4vw, 4.5rem);
+}
+@keyframes copyEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rail {
+  position: absolute;
+  z-index: 72;
+  left: clamp(24px, 5.4vw, 108px);
+  right: clamp(24px, 5.4vw, 108px);
+  bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #f6efda;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  text-shadow: 0 1px 12px #142119;
+  pointer-events: none;
+}
+.rail b {
+  display: inline-block;
+  width: 58px;
+  height: 1px;
+  margin: 0 8px 3px;
+  background: #d6bd88;
+}
+@media (max-width: 1000px) {
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .surfaceFrame {
+    width: min(100%, 62svh);
+  }
+  .jawsFrame {
+    width: max(100%, 138svh);
+    left: 46%;
+  }
+  .copy {
+    width: min(360px, 38vw);
+  }
+  .scene[data-croc-shot="jaws"] .copy {
+    top: 79svh;
+    width: 52vw;
+  }
+  .scene[data-croc-shot="jaws"] .copy h2 {
+    font-size: clamp(2.2rem, 4.1vw, 3.3rem);
+  }
+  .scene[data-croc-shot="jaws"] .copy p:last-child {
+    display: none;
+  }
+  .copy h2 {
+    font-size: clamp(2.8rem, 5vw, 4.3rem);
+  }
+}
+@media (max-width: 700px) {
+  .world {
+    transform-origin: 50% 67%;
+  }
+  .surfaceFrame {
+    width: min(100%, 54svh);
+  }
+  .jawsFrame {
+    width: max(100%, 82svh);
+    left: calc(50% - 13svh);
+  }
+  .canopy img {
+    left: 38%;
+    top: -3%;
+    width: 122svh;
+  }
+  .copy {
+    left: 7vw;
+    top: clamp(105px, 15svh, 150px);
+    width: 86vw;
+  }
+  .copy h2 {
+    font-size: clamp(2.8rem, 12vw, 4.1rem);
+  }
+  .copy p:last-child {
+    max-width: 18rem;
+    font-size: 0.85rem;
+    margin-top: 14px;
+  }
+  .scene[data-croc-beat="predator"] .copy,
+  .scene[data-croc-beat="approach"] .copy {
+    width: 82vw;
+  }
+  .scene[data-croc-beat="predator"] .copy h2,
+  .scene[data-croc-beat="approach"] .copy h2 {
+    font-size: clamp(2.4rem, 10vw, 3.6rem);
+  }
+  .scene[data-croc-shot="jaws"] .copy {
+    top: 17svh;
+    width: 65vw;
+  }
+  .scene[data-croc-shot="jaws"] .copy h2 {
+    font-size: clamp(2.1rem, 8vw, 3rem);
+  }
+  .scene[data-croc-shot="jaws"] .copy p:last-child {
+    display: none;
+  }
+  .rail {
+    left: 7vw;
+    right: 7vw;
+    bottom: 20px;
+    font-size: 0.58rem;
+  }
+  .rail b {
+    width: 34px;
+  }
+}

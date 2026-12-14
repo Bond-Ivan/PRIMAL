@@ -1,0 +1,241 @@
+{
+  "source": "Stage 5.0 working pack",
+  "canvas": [
+    1672,
+    941
+  ],
+  "splitCanvas": [
+    1671,
+    941
+  ],
+  "files": [
+    {
+      "source": "assets/s04-river-base.png",
+      "runtime": "s04-river-base.webp",
+      "sha256": "b8f774930111e8f9f852e5b67e4b15aa39daa3b4f24cf432d6be00ad64b9c6a7",
+      "bytes": 322870
+    },
+    {
+      "source": "assets/s04-triceratops-near-wet.png",
+      "runtime": "s04-triceratops-near-wet.webp",
+      "sha256": "55894a8dca13ab15fa8be1917959d9cf4b1d969ffabe58bfb21f2b47641876c0",
+      "bytes": 431616
+    },
+    {
+      "source": "assets/s04-triceratops-far-wet.png",
+      "runtime": "s04-triceratops-far-wet.webp",
+      "sha256": "a56541f53f9578659c0640073c2e62bf5168879457e69985167bae526a27fdb9",
+      "bytes": 84906
+    },
+    {
+      "source": "assets/s04-vegetation-left.png",
+      "runtime": "s04-vegetation-left.webp",
+      "sha256": "072b660dc0ceeaff77244857fcc517f4e69e701e9c6f90e6c3f56194123e8ccb",
+      "bytes": 586834
+    },
+    {
+      "source": "assets/s04-vegetation-right.png",
+      "runtime": "s04-vegetation-right.webp",
+      "sha256": "ca535072e7d4c7e274fa10996d51e2f7c6740e23373215497a2afc282809ab9f",
+      "bytes": 541346
+    },
+    {
+      "source": "assets/s04-foreground-rocks.png",
+      "runtime": "s04-foreground-rocks.webp",
+      "sha256": "1233f5391335e06fed0f6aee98dcaf06770621e1331f633a5a60c80e1229e707",
+      "bytes": 579144
+    },
+    {
+      "source": "assets/s04-crocodilian-background-proxy.png",
+      "runtime": "s04-crocodilian-background-proxy.webp",
+      "sha256": "3750f28ad8252e1865b7eafb91f0ae49f713372b947ffcdc96bd6d73e99e01f2",
+      "bytes": 262016
+    },
+    {
+      "source": "assets/s04-crocodilian-surface-cutout.png",
+      "runtime": "s04-crocodilian-surface-cutout.webp",
+      "sha256": "e89cbc8d54e05c8b679ccd4752ba32810dce0b7f57be71a1ec9ac66bc5f162e9",
+      "bytes": 115702
+    },
+    {
+      "source": "assets/s04-crocodilian-jaws-cutout.png",
+      "runtime": "s04-crocodilian-jaws-cutout.webp",
+      "sha256": "7f9fafa923242a518815a80b4b9210d6266d14705c23f162beb4d728f7797cde",
+      "bytes": 184738
+    },
+    {
+      "source": "assets/s04-split-above-water-plate.png",
+      "runtime": "s04-split-above-water-plate.webp",
+      "sha256": "cd80cbf529b2b4b4be79750269dc6bc5ec61d48727b4beed2f21036c39ebfcb3",
+      "bytes": 349652
+    },
+    {
+      "source": "assets/s04-split-level-clean-prototype.png",
+      "runtime": "s04-split-level-clean-prototype.webp",
+      "sha256": "03d9fd416d427be2b6f7398a3c2dfee8967b5b1668980985722b5e6be71af6fb",
+      "bytes": 520572
+    },
+    {
+      "source": "assets/s04-split-underwater-layer.png",
+      "runtime": "s04-split-underwater-layer.webp",
+      "sha256": "e0e61eccb7eda536b72cafcb4392e7fbe3d27aef2779068ededc24df656dad4f",
+      "bytes": 127126
+    },
+    {
+      "source": "assets/s04-underwater-bed.png",
+      "runtime": "s04-underwater-bed.webp",
+      "sha256": "43b6661b771dea848adf602403c5c09512faa562d25a65928cced4f2b231e76e",
+      "bytes": 345350
+    },
+    {
+      "source": "derived from assets/s04-split-underwater-layer.png",
+      "runtime": "s04-split-underwater-clean.webp",
+      "sha256": "89c9b3b08067b16bf33ae056121bf94f0eb5e054efee3cc192f8a076f4d60851",
+      "bytes": 123154
+    },
+    {
+      "source": "public/source-library/assets/creatures/triceratops-hero.png",
+      "runtime": "s04-triceratops-silhouette.webp",
+      "sha256": "07ad444e3e2f4e842edb2e5c3ff370cb8c2647e6b76e833bd0608ff659d6f0ea",
+      "bytes": 130624
+    },
+    {
+      "source": "public/assets-optimized/scene-01/exploration/compare-human.webp",
+      "runtime": "s04-human-silhouette.webp",
+      "sha256": "6481361bf3cc81af6b3ed4aa0b92e97a6bb4491ca481dd92ff77fa29a2d2a533",
+      "bytes": 13174
+    },
+    {
+      "source": "masks/s04-river-surface-mask.png",
+      "runtime": "s04-river-surface-mask.png",
+      "sha256": "e4a8644154dfa2fc397b89626b87c2f79683d83af2ecad5717ad000695376dab",
+      "bytes": 18557
+    },
+    {
+      "source": "masks/s04-triceratops-near-reflection-mask.png",
+      "runtime": "s04-triceratops-near-reflection-mask.png",
+      "sha256": "d3646f609224d7cee86cdf5fdbf543df5e5e2363c3153adfe2fa1538ca91a13b",
+      "bytes": 65789
+    },
+    {
+      "source": "masks/s04-triceratops-far-reflection-mask.png",
+      "runtime": "s04-triceratops-far-reflection-mask.png",
+      "sha256": "7ab6012ebe1486557a891d616450ec31fc6cae2b9710f44d511812e08ae37a88",
+      "bytes": 18064
+    },
+    {
+      "source": "masks/s04-crocodilian-surface-cutout-alpha.png",
+      "runtime": "s04-crocodilian-surface-cutout-alpha.png",
+      "sha256": "94de5a45668d97a660ff3c961dd974486b5cbeeb99c3c8b489d5b4bca71e2574",
+      "bytes": 13477
+    },
+    {
+      "source": "masks/s04-crocodilian-jaws-cutout-alpha.png",
+      "runtime": "s04-crocodilian-jaws-cutout-alpha.png",
+      "sha256": "4f760d77ee71feb16a148c1137bcd2779beca56752bc36c447dcaaa1bf183192",
+      "bytes": 20362
+    },
+    {
+      "source": "masks/s04-split-underwater-mask.png",
+      "runtime": "s04-split-underwater-mask.png",
+      "sha256": "63de7aa3cb37a62cee27a7a7fe97653a9fa25c774d8e0080393c0706b93b0860",
+      "bytes": 4102
+    },
+    {
+      "source": "masks/s04-split-waterline-band.png",
+      "runtime": "s04-split-waterline-band.png",
+      "sha256": "2f19fc72927ab1ccdd401a7c55b83b7fc016991b97908d44cbccca34282b8a20",
+      "bytes": 14813
+    },
+    {
+      "source": "masks/s04-split-caustics-mask.png",
+      "runtime": "s04-split-caustics-mask.png",
+      "sha256": "0a94e9315917fba78bac089b38d0193a091c4c7c15b2c0016c1872865d9307c5",
+      "bytes": 3146
+    },
+    {
+      "source": "derived from assets/s04-crocodilian-background-proxy.png",
+      "runtime": "s04-crocodilian-proxy-water-mask.png",
+      "sha256": "a5a8c5a0af71969fae13de1ad33fb621e3c3cab846fa41712763585eca627dfc",
+      "bytes": 13458
+    },
+    {
+      "source": "approved-2026-12-14/A01-foreground-vegetation.png",
+      "runtime": "s04-a01.png",
+      "sha256": "d4ac016f0a113ebd8a3530ca3513f6ee6bcb870e1b59face9e877e647145714b",
+      "bytes": 2529299
+    },
+    {
+      "source": "approved-2026-12-14/A02-river-mist.png",
+      "runtime": "s04-a02.png",
+      "sha256": "8bdf8ad483ca32d982f5b45b221d0e2f6aa08919b235fd0608e94b5388a600b9",
+      "bytes": 1060997
+    },
+    {
+      "source": "derived alpha from approved-2026-12-14/A03",
+      "runtime": "s04-a03-alpha.png",
+      "sha256": "02c302dba12ed912ae4c0ee996e1d0260f7882b66b59341deda97a45952ed384",
+      "bytes": 216788
+    },
+    {
+      "source": "approved-2026-12-14/A03-submerged-crocodilian.png",
+      "runtime": "s04-a03.png",
+      "sha256": "7f528ede92395cfe94f8cf42af1057abd2aa2b020f86e4fabc36efdcc7c4a538",
+      "bytes": 2211567
+    },
+    {
+      "source": "derived alpha from approved-2026-12-14/A04",
+      "runtime": "s04-a04-alpha.png",
+      "sha256": "192372a1d700fdab11af32a5e36a93cc4ee458d7c594f114df38fe7fd938f191",
+      "bytes": 286520
+    },
+    {
+      "source": "approved-2026-12-14/A04-open-jaws-crocodilian.png",
+      "runtime": "s04-a04.png",
+      "sha256": "46c56700a950a0c060a3f768dc3a771235b25e5f22f2a4d7619500b27bc675b1",
+      "bytes": 2980715
+    },
+    {
+      "source": "approved-2026-12-14/A05-hero-fish-01.png",
+      "runtime": "s04-a05.png",
+      "sha256": "ac56add725836ba2e3f728cdef9dd2ab0e70760056ba8a42ab082d2bed54a543",
+      "bytes": 1146146
+    },
+    {
+      "source": "approved-2026-12-14/A06-hero-fish-02-REVISED.png",
+      "runtime": "s04-a06.png",
+      "sha256": "dfb77d47431488decb1be0e4506ac0cb9c02b6ebddef75c2ea3b15ea548d5504",
+      "bytes": 1976751
+    },
+    {
+      "source": "approved-2026-12-14/A07-mid-fish-01.png",
+      "runtime": "s04-a07.png",
+      "sha256": "1f3cab62c5cc14b6595c222f482943947a9d9143e3ac8a7e2656b3ce7ea47bdf",
+      "bytes": 1084732
+    },
+    {
+      "source": "approved-2026-12-14/A08-mid-fish-02.png",
+      "runtime": "s04-a08.png",
+      "sha256": "e11bd25133afa2f47af9bb30d7d1ba8107989d743f7b7c16a5ffaf4c97205af8",
+      "bytes": 1135070
+    },
+    {
+      "source": "approved-2026-12-14/A09-mid-fish-03.png",
+      "runtime": "s04-a09.png",
+      "sha256": "747cd5e5c209b987b01f371a18161d18107f7d6db54b1d9731fb337c19b12c9f",
+      "bytes": 2130498
+    },
+    {
+      "source": "derived/s04-split-fishless.png",
+      "runtime": "s04-split-fishless.png",
+      "sha256": "d65157604bfbe0847accea7709ce7a194c4f0bd9a4c0aae7d4a4ca22ba224c8f",
+      "bytes": 2536833
+    },
+    {
+      "source": "derived/s04-underwater-fishless.png",
+      "runtime": "s04-underwater-fishless.png",
+      "sha256": "21b7eb4f0e2501035c8652afd712cfc16f3a510d132dd75994db3bb19aa26d06",
+      "bytes": 2591654
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "browser": "Chrome headless",
+  "viewport": "1440x900",
+  "source": "local Vite development server",
+  "measured": "requestAnimationFrame callback intervals over 3 seconds; active run uses wheel scroll forward and backward",
+  "stationary": {
+    "samples": 180,
+    "medianMs": 16.7,
+    "p95Ms": 16.8,
+    "over20Ms": 0,
+    "over33Ms": 0
+  },
+  "scrolling": {
+    "samples": 180,
+    "medianMs": 16.7,
+    "p95Ms": 16.8,
+    "over20Ms": 0,
+    "over33Ms": 0
+  },
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 14,
+    "deviceMemory": 32
+  },
+  "limitation": "RAF callback cadence is not a compositor FPS or GPU frame time measurement."
+}

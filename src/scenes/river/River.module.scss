@@ -1,0 +1,403 @@
+.scene {
+  position: relative;
+  height: 650svh;
+  background: #233124;
+}
+
+.viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #34443b;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(
+      var(--river-handoff-pan, 0px),
+      var(--river-camera-y, 0px),
+      0
+    )
+    scale(var(--river-camera-scale, 1.085));
+  transform-origin: 50% 56%;
+  pointer-events: none;
+}
+
+.riverGroup,
+.layer,
+.layout,
+.scroll,
+.pointer,
+.idle {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.layout {
+  transform: var(--river-layout-transform, none);
+}
+.scroll {
+  transform: translate3d(
+    var(--river-scroll-x, 0px),
+    var(--river-scroll-y, 0px),
+    0
+  );
+}
+.pointer {
+  transform: translate3d(
+    var(--river-pointer-x, 0px),
+    var(--river-pointer-y, 0px),
+    0
+  );
+}
+.idle {
+  transform: translate3d(var(--river-idle-x, 0px), var(--river-idle-y, 0px), 0);
+}
+
+.registeredFrame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 177.68svh);
+  aspect-ratio: 1672 / 941;
+  transform: translate(-50%, -50%);
+}
+
+.registeredFrame > img,
+.registration {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.registration {
+  visibility: hidden;
+}
+
+.riverGroup {
+  z-index: 1;
+}
+
+.waterCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.scene[data-river-running="true"] .waterCanvas[data-water-state="ready"] {
+  // A non-unit alpha avoids WebKit color spikes when compositing this moving WebGL layer.
+  opacity: 0.999;
+}
+
+.atmosphere {
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mistPlate {
+  clip-path: inset(48% 2% 24% 2%);
+  opacity: 0.075;
+  transform: translate3d(var(--river-haze-x, 0px), var(--river-haze-y, 0px), 0);
+}
+.sunRay {
+  position: absolute;
+  left: 6%;
+  top: 2%;
+  width: 35%;
+  height: 66%;
+  clip-path: polygon(10% 0, 44% 0, 92% 100%, 45% 100%);
+  background: linear-gradient(
+    105deg,
+    transparent 7%,
+    #f6d28827 40%,
+    transparent 80%
+  );
+  opacity: var(--river-ray-opacity, 0.35);
+  filter: blur(16px);
+}
+
+.base {
+  z-index: 1;
+}
+.far {
+  z-index: 12;
+  opacity: var(--river-far-opacity, 0);
+  filter: saturate(0.88) contrast(0.93);
+}
+.near {
+  z-index: 19;
+  opacity: var(--river-near-opacity, 0);
+  --river-layout-transform: translate3d(12vw, 4svh, 0) scale(0.86);
+}
+.canopy {
+  z-index: 32;
+}
+.canopyArt {
+  position: absolute;
+  display: block;
+  width: max(100%, 177.68svh);
+  left: 50%;
+  top: -8%;
+  max-width: none;
+  height: auto;
+  user-select: none;
+  opacity: 0.58;
+  filter: saturate(0.82) brightness(0.9);
+  transform: translateX(-50%) skewX(var(--river-wind-left, 0deg));
+  transform-origin: 26% 0;
+  clip-path: polygon(13% 0, 57% 0, 57% 30%, 48% 34%, 35% 30%, 22% 24%, 13% 15%);
+}
+
+.copy {
+  position: absolute;
+  z-index: 70;
+  opacity: var(--chapter-copy-opacity, 1);
+  left: clamp(24px, 5.4vw, 108px);
+  top: clamp(92px, 15svh, 180px);
+  width: min(550px, 47vw);
+  color: #f8f4e4;
+  text-shadow: 0 2px 20px #142119a6;
+  pointer-events: none;
+}
+.overline {
+  margin: 0 0 17px;
+  color: #dfc58d;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+.copyBeat {
+  animation: copyEnter 0.65s ease both;
+}
+.copy h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.7rem, 6.5vw, 7.3rem);
+  font-weight: 400;
+  line-height: 0.93;
+  letter-spacing: -0.055em;
+}
+.copy p:last-child {
+  max-width: 28rem;
+  margin: 25px 0 0;
+  font-size: clamp(0.9rem, 1.05vw, 1.08rem);
+  line-height: 1.6;
+}
+
+.scene[data-river-phase="2"] .copy {
+  width: min(380px, 35vw);
+}
+.scene[data-river-phase="2"] .copy h2 {
+  font-size: clamp(3.3rem, 5vw, 5.4rem);
+}
+.scene[data-river-phase="2"] .copy p:last-child {
+  max-width: 22rem;
+}
+
+@keyframes copyEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rail {
+  position: absolute;
+  z-index: 72;
+  left: clamp(24px, 5.4vw, 108px);
+  right: clamp(24px, 5.4vw, 108px);
+  bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #f6efda;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  text-shadow: 0 1px 12px #142119;
+  pointer-events: none;
+}
+.rail b {
+  display: inline-block;
+  width: 58px;
+  height: 1px;
+  margin: 0 8px 3px;
+  background: #d6bd88;
+}
+
+@media (max-width: 1000px) {
+  .copy {
+    width: min(490px, 58vw);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .near {
+    --river-layout-transform: translate3d(12vw, 8svh, 0) scale(0.7);
+  }
+  .far {
+    --river-layout-transform: translate3d(16vw, -8svh, 0) scale(0.83);
+  }
+  .scene[data-river-phase="2"] .copy {
+    width: 38vw;
+  }
+  .scene[data-river-phase="2"] .copy h2 {
+    font-size: clamp(2.8rem, 5.2vw, 4rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .scene {
+    height: 620svh;
+  }
+  .world {
+    transform-origin: 51% 62%;
+  }
+  .far {
+    --river-layout-transform: translate3d(40svh, -8svh, 0) scale(0.82);
+  }
+  .near {
+    --river-layout-transform: translate3d(12vw, 9svh, 0) scale(0.66);
+  }
+  .canopyArt {
+    left: 38%;
+    top: -3%;
+    width: 122svh;
+  }
+  .copy {
+    left: 7vw;
+    top: clamp(110px, 17svh, 160px);
+    width: 84vw;
+  }
+  .copy h2 {
+    font-size: clamp(3.2rem, 15vw, 5rem);
+  }
+  .copy p:last-child {
+    margin-top: 18px;
+    max-width: 20rem;
+    font-size: 0.9rem;
+  }
+  .scene[data-river-phase="2"] .copy {
+    top: 95px;
+    width: 84vw;
+  }
+  .scene[data-river-phase="2"] .copy h2 {
+    font-size: clamp(2.6rem, 10.5vw, 3.4rem);
+  }
+  .scene[data-river-phase="2"] .copy p:last-child {
+    max-width: 19rem;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  .rail {
+    left: 7vw;
+    right: 7vw;
+    bottom: 20px;
+    font-size: 0.58rem;
+  }
+  .rail b {
+    width: 34px;
+  }
+}
+
+@media (max-width: 360px) {
+  .far {
+    --river-layout-transform: translate3d(40svh, 3svh, 0) scale(0.72);
+  }
+  .scene[data-river-phase="2"] .copy {
+    top: 90px;
+  }
+  .scene[data-river-phase="2"] .copy h2 {
+    font-size: 2.25rem;
+  }
+  .scene[data-river-phase="2"] .copy p:last-child {
+    max-width: 17rem;
+    font-size: 0.76rem;
+  }
+}
+
+.scene[data-chapter-copy="silent"] .copy,
+.scene[data-chapter-copy="predator"] .copy,
+.scene[data-chapter-copy="jaws"] .copy {
+  width: min(440px, 34vw);
+}
+.scene[data-chapter-copy="silent"] .copy h2,
+.scene[data-chapter-copy="predator"] .copy h2,
+.scene[data-chapter-copy="jaws"] .copy h2 {
+  font-size: clamp(3.1rem, 5vw, 5.8rem);
+}
+.scene[data-chapter-copy="jaws"] .copy {
+  top: 46svh;
+  width: min(390px, 33vw);
+}
+.scene[data-chapter-copy="jaws"] .copy h2 {
+  font-size: clamp(2.6rem, 4vw, 4.5rem);
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .scene[data-chapter-copy="jaws"] .copy {
+    top: 50svh;
+    width: 52vw;
+  }
+  .scene[data-chapter-copy="jaws"] .copy p:last-child {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .scene[data-chapter-copy="silent"] .copy,
+  .scene[data-chapter-copy="predator"] .copy {
+    left: 7vw;
+    width: 82vw;
+  }
+  .scene[data-chapter-copy="silent"] .copy h2,
+  .scene[data-chapter-copy="predator"] .copy h2 {
+    font-size: clamp(2.4rem, 10vw, 3.6rem);
+  }
+  .scene[data-chapter-copy="jaws"] .copy {
+    left: 7vw;
+    top: 17svh;
+    width: 65vw;
+  }
+  .scene[data-chapter-copy="jaws"] .copy h2 {
+    font-size: clamp(2.1rem, 8vw, 3rem);
+  }
+  .scene[data-chapter-copy="jaws"] .copy p:last-child {
+    display: none;
+  }
+}
+
+.scene[data-chapter-copy="between"] .copy,
+.scene[data-chapter-copy="beneath"] .copy {
+  width: min(470px, 35vw);
+}
+.scene[data-chapter-copy="between"] .copy h2,
+.scene[data-chapter-copy="beneath"] .copy h2 {
+  font-size: clamp(3rem, 5vw, 5.7rem);
+}
+@media (max-width: 700px) {
+  .scene[data-chapter-copy="between"] .copy,
+  .scene[data-chapter-copy="beneath"] .copy {
+    left: 7vw;
+    top: 14svh;
+    width: 84vw;
+  }
+  .scene[data-chapter-copy="between"] .copy h2,
+  .scene[data-chapter-copy="beneath"] .copy h2 {
+    font-size: clamp(2.35rem, 9vw, 3.6rem);
+  }
+}

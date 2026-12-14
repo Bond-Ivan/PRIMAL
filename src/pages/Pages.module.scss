@@ -1,0 +1,69 @@
+.inner {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(110deg, #061713dc, #0617138c),
+    url("/source-library/assets/backgrounds/s02-ancient-forest-base.png")
+      center/cover;
+}
+.innerContent {
+  width: min(100%, 70rem);
+  margin: auto;
+  padding: 9rem clamp(1.3rem, 6vw, 6rem) 6rem;
+}
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+}
+.inner h1 {
+  font: 400 clamp(3.2rem, 7vw, 7rem)/0.98 var(--font-display);
+  text-transform: capitalize;
+  max-width: 48rem;
+  margin: 1rem 0 2rem;
+}
+.inner p {
+  max-width: 40rem;
+  line-height: 1.7;
+  color: var(--ivory);
+}
+.chapterList {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  max-width: 44rem;
+}
+.chapterList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  border-top: 1px solid var(--line);
+  padding: 0.8rem 0;
+}
+.chapterList a,
+.link {
+  color: var(--gold);
+  text-decoration: none;
+}
+.chapterList span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: right;
+}
+.link {
+  display: inline-block;
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 0.3rem;
+}
+@media (max-width: 600px) {
+  .chapterList li {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .chapterList span {
+    text-align: left;
+  }
+}

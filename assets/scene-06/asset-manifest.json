@@ -1,0 +1,90 @@
+{
+  "base": {
+    "file": "assets/s06-volcanic-base.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "5a77ccbd5eeee9c8afa9be1a477ba0f59c52a447533ccb5d5de2bdb3d76dd2c5"
+  },
+  "volcano": {
+    "file": "assets/s06-volcano-master.png",
+    "size": [
+      1717,
+      916
+    ],
+    "sha256": "ae131589a2528594a3c33a0a325beea59b815be560e8ccff18705eb8d077ff39"
+  },
+  "smoke": {
+    "file": "assets/s06-volcanic-smoke-rig.png",
+    "size": [
+      1342,
+      1648
+    ],
+    "sha256": "aaaff153b360d1b4f130645467130d2557b4f137ff76cf99136c2b7fb0abe2b0"
+  },
+  "distant": {
+    "file": "assets/s06-rocks-distant.png",
+    "size": [
+      1914,
+      822
+    ],
+    "sha256": "0d4e03d4f4f6f6d23221637aaf8f9278022a0a8e77bce43a45897e5bda1639af"
+  },
+  "mid": {
+    "file": "assets/s06-rocks-midground.png",
+    "size": [
+      1914,
+      822
+    ],
+    "sha256": "a5d741a2cac6dad21ce775c4cef0db5d8d6f8aef74b23c22ac55a22c10098774"
+  },
+  "ferns": {
+    "file": "assets/s06-foreground-ferns.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "e574ef2a22543940d8bb2e2d7d9988b4578f683ee4603f84fd00577198056653"
+  },
+  "boulders": {
+    "file": "assets/s06-foreground-boulders.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "0088b5f6b3ad8de73743f1f37678aceb4037314d101a29b8aad0f09e4b96b871"
+  },
+  "tree": {
+    "file": "assets/s06-foreground-tree.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "sha256": "73da199c0cc4869f686e77d113532eba7ef8fb95419c13c1ae147922c8de703e"
+  },
+  "reveal": {
+    "file": "assets/s06-main-reveal-rock.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "12c03d83d49c1ca6b2e5907b6043f621e2a58d33cb7a78631d8a04436e076974"
+  },
+  "master": {
+    "file": "assets/s06-trex-master.png",
+    "size": [
+      2106,
+      1014
+    ],
+    "sha256": "b42af8f0591d871e151bf21f878ffe5e5522f9f1137f529c77b630ad9101c3c1"
+  },
+  "closeup": {
+    "file": "assets/s06-trex-closeup.png",
+    "size": [
+      1736,
+      1021
+    ],
+    "sha256": "7c1648e6b7f328ccabbcfa45a90361707f8e420d50bf440b48767e57f3145029"
+  }
+}

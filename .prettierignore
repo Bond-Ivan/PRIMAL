@@ -1,0 +1,11 @@
+public/source-library/
+package-lock.json
+dist/
+node_modules/
+assets/scene-03/
+assets/scene-04/
+assets/scene-06/
+public/assets-optimized/scene-04/manifest.json
+
+# Preserve the supplied Stage 6.0 rig configuration byte-for-byte.
+src/scenes/ocean/mosasaur-rig.json

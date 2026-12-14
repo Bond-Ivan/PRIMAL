@@ -1,0 +1,161 @@
+.logo {
+  color: var(--ivory);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: 0.13em;
+  line-height: 1;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+.logo span {
+  font-family: var(--font-body);
+  font-size: 0.47rem;
+  letter-spacing: 0.33em;
+  color: var(--gold);
+}
+.button,
+.iconButton {
+  border: 1px solid var(--line);
+  background: rgba(12, 35, 30, 0.78);
+  color: var(--ivory);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+.button {
+  padding: 0.9rem 1.45rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-size: 0.77rem;
+}
+.iconButton {
+  width: 2.7rem;
+  height: 2.7rem;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.3rem;
+}
+.button:hover,
+.iconButton:hover {
+  border-color: var(--gold);
+  background: var(--forest);
+  transform: translateY(-1px);
+}
+.button:active,
+.iconButton:active {
+  transform: translateY(0);
+}
+.button:disabled,
+.iconButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.7);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.modal {
+  width: min(32rem, 100%);
+  padding: 1.7rem;
+  background: var(--forest);
+  border: 1px solid var(--line);
+  box-shadow: 0 1.5rem 5rem #0008;
+}
+.fieldModal {
+  width: min(58rem, 100%);
+  max-height: min(88svh, 56rem);
+  overflow: auto;
+  background: linear-gradient(140deg, #17362c, #071511 76%);
+  border-color: #c9a96c80;
+  animation: fieldEnter 0.35s ease-out both;
+}
+.explorationBackdrop {
+  background: #020b08a8;
+  justify-items: start;
+  padding-left: clamp(1rem, 6vw, 7rem);
+}
+.explorationModal {
+  width: min(42rem, 100%);
+  max-height: min(86svh, 54rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.25rem, 3vw, 2.4rem);
+  background: linear-gradient(145deg, #17362ef2, #071611f7 78%);
+  border-color: #d1b77b8c;
+  box-shadow:
+    0 2rem 7rem #000a,
+    inset 0 0 0 1px #ffffff0a;
+  animation: fieldEnter 0.32s ease-out both;
+}
+.explorationModal:has([data-panel="compare"]) {
+  width: min(48rem, 100%);
+}
+:global([data-motion="off"]) .explorationModal {
+  animation: none;
+}
+@media (max-width: 700px) {
+  .explorationBackdrop {
+    align-items: end;
+    justify-items: stretch;
+    padding: 0;
+  }
+  .explorationModal {
+    width: 100%;
+    max-height: min(82svh, 48rem);
+    border-radius: 1.25rem 1.25rem 0 0;
+    padding: 1.35rem 1.35rem max(1.35rem, env(safe-area-inset-bottom));
+  }
+  .explorationModal:has([data-panel="note"]) {
+    max-height: 60svh;
+  }
+}
+@keyframes fieldEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fieldModal {
+    animation: none;
+  }
+  .explorationModal {
+    animation: none;
+  }
+}
+.modalHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.modalHead h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.7rem;
+  margin: 0;
+}
+.loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}

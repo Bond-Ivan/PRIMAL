@@ -1,0 +1,90 @@
+{
+  "stage": "6.1",
+  "assetPack": "PRIMAL_Stage6_Working_Assets.zip",
+  "assets": {
+    "ocean-base": {
+      "source": {
+        "path": "assets/scene-05/working/s05-ocean-base.png",
+        "bytes": 1836338,
+        "sha256": "8364490cacf513292ad0fc9074552a57b46976c9e3dacf1b8f16cffd3eb6aa12"
+      },
+      "runtime": {
+        "path": "public/assets-optimized/scene-05/s05-ocean-base.webp",
+        "bytes": 59402,
+        "sha256": "70ba9fce8b34000c9c1c29cddc56f0b5aadb51eb61d66b1c24ef2b2e83bb5351"
+      }
+    },
+    "mosasaur-master": {
+      "source": {
+        "path": "assets/scene-05/working/s05-mosasaur-master.png",
+        "bytes": 1628013,
+        "sha256": "230a785e1172999ba7269356933203988e2d30f5808d1d296bd10d27cb6608c6"
+      },
+      "runtime": {
+        "path": "public/assets-optimized/scene-05/s05-mosasaur-master.webp",
+        "bytes": 198732,
+        "sha256": "fd09c6453a13d2dc8fe3cf10cbe1d730beffe97a46dc99d975287982a9714afe"
+      }
+    },
+    "rocks-midground": {
+      "source": {
+        "path": "assets/scene-05/working/s05-rocks-midground.png",
+        "bytes": 2126804,
+        "sha256": "c8bf555622fc6e889ce02df81cd994029d340fecaca9e2ae97b08884c4d411f5"
+      },
+      "runtime": {
+        "path": "public/assets-optimized/scene-05/s05-rocks-midground.webp",
+        "bytes": 247110,
+        "sha256": "2b57409b9f68745b4db00b63830b48c9540c1548c6e39d4e6631499c7ffc2161"
+      }
+    },
+    "rock-left": {
+      "source": {
+        "path": "assets/scene-05/working/s05-rock-left.png",
+        "bytes": 2430699,
+        "sha256": "075ec627fe05e2ae6b473d3917d9e418f62632a8dda973a1728e4699a546e59e"
+      },
+      "runtime": {
+        "path": "public/assets-optimized/scene-05/s05-rock-left.webp",
+        "bytes": 223806,
+        "sha256": "62e3cb226efaf4db04b1862741931258d201b561b9a87fc29ae663e73a45a11f"
+      }
+    },
+    "rock-right": {
+      "source": {
+        "path": "assets/scene-05/working/s05-rock-right.png",
+        "bytes": 2245918,
+        "sha256": "0c13605be373e9edf9f5f937426872350b58354f2b4447caf592eb424ae76460"
+      },
+      "runtime": {
+        "path": "public/assets-optimized/scene-05/s05-rock-right.webp",
+        "bytes": 187696,
+        "sha256": "103eeebaf08d5d1e73eed5f36132bad60febd1f1592b2f5fee512ad2579124fb"
+      }
+    },
+    "fish-a": {
+      "source": {
+        "path": "assets/scene-05/working/s05-fish-a.png",
+        "bytes": 1931158,
+        "sha256": "c4be99c5f14ac34fdb5e4cdd45b6275463502ecbddb853dc6196049def5e6976"
+      },
+      "runtime": {
+        "path": "public/assets-optimized/scene-05/s05-fish-a.webp",
+        "bytes": 259798,
+        "sha256": "dbd19aba2d640dfc14c0a95c940e9bc92dfaa8f0eb9125c93c6e12192edd8dd9"
+      }
+    },
+    "fish-b": {
+      "source": {
+        "path": "assets/scene-05/working/s05-fish-b.png",
+        "bytes": 1267735,
+        "sha256": "76ab6e7cefa89df8de235ef37139d0db27bb0f9bf71fe7175636405f01d6766f"
+      },
+      "runtime": {
+        "path": "public/assets-optimized/scene-05/s05-fish-b.webp",
+        "bytes": 172462,
+        "sha256": "dd8bb345d1317424d749a99aa060377d729f045fb227e68af072ea73a13b3ebb"
+      }
+    }
+  }
+}

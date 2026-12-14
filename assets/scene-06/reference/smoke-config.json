@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "coordinateSystem": "Top-left pixel indices; pixel centers at index + 0.5. UV = (index + 0.5)/size.",
+  "source": {
+    "smoke": "assets/s06-volcanic-smoke-source.png",
+    "size": [
+      1086,
+      1448
+    ],
+    "sha256": "09915252dd84fdc985d902a944eadbf816b66d6c218b65158b75dd43ad0d8a6d"
+  },
+  "volcano": {
+    "asset": "assets/s06-volcano-master.png",
+    "size": [
+      1717,
+      916
+    ],
+    "sha256": "ae131589a2528594a3c33a0a325beea59b815be560e8ccff18705eb8d077ff39",
+    "craterMaskSha256": "7b84751a9e71d24561f63935a2bfa4104b08615b0735499d74131337a35253ea",
+    "ventPx": [
+      937,
+      265
+    ],
+    "ventUV": [
+      0.5460104834012813,
+      0.2898471615720524
+    ]
+  },
+  "smoke": {
+    "asset": "assets/s06-volcanic-smoke-rig.png",
+    "size": [
+      1342,
+      1648
+    ],
+    "sourceAnchorPx": [
+      475,
+      1418
+    ],
+    "anchorPx": [
+      603,
+      1578
+    ],
+    "anchorUV": [
+      0.44970193740685543,
+      0.9578276699029126
+    ],
+    "paddingLTRB": [
+      128,
+      160,
+      128,
+      40
+    ],
+    "sha256": "aaaff153b360d1b4f130645467130d2557b4f137ff76cf99136c2b7fb0abe2b0"
+  },
+  "motionMask": {
+    "asset": "masks/s06-smoke-motion-rgb.png",
+    "size": [
+      1342,
+      1648
+    ],
+    "channels": {
+      "R": "local turbulence deformation strength",
+      "G": "rise, drift and expansion strength",
+      "B": "upper plume dissipation strength"
+    },
+    "sha256": "18e2ef21447f033f5a74568585c80760c2f8748a3a723dc094a8dc88be8f3e9d",
+    "linearData": true
+  },
+  "motion": {
+    "periodSeconds": 12,
+    "fixedBaseHeightPx": 62,
+    "advectionTravelPx": 105,
+    "advectionDriftPx": 38,
+    "maxExpansion": 0.065,
+    "strength": 0.72,
+    "maxLocalDisplacementPx": [
+      24,
+      17
+    ],
+    "note": "2D stylized approximation, not physical fluid simulation."
+  },
+  "placement": {
+    "drawOrder": "base, smoke, volcano (crater lip occludes emission base), distant rocks",
+    "defaultSmokeToVolcanoScaleRatio": 0.34,
+    "inheritVolcanoTransform": true
+  }
+}

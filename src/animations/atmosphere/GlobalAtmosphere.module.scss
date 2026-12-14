@@ -1,0 +1,63 @@
+.root {
+  position: fixed;
+  z-index: 6;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: layout style paint;
+  mask-image: linear-gradient(90deg, transparent 0%, transparent 24%, #000 51%);
+  transition: opacity 250ms ease;
+}
+
+.root[data-suspended="true"],
+.root[data-dormant="true"] {
+  opacity: 0;
+}
+
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  transform-origin: center;
+  will-change: transform, opacity;
+  filter: saturate(0.72) brightness(0.82);
+}
+
+.far {
+  z-index: 1;
+  filter: saturate(0.5) brightness(0.64);
+}
+
+.middle {
+  z-index: 2;
+}
+.foreground {
+  z-index: 3;
+  filter: saturate(0.68) brightness(0.78);
+}
+
+:global([data-page-transition="outgoing"]) .root,
+:global([data-page-transition="covered"]) .root {
+  opacity: 0;
+}
+
+@media (max-width: 700px) {
+  .root {
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 19%,
+      #000 48%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    display: none;
+  }
+}

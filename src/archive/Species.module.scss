@@ -1,0 +1,1006 @@
+.species {
+  --pointer-x: 0;
+  --pointer-y: 0;
+  --exhibit-accent: #c9a96c;
+  --exhibit-glow: #596455;
+  --exhibit-shadow: #101a17;
+  color: var(--ivory);
+  background: #091310;
+  overflow: clip;
+}
+.kicker {
+  color: var(--exhibit-accent);
+  font-size: 0.71rem;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.hero {
+  min-height: min(920px, 100svh);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  padding: 8rem clamp(1.5rem, 6vw, 7rem) 5rem;
+  overflow: hidden;
+  background: var(--exhibit-shadow);
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #07120feb 0%, #07120fd3 31%, #07120f30 72%),
+    linear-gradient(0deg, #07120ff2, transparent 30%, #09131033 75%, #09131096);
+}
+.heroEnvironment {
+  position: absolute;
+  inset: -4%;
+  z-index: -3;
+  opacity: 0.73;
+  overflow: hidden;
+}
+.heroEnvironment img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08)
+    translate(calc(var(--pointer-x) * -7px), calc(var(--pointer-y) * -5px));
+  transition: transform 0.25s ease-out;
+}
+.heroCreature {
+  position: absolute;
+  z-index: -2;
+  inset: 6% 4% 3% 27%;
+  display: grid;
+  place-items: center;
+}
+.heroCreature img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2.8rem 2rem #010908ac);
+}
+.heroCopy {
+  position: relative;
+  width: min(100%, 59rem);
+  z-index: 1;
+}
+.backLink {
+  display: inline-block;
+  color: var(--ivory);
+  text-decoration: none;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.65rem 0;
+  margin-bottom: clamp(2.5rem, 6vh, 5rem);
+  border-bottom: 1px solid var(--exhibit-accent);
+}
+.hero h1 {
+  font: 400 clamp(4.6rem, 9vw, 10.5rem)/0.87 var(--font-display);
+  letter-spacing: -0.065em;
+  max-width: 14ch;
+  overflow-wrap: normal;
+  margin: 1.1rem 0 0.7rem;
+}
+.scientific {
+  font: 400 clamp(1.2rem, 2vw, 1.7rem) var(--font-display);
+  color: var(--exhibit-accent);
+  margin: 0 0 2.5rem;
+}
+.heroLine {
+  font: 400 clamp(1.5rem, 2.65vw, 2.6rem)/1.16 var(--font-display);
+  max-width: 30rem;
+  margin: 0 0 1rem;
+}
+.heroDescription {
+  color: #e1e4d9;
+  max-width: 31rem;
+  line-height: 1.7;
+}
+.scrollCue {
+  display: inline-flex;
+  gap: 2rem;
+  align-items: center;
+  padding: 0.8rem 0;
+  margin-top: 1.7rem;
+  color: var(--ivory);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  border-bottom: 1px solid var(--exhibit-accent);
+}
+.scrollCue span {
+  color: var(--exhibit-accent);
+  font-size: 1.2rem;
+}
+.heroIndex {
+  position: absolute;
+  left: clamp(1.5rem, 6vw, 7rem);
+  right: clamp(1.5rem, 6vw, 7rem);
+  bottom: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5d6b05c;
+  color: #e5e6db;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.heroIndex span {
+  color: var(--exhibit-accent);
+  margin: 0 0.7rem;
+}
+.species[data-composition="stalker"] .heroCopy {
+  margin-left: auto;
+  width: min(45%, 40rem);
+}
+.species[data-composition="stalker"] .heroCreature {
+  inset: 9% 36% 9% 0;
+}
+.species[data-composition="stalker"] .hero:after {
+  background:
+    linear-gradient(270deg, #07120ff2, #07120f6a 65%, #07120f33),
+    linear-gradient(0deg, #07120fdb, transparent 40%);
+}
+.species[data-composition="flight"] .heroCreature {
+  inset: 1% 0 12% 0;
+}
+.species[data-composition="flight"] .hero:after {
+  background:
+    linear-gradient(0deg, #0c1e29 0%, #0c1e29c9 25%, #0c1e293d 75%),
+    linear-gradient(90deg, #0c1e29a8, transparent 68%);
+}
+.species[data-composition="flight"] .heroCopy {
+  align-self: end;
+}
+.species[data-composition="ocean"] .heroCreature {
+  inset: 8% 3% 9% 8%;
+}
+.species[data-composition="ocean"] .hero:after {
+  background:
+    linear-gradient(90deg, #06212ada, #06212a4d 70%),
+    linear-gradient(0deg, #06212af2, transparent 50%);
+}
+.species[data-composition="ambush"] .heroCreature {
+  inset: -13% 0 0 16%;
+}
+.species[data-composition="stream"] .heroCreature {
+  inset: 10% 4% 3% 36%;
+}
+.species[data-composition="volcanic"] .heroCreature {
+  inset: 4% -10% -6% 30%;
+}
+.species[data-composition="volcanic"] .hero:after {
+  background:
+    linear-gradient(90deg, #160f0fe8 0%, #160f0fa6 39%, #160f0f32 79%),
+    linear-gradient(0deg, #160f0ff2, transparent 45%);
+}
+@media (min-width: 901px) {
+  .species[data-composition="stalker"] .hero h1 {
+    font-size: clamp(3.5rem, 6vw, 7rem);
+  }
+  .species[data-composition="volcanic"] .hero h1 {
+    font-size: clamp(4.2rem, 6vw, 7rem);
+  }
+}
+
+.profile,
+.anatomy,
+.scale,
+.gallery,
+.sources {
+  padding: clamp(5rem, 8vw, 9rem) clamp(1.5rem, 6vw, 7rem);
+}
+.profile {
+  background: radial-gradient(
+    ellipse at 77% 18%,
+    var(--exhibit-glow),
+    #0a1713 45%,
+    #091310 80%
+  );
+}
+.sectionIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 0.65fr);
+  column-gap: 4rem;
+  align-items: end;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+.sectionIntro .kicker {
+  grid-column: 1 / -1;
+}
+.sectionIntro h2,
+.habitat h2,
+.continue h2 {
+  font: 400 clamp(3.5rem, 6.5vw, 7.7rem)/0.94 var(--font-display);
+  letter-spacing: -0.055em;
+  margin: 1rem 0 0;
+}
+.sectionIntro h2 em,
+.habitat h2 em,
+.continue h2 em {
+  color: var(--exhibit-accent);
+  font-weight: 400;
+}
+.sectionIntro > p:last-child {
+  color: #d4dbd0;
+  line-height: 1.7;
+  max-width: 27rem;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2rem;
+  border-top: 1px solid #d3bd8e75;
+}
+.facts > div {
+  min-height: 7rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid #d3bd8e5e;
+}
+.facts span {
+  color: var(--exhibit-accent);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.facts strong {
+  font: 400 clamp(1.35rem, 2vw, 2.1rem)/1.14 var(--font-display);
+}
+.time {
+  margin-top: clamp(3rem, 5vw, 5rem);
+  max-width: 56rem;
+}
+.timeLine {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+}
+.timeLine span {
+  border-top: 3px solid #a1ac9a70;
+  padding-top: 0.7rem;
+  color: #c3c9bf;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+}
+.timeLine span[data-active="true"] {
+  border-color: var(--exhibit-accent);
+  color: var(--exhibit-accent);
+}
+.time p {
+  margin: 1.2rem 0 0.5rem;
+  color: #e8e5d8;
+}
+.time p strong {
+  font: 400 1.7rem var(--font-display);
+}
+.time small {
+  color: #b8c3b6;
+  font-size: 0.75rem;
+}
+
+.anatomy {
+  background: linear-gradient(180deg, #091310, #111d18 55%, #091310);
+}
+.anatomyFrame {
+  min-height: clamp(20rem, 53vw, 45rem);
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 3rem);
+  background: radial-gradient(
+    ellipse at 55% 40%,
+    var(--exhibit-glow),
+    var(--exhibit-shadow) 55%,
+    #07110f
+  );
+  overflow: hidden;
+}
+.anatomyPlate {
+  position: relative;
+  width: min(100%, 75rem);
+}
+.anatomyPlate > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1.4rem 1.4rem #020a099c);
+}
+.marker {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--exhibit-accent);
+  color: #07120f;
+  background: #e9d0a1;
+  box-shadow:
+    0 0 0 7px #dab87528,
+    0 0 2rem #0009;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 800;
+  scroll-margin-top: 7rem;
+}
+.marker:hover,
+.marker:focus-visible {
+  background: #fff0c9;
+  box-shadow: 0 0 0 9px #e6c88750;
+}
+.markerLabel {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 1rem);
+  transform: translateY(-50%);
+  white-space: nowrap;
+  color: #fff3d7;
+  background: #07120fe8;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  pointer-events: none;
+}
+.marker:hover .markerLabel,
+.marker:focus-visible .markerLabel {
+  opacity: 1;
+}
+.noteHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin: 3rem 0 1rem;
+}
+.noteHeading h3 {
+  font: 400 clamp(2.4rem, 4vw, 4.5rem) var(--font-display);
+  margin: 0.5rem 0 0;
+}
+.noteHeading > p {
+  color: #ccd5c9;
+  font-size: 0.8rem;
+}
+.noteList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #d3bd8e73;
+}
+.noteList li {
+  border-bottom: 1px solid #d3bd8e50;
+}
+.noteList button {
+  width: 100%;
+  min-height: 7rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1rem 0;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+}
+.noteList button:hover .noteName strong,
+.noteList button:focus-visible .noteName strong {
+  color: var(--exhibit-accent);
+}
+.noteThumb {
+  flex: 0 0 5.5rem;
+  height: 5rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #344139;
+}
+.noteThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.noteName {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.noteName small {
+  color: var(--exhibit-accent);
+  font-size: 0.65rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.noteName strong {
+  font: 400 clamp(1.15rem, 1.7vw, 1.7rem)/1.1 var(--font-display);
+}
+.noteState {
+  margin-left: auto;
+  flex: none;
+  color: #d0d9cb;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.noteList li[data-saved="true"] .noteState {
+  color: var(--exhibit-accent);
+}
+
+.scale {
+  background: linear-gradient(
+    180deg,
+    #091310,
+    var(--exhibit-shadow) 55%,
+    #091310
+  );
+}
+.scaleContent {
+  padding: clamp(1rem, 3vw, 3rem);
+  background: #0d1b17a8;
+  border-top: 1px solid #d6c38d72;
+}
+.scaleContent > div {
+  margin: 0 auto;
+}
+.measurement {
+  max-width: 64rem;
+  padding: clamp(1rem, 3vw, 3rem) 0;
+}
+.measurement h3 {
+  font: 400 clamp(2.4rem, 4vw, 4.5rem) var(--font-display);
+  margin: 1rem 0 2rem;
+}
+.measurement svg {
+  display: block;
+  width: 100%;
+  max-height: 30rem;
+  overflow: visible;
+}
+.measurement svg text {
+  font-size: 0.16px;
+  fill: #e6d7b7;
+  font-family: var(--font-body);
+}
+.ruler {
+  stroke: #d2c59a;
+  stroke-width: 0.015;
+}
+.measureLine {
+  stroke: var(--exhibit-accent);
+  stroke-width: 0.035;
+}
+.measurement p {
+  max-width: 42rem;
+  line-height: 1.7;
+  color: #d4dccf;
+}
+.measurement a {
+  color: var(--exhibit-accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.habitat {
+  position: relative;
+  min-height: clamp(38rem, 55vw, 58rem);
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--exhibit-shadow);
+}
+.habitatImage {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.habitatImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.habitat:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #07120fe8, #07120fa8 52%, #07120f3b),
+    linear-gradient(0deg, #07120fcf, transparent 58%);
+}
+.habitatCopy {
+  padding: 6rem clamp(1.5rem, 6vw, 7rem);
+  max-width: 58rem;
+}
+.habitat h2 {
+  margin: 1.4rem 0 2rem;
+}
+.habitatLabel {
+  font: 400 1.5rem var(--font-display);
+  color: var(--exhibit-accent);
+}
+.habitatCopy > p:not(.kicker):not(.habitatLabel) {
+  max-width: 38rem;
+  line-height: 1.75;
+  color: #ecefe6;
+}
+.reconstruction {
+  border-left: 2px solid var(--exhibit-accent);
+  padding-left: 1.3rem;
+  margin: 2rem 0;
+}
+.reconstruction strong {
+  display: block;
+  color: var(--exhibit-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.habitat a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--ivory);
+  text-decoration: none;
+  border-bottom: 1px solid var(--exhibit-accent);
+  padding-bottom: 0.5rem;
+  text-transform: uppercase;
+  font-size: 0.73rem;
+  letter-spacing: 0.1em;
+}
+.gallery {
+  background: #0b1714;
+}
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+.galleryGrid figure {
+  margin: 0;
+  min-width: 0;
+}
+.galleryGrid figure:only-child {
+  grid-column: 1 / -1;
+}
+.galleryGrid img {
+  display: block;
+  width: 100%;
+  height: clamp(19rem, 38vw, 38rem);
+  object-fit: contain;
+  padding: 2%;
+  background: radial-gradient(
+    ellipse at 45% 40%,
+    var(--exhibit-glow),
+    var(--exhibit-shadow) 70%
+  );
+}
+.galleryGrid figcaption {
+  border-top: 1px solid #cdb88378;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  color: #d8d9c9;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+.sources {
+  background: linear-gradient(180deg, #0b1714, #091310);
+}
+.sources ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #d3bd8e73;
+}
+.sources li {
+  display: flex;
+  gap: 1.3rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid #d3bd8e50;
+}
+.sources li > span {
+  color: var(--exhibit-accent);
+  font: 400 1.2rem var(--font-display);
+}
+.sources a {
+  color: var(--ivory);
+  text-decoration: none;
+  line-height: 1.45;
+}
+.sources a:hover,
+.sources a:focus-visible {
+  color: var(--exhibit-accent);
+}
+.sources a b {
+  color: var(--exhibit-accent);
+  font-weight: 400;
+}
+.continue {
+  min-height: 33rem;
+  padding: 6rem clamp(1.5rem, 6vw, 7rem) 7rem;
+  background: radial-gradient(
+    ellipse at 80% 48%,
+    var(--exhibit-glow),
+    #091310 69%
+  );
+  border-top: 1px solid #c9a96c55;
+}
+.continue h2 {
+  margin: 1rem 0 2rem;
+}
+.continueLinks {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.continueLinks a {
+  color: var(--ivory);
+  text-decoration: none;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--exhibit-accent);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.neighbours {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 4rem;
+}
+.neighbours a {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.3rem 0;
+  border-top: 1px solid #d3bd8e78;
+  color: var(--ivory);
+  text-decoration: none;
+}
+.neighbours a span {
+  color: var(--exhibit-accent);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.neighbours a strong {
+  font: 400 clamp(1.8rem, 3vw, 3rem) var(--font-display);
+}
+
+.noteContent {
+  padding: 1.7rem 0 2rem;
+}
+.noteContent h3 {
+  font: 400 clamp(2.5rem, 4vw, 4rem)/1 var(--font-display);
+  margin: 2rem 0 1rem;
+}
+.noteArt {
+  margin: 1.5rem 0 0;
+  overflow: hidden;
+  background: #22352d;
+}
+.noteArt img {
+  width: 100%;
+  height: clamp(15rem, 34vw, 25rem);
+  display: block;
+  object-fit: cover;
+}
+.noteArt figcaption {
+  padding: 0.6rem 0;
+  color: #d8c394;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+}
+.noteSummary {
+  font: 400 1.3rem/1.35 var(--font-display);
+  color: #e4d3aa;
+}
+.noteText {
+  line-height: 1.75;
+  color: #f0eee5;
+}
+.noteSources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
+  border-top: 1px solid #c9a96c6a;
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+.noteSources span {
+  width: 100%;
+  color: #cbb47f;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.noteSources a {
+  color: #e4d3aa;
+  font-size: 0.78rem;
+}
+.noteSaved {
+  margin-top: 1.5rem;
+  color: #d4bd87;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.noteFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.noteFooter button {
+  border: 0;
+  border-bottom: 1px solid #c9a96c;
+  padding: 0.6rem 0.1rem;
+  color: #f0e9d8;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.noteFooter button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 900px) and (min-width: 701px) {
+  .species[data-composition="stalker"] .heroCopy {
+    width: min(68%, 40rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero h1 {
+    font-size: clamp(4.2rem, 10vw, 7rem);
+  }
+  .sectionIntro {
+    grid-template-columns: 1fr;
+  }
+  .sectionIntro > p:last-child {
+    max-width: 38rem;
+  }
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .hero {
+    min-height: 780px;
+    align-items: end;
+    padding: 7rem 1.5rem 5rem;
+  }
+  .hero:after,
+  .species[data-composition="flight"] .hero:after,
+  .species[data-composition="ocean"] .hero:after,
+  .species[data-composition="stalker"] .hero:after,
+  .species[data-composition="volcanic"] .hero:after {
+    background: linear-gradient(
+      0deg,
+      #07120ffa 0%,
+      #07120feb 29%,
+      #07120f4f 74%,
+      #07120f74 100%
+    );
+  }
+  .heroCreature,
+  .species[data-composition] .heroCreature {
+    inset: 3rem 1rem 35%;
+    opacity: 0.9;
+  }
+  .species[data-composition="stalker"] .heroCreature {
+    inset: 3rem 1rem 35%;
+  }
+  .heroEnvironment {
+    opacity: 0.6;
+  }
+  .heroCopy,
+  .species[data-composition="stalker"] .heroCopy {
+    width: 100%;
+    margin: 0;
+  }
+  .backLink {
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-size: clamp(3.6rem, 15vw, 5.5rem);
+    max-width: 100%;
+    margin: 0.8rem 0 0.5rem;
+  }
+  .scientific {
+    margin-bottom: 1.1rem;
+  }
+  .heroLine {
+    font-size: 1.45rem;
+  }
+  .heroDescription {
+    font-size: 0.9rem;
+  }
+  .scrollCue {
+    margin-top: 0.5rem;
+  }
+  .heroIndex {
+    bottom: 1.2rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    font-size: 0.62rem;
+  }
+  .profile,
+  .anatomy,
+  .scale,
+  .gallery,
+  .sources {
+    padding: 5rem 1.5rem;
+  }
+  .sectionIntro h2,
+  .habitat h2,
+  .continue h2 {
+    font-size: clamp(3.2rem, 12vw, 5rem);
+  }
+  .facts {
+    gap: 0 1.3rem;
+  }
+  .facts > div {
+    min-height: 6rem;
+  }
+  .facts strong {
+    font-size: 1.3rem;
+  }
+  .anatomyFrame {
+    min-height: 21rem;
+    padding: 1rem 0.2rem;
+  }
+  .marker {
+    width: 44px;
+    height: 44px;
+    box-shadow: 0 0 0 4px #dab87529;
+    transform: translate(
+      calc(-50% + var(--marker-dx, 0px)),
+      calc(-50% + var(--marker-dy, 0px))
+    );
+  }
+  .species[data-species-detail="pterosaur"]
+    .marker[data-species-hotspot="s03-cranial-crest"] {
+    --marker-dx: -43px;
+    --marker-dy: -15px;
+  }
+  .species[data-species-detail="pterosaur"]
+    .marker[data-species-hotspot="s03-flight"] {
+    --marker-dx: 4px;
+    --marker-dy: 25px;
+  }
+  .species[data-species-detail="pterosaur"]
+    .marker[data-species-hotspot="s03-wing-anatomy"] {
+    --marker-dx: 30px;
+    --marker-dy: -35px;
+  }
+  .species[data-species-detail="pterosaur"]
+    .marker[data-species-hotspot="s03-diet"] {
+    --marker-dx: 2px;
+    --marker-dy: 35px;
+  }
+  .species[data-species-detail="tyrannosaurus-rex"]
+    .marker[data-species-hotspot="s06-skull"] {
+    --marker-dx: -25px;
+    --marker-dy: -12px;
+  }
+  .species[data-species-detail="tyrannosaurus-rex"]
+    .marker[data-species-hotspot="s06-teeth"] {
+    --marker-dx: -10px;
+    --marker-dy: 26px;
+  }
+  .species[data-species-detail="tyrannosaurus-rex"]
+    .marker[data-species-hotspot="s06-vision"] {
+    --marker-dx: 30px;
+    --marker-dy: 10px;
+  }
+  .species[data-species-detail="pterosaur"] .marker::after,
+  .species[data-species-detail="tyrannosaurus-rex"]
+    .marker[data-species-hotspot="s06-skull"]::after,
+  .species[data-species-detail="tyrannosaurus-rex"]
+    .marker[data-species-hotspot="s06-teeth"]::after,
+  .species[data-species-detail="tyrannosaurus-rex"]
+    .marker[data-species-hotspot="s06-vision"]::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - var(--marker-dx));
+    top: calc(50% - var(--marker-dy));
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--exhibit-accent);
+    box-shadow: 0 0 0 3px #0913109c;
+    pointer-events: none;
+  }
+  .markerLabel {
+    display: none;
+  }
+  .noteHeading {
+    display: block;
+  }
+  .noteList {
+    grid-template-columns: 1fr;
+  }
+  .noteThumb {
+    flex-basis: 4.6rem;
+    height: 4.3rem;
+  }
+  .noteState {
+    font-size: 0.6rem;
+  }
+  .scaleContent {
+    padding: 1rem 0;
+  }
+  .habitat {
+    min-height: 42rem;
+    align-items: end;
+  }
+  .habitat:before {
+    background: linear-gradient(0deg, #07120ff2, #07120fce 58%, #07120f2a);
+  }
+  .habitatCopy {
+    padding: 6rem 1.5rem 4rem;
+  }
+  .galleryGrid {
+    grid-template-columns: 1fr;
+  }
+  .galleryGrid figure:only-child {
+    grid-column: auto;
+  }
+  .galleryGrid img {
+    height: 19rem;
+  }
+  .sources ol {
+    grid-template-columns: 1fr;
+  }
+  .continue {
+    padding: 5rem 1.5rem 6rem;
+  }
+  .neighbours {
+    gap: 1rem;
+  }
+  .neighbours a strong {
+    font-size: 1.6rem;
+  }
+  .noteFooter button {
+    font-size: 0.62rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroEnvironment img {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero {
+    padding-inline: 1rem;
+  }
+  .species[data-species-detail="ornitholestes"] .hero h1 {
+    font-size: 3.1rem;
+  }
+  .species[data-species-detail="tyrannosaurus-rex"] .hero h1 {
+    font-size: 3rem;
+  }
+}

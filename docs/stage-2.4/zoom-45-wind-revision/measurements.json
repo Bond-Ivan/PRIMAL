@@ -1,0 +1,98 @@
+{
+  "desktop": {
+    "zoom": 1.455,
+    "progress": 75,
+    "viewport": {
+      "left": 0,
+      "right": 1440,
+      "top": 0,
+      "bottom": 900
+    },
+    "base": {
+      "left": -504.12579345703125,
+      "right": 1716.7499389648438,
+      "top": -396.7649841308594,
+      "bottom": 991.3050842285156
+    },
+    "hero": {
+      "left": 299.0656433105469,
+      "right": 1271.2330017089844,
+      "top": 274.3722229003906,
+      "bottom": 760.4558715820312
+    },
+    "baseCoversViewport": true,
+    "heroFitsHorizontally": true,
+    "darkOverlayCount": 0,
+    "wind": {
+      "fern-left": "5.21s",
+      "foreground-right": "6.21s",
+      "canopy-top": "8.5s",
+      "dew-leaf": "4.57s",
+      "extra-leaf": "6.5s"
+    }
+  },
+  "tablet": {
+    "zoom": 1.455,
+    "progress": 75,
+    "viewport": {
+      "left": 0,
+      "right": 768,
+      "top": 0,
+      "bottom": 1024
+    },
+    "base": {
+      "left": -268.86407470703125,
+      "right": 915.5968627929688,
+      "top": -451.4286193847656,
+      "bottom": 1127.8829040527344
+    },
+    "hero": {
+      "left": 169.99916076660156,
+      "right": 755.5230255126953,
+      "top": 569.8624877929688,
+      "bottom": 862.613037109375
+    },
+    "baseCoversViewport": true,
+    "heroFitsHorizontally": true,
+    "darkOverlayCount": 0,
+    "wind": {
+      "fern-left": "5.21s",
+      "foreground-right": "6.21s",
+      "canopy-top": "8.5s",
+      "dew-leaf": "4.57s",
+      "extra-leaf": "6.5s"
+    }
+  },
+  "mobile": {
+    "zoom": 1.276,
+    "progress": 75,
+    "viewport": {
+      "left": 0,
+      "right": 390,
+      "top": 0,
+      "bottom": 844
+    },
+    "base": {
+      "left": -72.84540557861328,
+      "right": 454.4557418823242,
+      "top": -210.3253631591797,
+      "bottom": 930.8582305908203
+    },
+    "hero": {
+      "left": 2.9493424892425537,
+      "right": 381.0252091884613,
+      "top": 463.80609130859375,
+      "bottom": 652.8340454101562
+    },
+    "baseCoversViewport": true,
+    "heroFitsHorizontally": true,
+    "darkOverlayCount": 0,
+    "wind": {
+      "fern-left": "5.21s",
+      "foreground-right": "6.21s",
+      "canopy-top": "8.5s",
+      "dew-leaf": "4.57s",
+      "extra-leaf": "6.5s"
+    }
+  }
+}

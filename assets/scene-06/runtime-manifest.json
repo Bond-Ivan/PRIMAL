@@ -1,0 +1,120 @@
+{
+  "base": {
+    "source": "assets/scene-06/working/s06-volcanic-base.png",
+    "sourceSha256": "5a77ccbd5eeee9c8afa9be1a477ba0f59c52a447533ccb5d5de2bdb3d76dd2c5",
+    "runtime": "public/assets-optimized/scene-06/s06-volcanic-base.webp",
+    "runtimeSha256": "2cbd1098572b400aa8ac5418c81f6f4434e97c4a18cd6bad85d11f5f4cd0ab53",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "volcano": {
+    "source": "assets/scene-06/working/s06-volcano-master.png",
+    "sourceSha256": "ae131589a2528594a3c33a0a325beea59b815be560e8ccff18705eb8d077ff39",
+    "featherMask": "assets/scene-06/masks/volcano-base-feather.png",
+    "featherSha256": "9f4e5ba3319de9246ad3b729458781623ea0d4ec829c42eeef4e1b9aa2a52a03",
+    "runtime": "public/assets-optimized/scene-06/s06-volcano-master.webp",
+    "runtimeSha256": "39fcd02920ec629ed4c078ea0a0eb5f86e06cf206e512c5bcafbbfdb586016e9",
+    "size": [
+      1717,
+      916
+    ]
+  },
+  "smoke": {
+    "source": "assets/scene-06/working/s06-volcanic-smoke-rig.png",
+    "sourceSha256": "aaaff153b360d1b4f130645467130d2557b4f137ff76cf99136c2b7fb0abe2b0",
+    "runtime": "public/assets-optimized/scene-06/s06-volcanic-smoke-rig.webp",
+    "runtimeSha256": "2032f3781f89511301a1600a15bf4094d2d969d0e8a868da257bfcd844908ef2",
+    "size": [
+      1342,
+      1648
+    ]
+  },
+  "distant": {
+    "source": "assets/scene-06/working/s06-rocks-distant.png",
+    "sourceSha256": "0d4e03d4f4f6f6d23221637aaf8f9278022a0a8e77bce43a45897e5bda1639af",
+    "featherMask": "assets/scene-06/masks/distant-base-feather.png",
+    "featherSha256": "5b7dd87fc733d6fd5c2b4af17712bd478a90d68e9c4e3867b00a3ec257a3253a",
+    "runtime": "public/assets-optimized/scene-06/s06-rocks-distant.webp",
+    "runtimeSha256": "6bac93a8d7d6be828a63cb67a52c3986d814d2e1b128af8fba2314ea22a5717a",
+    "size": [
+      1914,
+      822
+    ]
+  },
+  "mid": {
+    "source": "assets/scene-06/working/s06-rocks-midground.png",
+    "sourceSha256": "a5d741a2cac6dad21ce775c4cef0db5d8d6f8aef74b23c22ac55a22c10098774",
+    "featherMask": "assets/scene-06/masks/mid-base-feather.png",
+    "featherSha256": "e6217244a219bf6c1d1aa62e85e58696058b82568553d1af4d26e51a3b48048e",
+    "runtime": "public/assets-optimized/scene-06/s06-rocks-midground.webp",
+    "runtimeSha256": "d8e126cb8b4017c8c2ada3315d9d4eac06ed65e638923906da86d060904a4160",
+    "size": [
+      1914,
+      822
+    ]
+  },
+  "ferns": {
+    "source": "assets/scene-06/working/s06-foreground-ferns.png",
+    "sourceSha256": "e574ef2a22543940d8bb2e2d7d9988b4578f683ee4603f84fd00577198056653",
+    "runtime": "public/assets-optimized/scene-06/s06-foreground-ferns.webp",
+    "runtimeSha256": "d2913ca964dca5de47ee8a2ae9b178e4a11f6ad1797735645debf09e1a6e98f1",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "boulders": {
+    "source": "assets/scene-06/working/s06-foreground-boulders.png",
+    "sourceSha256": "0088b5f6b3ad8de73743f1f37678aceb4037314d101a29b8aad0f09e4b96b871",
+    "runtime": "public/assets-optimized/scene-06/s06-foreground-boulders.webp",
+    "runtimeSha256": "52a053310f3afeb17ef297b75204398ff3a6054be492cef475eb0567617be8cf",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "tree": {
+    "source": "assets/scene-06/working/s06-foreground-tree.png",
+    "sourceSha256": "73da199c0cc4869f686e77d113532eba7ef8fb95419c13c1ae147922c8de703e",
+    "runtime": "public/assets-optimized/scene-06/s06-foreground-tree.webp",
+    "runtimeSha256": "1ed605e94c701a9107043170007dbc4157e30b19433d94fe6c59425c35139ddc",
+    "size": [
+      1448,
+      1086
+    ]
+  },
+  "reveal": {
+    "source": "assets/scene-06/working/s06-main-reveal-rock.png",
+    "sourceSha256": "12c03d83d49c1ca6b2e5907b6043f621e2a58d33cb7a78631d8a04436e076974",
+    "runtime": "public/assets-optimized/scene-06/s06-main-reveal-rock.webp",
+    "runtimeSha256": "653a4dcce04feb4370e041a3e39124080e6122d20abeba4f2ef0c0b1658d231b",
+    "size": [
+      1086,
+      1448
+    ]
+  },
+  "master": {
+    "source": "assets/scene-06/working/s06-trex-master.png",
+    "sourceSha256": "b42af8f0591d871e151bf21f878ffe5e5522f9f1137f529c77b630ad9101c3c1",
+    "runtime": "public/assets-optimized/scene-06/s06-trex-master.webp",
+    "runtimeSha256": "6911e30aa4dffc7df1a2a7cdb0cef27e1906ac4f8ad1a793cdedb04b7e417ce7",
+    "size": [
+      2106,
+      1014
+    ]
+  },
+  "closeup": {
+    "source": "assets/scene-06/working/s06-trex-closeup.png",
+    "sourceSha256": "7c1648e6b7f328ccabbcfa45a90361707f8e420d50bf440b48767e57f3145029",
+    "featherMask": "assets/scene-06/masks/closeup-tip-feather.png",
+    "featherSha256": "daa8ec8d4946baab73876b26b19967fdfe47e1bdb139ebf3fb4c1211569de1fd",
+    "runtime": "public/assets-optimized/scene-06/s06-trex-closeup.webp",
+    "runtimeSha256": "cb3ecf89242265fd6f3278d649c7fa77e2bc5955e87662706bc08d3e657ea908",
+    "size": [
+      1736,
+      1021
+    ]
+  }
+}

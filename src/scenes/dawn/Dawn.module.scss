@@ -1,0 +1,903 @@
+.scene {
+  position: relative;
+  height: 260svh;
+  overflow-x: clip;
+  background: #081813;
+}
+.viewport {
+  position: relative;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(circle at 67% 35%, #6a6648, #10261f 70%);
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  overflow: hidden;
+}
+.position {
+  position: absolute;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.scrollTransform,
+.pointerTransform,
+.microTransform,
+.position picture,
+.position img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.position img {
+  object-fit: contain;
+}
+.worldCamera,
+.worldIdle,
+.worldPointer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.worldCamera {
+  z-index: 0;
+  transform-origin: 59% 84%;
+}
+.worldIdle {
+  will-change: transform;
+}
+.valleyBase {
+  position: absolute;
+  inset: -3%;
+  overflow: hidden;
+}
+.valleyBase picture,
+.valleyBase img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.valleyBase img {
+  object-fit: cover;
+  object-position: 54% center;
+}
+.waterCanvas {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.45;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.distantFigure,
+.heroFigure {
+  position: absolute;
+  transform: translate(-51%, -99%);
+  pointer-events: none;
+}
+.distantFigure picture,
+.distantFigure img,
+.heroFigure picture,
+.heroFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.distantFigure {
+  z-index: 1;
+  width: 16%;
+  left: 85%;
+  top: 69%;
+  opacity: 0.78;
+  filter: saturate(0.67) brightness(0.67);
+}
+.heroFigure {
+  z-index: 2;
+  width: 46.4%;
+  left: 59%;
+  top: 85%;
+  filter: saturate(0.82) brightness(0.85);
+}
+.heroFigure img,
+.distantFigure img {
+  position: relative;
+  z-index: 2;
+}
+.footShadow {
+  position: absolute;
+  z-index: 1;
+  bottom: -1.5%;
+  width: 12%;
+  height: 5%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #020905ef 8%,
+    #06120caa 48%,
+    transparent 74%
+  );
+  filter: blur(3px);
+}
+.ambientShadow {
+  position: absolute;
+  z-index: 0;
+  left: 32%;
+  bottom: -3.5%;
+  width: 47%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #030a07ad, transparent 72%);
+  filter: blur(8px);
+}
+.heroRear {
+  left: 35%;
+}
+.heroMiddle {
+  left: 48%;
+}
+.heroFront {
+  left: 62%;
+}
+.distantFigure .footShadow {
+  width: 15%;
+  height: 6%;
+  filter: blur(1px);
+}
+.distantFigure .ambientShadow {
+  left: 36%;
+  bottom: -4%;
+  width: 45%;
+  height: 9%;
+  filter: blur(3px);
+}
+.distantRear {
+  left: 37%;
+}
+.distantFront {
+  left: 63%;
+}
+.footOccluder {
+  position: absolute;
+  z-index: 3;
+  left: 64%;
+  top: 81.5%;
+  width: 11%;
+  filter: brightness(0.7) saturate(0.68) blur(0.8px);
+}
+.footOccluder img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.deep-fog {
+  inset: 7% -5% auto;
+  width: 110%;
+  height: 72%;
+  opacity: 0.28;
+}
+.sunbeams {
+  inset: 0;
+  width: 100%;
+  height: 90%;
+  opacity: 0.58;
+  mix-blend-mode: screen;
+}
+.tree-massive {
+  width: max(48vw, 74svh);
+  height: auto;
+  aspect-ratio: 1086 / 1448;
+  left: -25%;
+  bottom: -10%;
+  filter: brightness(0.7) saturate(0.72);
+}
+.canopy-top {
+  width: 118%;
+  height: 46%;
+  left: -9%;
+  top: -7%;
+  filter: brightness(0.66) saturate(0.76);
+}
+.fern-left {
+  width: 49%;
+  height: 49%;
+  left: -17%;
+  bottom: -13%;
+  filter: brightness(0.62) saturate(0.73);
+}
+.foreground-right {
+  width: 46%;
+  height: 50%;
+  right: -13%;
+  bottom: -13%;
+  filter: brightness(0.66) saturate(0.76);
+}
+.dew-leaf {
+  width: 53%;
+  height: 50%;
+  right: -19%;
+  top: 1%;
+  filter: brightness(0.68) saturate(0.7);
+}
+.extraLeaf {
+  width: 20%;
+  height: 24%;
+  right: -9%;
+  bottom: -11%;
+  filter: brightness(0.58) saturate(0.68);
+}
+.pollen {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.65;
+  mix-blend-mode: screen;
+}
+.transitionVeil {
+  position: absolute;
+  z-index: 82;
+  inset: 0;
+  background: radial-gradient(circle at 75% 40%, transparent 14%, #071b13 85%);
+  opacity: 0;
+  pointer-events: none;
+}
+.heroCopy,
+.chapterCopy {
+  position: absolute;
+  z-index: 90;
+  top: 27%;
+  left: clamp(1.4rem, 8vw, 12rem);
+  max-width: min(48rem, 57vw);
+  text-shadow:
+    0 2px 12px #000c,
+    0 4px 30px #0009;
+}
+.overline {
+  font-size: clamp(0.7rem, 0.8vw, 0.84rem);
+  color: #dfbd79;
+  letter-spacing: 0.26em;
+  font-weight: 600;
+  margin: 0 0 1.2rem;
+}
+.heroCopy h1,
+.chapterCopy h2 {
+  font: 400 clamp(4.8rem, 8.5vw, 9.2rem)/0.86 var(--font-display);
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.heroCopy em,
+.chapterCopy em {
+  font-weight: 400;
+}
+.intro {
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  line-height: 1.55;
+  color: #f1ead8;
+  margin: 1.8rem 0 2.3rem;
+  max-width: 30rem;
+}
+.begin {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 2.3rem;
+  border: 1px solid #e3c990;
+  padding: 0.95rem 1.15rem;
+  background: #d6b77b;
+  color: #11231c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  box-shadow: 0 5px 25px #0005;
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.begin:hover {
+  background: #efcf94;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 30px #0006;
+}
+.begin:active {
+  transform: translateY(0);
+}
+.begin span {
+  font-size: 1.2rem;
+}
+.chapterCopy {
+  top: 30%;
+  opacity: 0;
+  visibility: hidden;
+}
+.chapterCopy h2 {
+  font-size: clamp(4.5rem, 8vw, 8.4rem);
+}
+.chapterCopy > p:last-child {
+  max-width: 27rem;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+.bottomRail {
+  position: absolute;
+  z-index: 91;
+  bottom: 1.8rem;
+  left: clamp(1.4rem, 4vw, 4rem);
+  right: clamp(1.4rem, 4vw, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #f1ead8;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-shadow: 0 1px 10px #000;
+}
+.sceneIndex {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #c8b48a;
+}
+.sceneIndex span:first-child {
+  font-size: 1.1rem;
+  color: #f8e7be;
+}
+.divider {
+  height: 1px;
+  width: 3.8rem;
+  background: #c8b48a;
+}
+.era span {
+  color: var(--gold);
+  margin: 0 0.55rem;
+}
+.scrollCue span {
+  font-size: 1.2rem;
+  margin-left: 0.75rem;
+}
+.fieldTrigger {
+  position: absolute;
+  z-index: 92;
+  right: clamp(1.4rem, 6vw, 7rem);
+  bottom: 7.5rem;
+  border: 1px solid #e3c990b0;
+  background: #10271fd9;
+  color: #f7e9c8;
+  padding: 0.85rem 1rem;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s,
+    background 0.2s;
+}
+.fieldTrigger span {
+  font-size: 1.15rem;
+  margin-left: 1.8rem;
+}
+.fieldVisible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.fieldTrigger:hover {
+  background: #234334;
+}
+.playing .deep-fog .microTransform {
+  animation: fogLeft 32s ease-in-out infinite alternate;
+}
+.playing .fern-left .microTransform {
+  transform-origin: 43% 96%;
+  animation: fernSway 5.21s ease-in-out -1.29s infinite alternate;
+}
+.playing .foreground-right .microTransform {
+  transform-origin: 73% 94%;
+  animation: rightSway 6.21s ease-in-out -3.29s infinite alternate;
+}
+.playing .canopy-top .microTransform {
+  transform-origin: 48% 4%;
+  animation: canopySway 8.5s ease-in-out -2.07s infinite alternate;
+}
+.playing .dew-leaf .microTransform {
+  transform-origin: 93% 90%;
+  animation: dewSway 4.57s ease-in-out -2.29s infinite alternate;
+}
+.playing .extraLeaf .microTransform {
+  transform-origin: 84% 95%;
+  animation: extraLeafSway 6.5s ease-in-out -3.64s infinite alternate;
+}
+.playing .pollen .microTransform {
+  animation: pollenDrift 18s ease-in-out infinite alternate;
+}
+.playing .sunbeams .microTransform {
+  animation: lightPulse 11s ease-in-out infinite alternate;
+}
+@keyframes fogLeft {
+  to {
+    transform: translate3d(-2.5%, 1%, 0);
+    opacity: 0.75;
+  }
+}
+@keyframes fogRight {
+  to {
+    transform: translate3d(2%, 0, 0);
+    opacity: 0.75;
+  }
+}
+@keyframes fernSway {
+  from {
+    transform: rotate(-1.4deg) translate3d(-4px, 0, 0);
+  }
+  to {
+    transform: rotate(2deg) translate3d(6px, -3px, 0);
+  }
+}
+@keyframes rightSway {
+  from {
+    transform: rotate(1.3deg) translate3d(5px, 0, 0);
+  }
+  to {
+    transform: rotate(-1.5deg) translate3d(-5px, -3px, 0);
+  }
+}
+@keyframes canopySway {
+  from {
+    transform: rotate(-0.6deg) translate3d(-4px, 0, 0);
+  }
+  to {
+    transform: rotate(0.75deg) translate3d(5px, 1px, 0);
+  }
+}
+@keyframes dewSway {
+  from {
+    transform: rotate(-1.15deg) translate3d(-4px, 0, 0);
+  }
+  to {
+    transform: rotate(1.35deg) translate3d(4px, 1px, 0);
+  }
+}
+@keyframes extraLeafSway {
+  from {
+    transform: rotate(-1.6deg) translate3d(-4px, 0, 0);
+  }
+  to {
+    transform: rotate(1.8deg) translate3d(5px, -2px, 0);
+  }
+}
+@keyframes pollenDrift {
+  to {
+    transform: translate3d(-1.2%, -2.5%, 0);
+    opacity: 0.7;
+  }
+}
+@keyframes lightPulse {
+  to {
+    opacity: 0.62;
+  }
+}
+.static {
+  height: 100svh;
+}
+.static .worldCamera {
+  transform: scale(1);
+}
+.static .chapterCopy {
+  opacity: 1;
+  visibility: visible;
+  top: auto;
+  bottom: 6rem;
+  max-width: 25rem;
+}
+.static .chapterCopy h2 {
+  font-size: clamp(2rem, 3vw, 3.5rem);
+}
+.static .chapterCopy > p:last-child {
+  display: none;
+}
+.static .fieldTrigger {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.static .heroCopy {
+  top: 17%;
+}
+@media (min-width: 2000px) {
+  .heroCopy,
+  .chapterCopy {
+    left: 10%;
+  }
+  .heroFigure {
+    width: 44.8%;
+    left: 61%;
+  }
+  .tree-massive {
+    width: max(43vw, 74svh);
+    left: -22%;
+  }
+}
+@media (max-width: 1024px) {
+  .scene {
+    height: 235svh;
+  }
+  .heroCopy,
+  .chapterCopy {
+    left: 6%;
+    max-width: 62vw;
+  }
+  .heroCopy h1 {
+    font-size: clamp(4rem, 9vw, 7rem);
+  }
+  .tree-massive {
+    width: max(60vw, 74svh);
+    left: -34%;
+  }
+  .heroFigure {
+    width: 52.4%;
+    left: 62.7%;
+  }
+  .dew-leaf {
+    width: 63%;
+    right: -22%;
+  }
+  .static {
+    height: 100svh;
+  }
+}
+@media (max-width: 700px) {
+  .scene {
+    height: 215svh;
+  }
+  .static {
+    height: 100svh;
+    min-height: 43rem;
+  }
+  .valley-base img {
+    object-position: 61% center;
+  }
+  .distantFigure {
+    width: 25%;
+    left: 82%;
+    top: 74%;
+  }
+  .heroFigure {
+    width: 76%;
+    left: 51%;
+    top: 77%;
+  }
+  .worldCamera {
+    transform-origin: 51% 74%;
+  }
+  .footOccluder {
+    left: 57%;
+    top: 73%;
+    width: 25%;
+  }
+  .tree-massive {
+    width: max(95vw, 70svh);
+    left: -58%;
+    bottom: -9%;
+  }
+  .canopy-top {
+    width: 210%;
+    left: -74%;
+    height: 36%;
+    top: -5%;
+  }
+  .fern-left {
+    width: 92%;
+    left: -45%;
+    bottom: -11%;
+    height: 42%;
+  }
+  .foreground-right {
+    width: 110%;
+    right: -56%;
+    bottom: -11%;
+    height: 38%;
+  }
+  .dew-leaf {
+    width: 103%;
+    right: -49%;
+    top: 10%;
+    height: 34%;
+  }
+  .extraLeaf {
+    width: 44%;
+    right: -22%;
+    bottom: -8%;
+    height: 22%;
+  }
+  .heroCopy {
+    top: 23%;
+    left: 1.4rem;
+    max-width: calc(100% - 2.8rem);
+  }
+  .heroCopy h1 {
+    font-size: clamp(3.8rem, 15vw, 6rem);
+  }
+  .intro {
+    max-width: 17rem;
+    font-size: 1rem;
+    margin: 1rem 0 1.5rem;
+  }
+  .chapterCopy {
+    top: 27%;
+    left: 1.4rem;
+    max-width: calc(100% - 2.8rem);
+  }
+  .chapterCopy h2 {
+    font-size: clamp(3.5rem, 14vw, 5.8rem);
+  }
+  .bottomRail {
+    bottom: 1.2rem;
+  }
+  .era {
+    display: none;
+  }
+  .scrollCue {
+    font-size: 0.62rem;
+  }
+  .fieldTrigger {
+    bottom: 5.6rem;
+    right: 1.4rem;
+  }
+  .static .heroCopy {
+    top: 16%;
+  }
+  .static .chapterCopy {
+    bottom: 5rem;
+  }
+}
+@media (max-width: 360px) {
+  .heroCopy h1 {
+    font-size: 3.5rem;
+  }
+  .intro {
+    max-width: 15rem;
+  }
+  .begin {
+    padding: 0.8rem;
+    gap: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playing .microTransform {
+    animation: none !important;
+  }
+  .begin,
+  .fieldTrigger {
+    transition: none;
+  }
+}
+
+@media (max-width: 680px) {
+  :global(:lang(ru)) .heroCopy {
+    top: max(8.3rem, 19svh);
+    max-width: calc(100% - 2rem);
+    left: 1rem;
+  }
+  :global(:lang(ru)) .heroCopy h1 {
+    font-size: clamp(3rem, 12vw, 4.8rem);
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+  }
+  :global(:lang(ru)) .heroCopy .intro {
+    max-width: 22rem;
+  }
+}
+
+// Stage 11.4.1: every supplied image retains its 1672 × 941 registration.
+.registeredFrame {
+  position: absolute;
+  width: max(100vw, 177.683svh);
+  aspect-ratio: 1672 / 941;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.registeredFrame picture,
+.registeredFrame > picture,
+.registeredFrame picture img,
+.terrainSurface > picture,
+.terrainSurface > picture img,
+.valleyMist > picture,
+.valleyMist > picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.registeredFrame img {
+  object-fit: fill;
+}
+.depthPlane,
+.depthPointer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.depthPlane {
+  opacity: 0;
+  transform-origin: 59% 84%;
+  transition: opacity 0.35s ease;
+}
+.depthReady {
+  opacity: 1;
+}
+.depth_sky {
+  z-index: 1;
+}
+.depth_distant {
+  z-index: 2;
+}
+.depth_right {
+  z-index: 3;
+}
+.depth_side {
+  z-index: 25;
+}
+.depth_fern {
+  z-index: 58;
+}
+.depth_branch {
+  z-index: 59;
+}
+.worldCamera {
+  z-index: 5;
+}
+.valleyBase,
+.terrainSurface,
+.valleyMist {
+  position: absolute;
+  inset: 0;
+}
+.valleyBase {
+  overflow: visible;
+}
+.valleyBase img {
+  object-fit: fill;
+}
+.fallbackHidden {
+  visibility: hidden;
+  transition: visibility 0s linear 0.36s;
+}
+.terrainSurface,
+.valleyMist {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.terrainSurface.depthReady,
+.valleyMist.depthReady {
+  opacity: 1;
+}
+.valleyMist {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+.playing .valleyMist.depthReady img {
+  animation: valleyMistDrift 32s ease-in-out infinite alternate;
+}
+@keyframes valleyMistDrift {
+  from {
+    transform: translate3d(-0.25%, 0, 0);
+    opacity: 0.58;
+  }
+  to {
+    transform: translate3d(0.25%, 0.15%, 0);
+    opacity: 0.68;
+  }
+}
+.heroFigure {
+  width: 42.6%;
+  left: 58.5%;
+  top: 83.4%;
+  z-index: 3;
+}
+.distantFigure {
+  width: 13.34%;
+  left: 81.8%;
+  top: 67.1%;
+  z-index: 2;
+}
+.footOccluder {
+  left: 63%;
+  top: 80.1%;
+  width: 9.87%;
+  z-index: 4;
+}
+.waterV2 {
+  position: absolute;
+  left: 26.794%;
+  top: 52.073%;
+  width: 28.708%;
+  height: 30.181%;
+  z-index: 1;
+  opacity: 0.52;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.depth_side img {
+  filter: brightness(0.8) saturate(0.82);
+}
+.depth_fern img,
+.depth_branch img {
+  filter: brightness(0.69) saturate(0.76);
+}
+@media (max-width: 1024px) {
+  .heroFigure {
+    width: 40%;
+    left: 54%;
+  }
+  .distantFigure {
+    left: 76%;
+  }
+  .footOccluder {
+    left: 58.5%;
+  }
+}
+@media (max-width: 1024px) and (max-aspect-ratio: 4 / 5) {
+  .heroFigure {
+    width: 35%;
+    left: 51%;
+  }
+  .distantFigure {
+    left: 67%;
+  }
+  .footOccluder {
+    left: 55.5%;
+  }
+}
+@media (max-width: 700px) {
+  .registeredFrame {
+    left: calc(50% - 12svh);
+  }
+  .heroFigure {
+    width: 37%;
+    left: 49%;
+  }
+  .distantFigure {
+    left: 67%;
+  }
+  .footOccluder {
+    left: 53.5%;
+  }
+}
+@media (max-width: 360px) {
+  .bottomRail {
+    gap: 0.35rem;
+  }
+  .sceneIndex .divider {
+    width: 2rem;
+  }
+  .scrollCue {
+    white-space: nowrap;
+    letter-spacing: 0.08em;
+    font-size: 0.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .depthPlane,
+  .terrainSurface,
+  .valleyMist,
+  .fallbackHidden {
+    transition: none;
+  }
+}
+
+.static .depthPlane,
+.static .terrainSurface,
+.static .valleyMist,
+.static .fallbackHidden {
+  transition: none;
+}

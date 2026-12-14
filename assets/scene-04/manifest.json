@@ -1,0 +1,460 @@
+{
+  "chapter": "04 River of Armor",
+  "stage": "5.0 working asset preparation",
+  "originals": [
+    {
+      "file": "originals/s04-river-intro.png",
+      "source_filename": "a_cinematic_ultra_detailed_prehistoric_primeval_r.png",
+      "sha256": "079f0cb5868e0014f95dd4562b8cfa57cc8acc97f1b95e67c32a9719cc615b6a"
+    },
+    {
+      "file": "originals/s04-triceratops-composition.png",
+      "source_filename": "a_cinematic_hyper_realistic_prehistoric_river_sce.png",
+      "sha256": "f6baede085960598b0501f8d46b9d2f5bdb0ad16c1a70c27d41f0bd7bbcfc776"
+    },
+    {
+      "file": "originals/s04-triceratops-isolated-master.png",
+      "source_filename": "a_highly_detailed_cinematic_photorealistic_cgi_st.png",
+      "sha256": "04c5dbfd58616192a38a48c4b464e88b384722b77b640d10b8118fc1a9d64ec3"
+    },
+    {
+      "file": "originals/s04-crocodilian-surface.png",
+      "source_filename": "a_hyper_realistic_cinematic_ultra_detailed_prehi.png",
+      "sha256": "a0e440a4113b5ad04f4347a3f65ef4a356f0fbcc8881ec951c2a5d7f618cf57f"
+    },
+    {
+      "file": "originals/s04-crocodilian-open-jaws.png",
+      "source_filename": "a_hyper_realistic_cinematic_ultra_detailed_actio.png",
+      "sha256": "fe8fdff0c62cff45cb07749625fdf73d00aef8f97daa392203c0460c6f42088c"
+    },
+    {
+      "file": "originals/s04-split-level-master.png",
+      "source_filename": "a_cinematic_ultra_detailed_split_view_over_under.png",
+      "sha256": "7f065ea9f5f85e7b533d4906f2d1aac02e03bfd87c06f070ddb6747bebb264c7"
+    },
+    {
+      "file": "originals/s04-underwater-bed.png",
+      "source_filename": "a_highly_detailed_cinematic_underwater_scene_of_a.png",
+      "sha256": "ed030541d6c3d720e457d43e8cf52a6d065dce5d6463540ccff964020d4d6492"
+    },
+    {
+      "file": "originals/s04-vegetation-left.png",
+      "source_filename": "a_photorealistic_highly_detailed_png_style_botani.png",
+      "sha256": "b527407c4c64855ba34fe1705fba167baff7a708f9156250c80f6e9d51a92120"
+    },
+    {
+      "file": "originals/s04-vegetation-right.png",
+      "source_filename": "a_high_detail_photorealistic_cg_botanical_png_comp.png",
+      "sha256": "4dc9fde51b288fa791b1c57590bc624e84ccea9c2838bf7b15b9740d516822db"
+    },
+    {
+      "file": "originals/s04-foreground-rocks.png",
+      "source_filename": "a_high_detail_realistic_png_isolated_cutout_of_a.png",
+      "sha256": "5a2b51f718e99f5d77d8d155fc641e0f32aa9f04f3be97d65e62d516e9424b3d"
+    },
+    {
+      "file": "originals/s04-cycad-tree.png",
+      "source_filename": "a_highly_detailed_photorealistic_isolated_png_of.png",
+      "sha256": "0659d038343cbdad272594581764c1603046ea5856443682f20157c6c9d414e8"
+    }
+  ],
+  "resources": [
+    {
+      "file": "assets/s04-river-base.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "role": "Opaque river establishing plate; shared base for initial two phases; near foliage baked in.",
+      "status": "working",
+      "sha256": "b4d1f25fd297ec4d0e8a3bc9e0a8417c3401299d8c564b1ba538c0659b3b13fa",
+      "bytes": 2640190
+    },
+    {
+      "file": "references/s04-triceratops-composition-reference.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "role": "Reference / full-frame fallback; not a clean plate",
+      "status": "reference",
+      "sha256": "f5becf6aca96dffc6fa61a1b32e2318cbca762039cfcbadac648c85278bed088",
+      "bytes": 2631119
+    },
+    {
+      "file": "references/s04-crocodilian-surface-reference.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "role": "Reference / full-frame fallback; not a clean plate",
+      "status": "reference",
+      "sha256": "0d553e03a3b605a2c0c15c100529ba8a3208c37dd262c4de8552356e1beb4c8e",
+      "bytes": 2343754
+    },
+    {
+      "file": "references/s04-crocodilian-open-jaws-reference.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "role": "Reference / full-frame fallback; not a clean plate",
+      "status": "reference",
+      "sha256": "7a64eaecdc7411dbb60ac127270b73440ab7ca209efe67662f9ca9bbf7f8bdc3",
+      "bytes": 2682557
+    },
+    {
+      "file": "references/s04-split-level-master-reference.png",
+      "width": 1671,
+      "height": 941,
+      "mode": "RGB",
+      "role": "Reference / full-frame fallback; not a clean plate",
+      "status": "reference",
+      "sha256": "c4fbb4adbc71c9f57481065eee4f5fb2b9a4dbe9a77cb0ec477c7edef3b46915",
+      "bytes": 2725843
+    },
+    {
+      "file": "assets/s04-underwater-bed.png",
+      "width": 1671,
+      "height": 941,
+      "mode": "RGB",
+      "role": "Underwater full frame with baked fish, light and surface; mask additional animation",
+      "status": "working",
+      "sha256": "6e3a71b8693dc246221d8d48fddbf37dda57e58064832fa539296afe5125d008",
+      "bytes": 2578048
+    },
+    {
+      "file": "assets/s04-vegetation-left.png",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "role": "Independent parallax layer; maintain alpha and original dimensions",
+      "status": "working",
+      "edge_rgb_pixels_adjusted": 8843,
+      "edge_crop": "left/bottom",
+      "sha256": "8a402dc548dba26fe2a7bd6adc8daa202c6f3a500b3bb9c8370802d72316655a",
+      "bytes": 2418610
+    },
+    {
+      "file": "assets/s04-vegetation-right.png",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "role": "Independent parallax layer; maintain alpha and original dimensions",
+      "status": "working",
+      "edge_rgb_pixels_adjusted": 10260,
+      "edge_crop": "right/bottom",
+      "sha256": "c7256d624b5f1826fa8b329f7ef476f88fe8fbceab7e014152b247a969c8d8c5",
+      "bytes": 2235319
+    },
+    {
+      "file": "assets/s04-foreground-rocks.png",
+      "width": 1199,
+      "height": 1312,
+      "mode": "RGBA",
+      "role": "Independent parallax layer; maintain alpha and original dimensions",
+      "status": "working",
+      "edge_rgb_pixels_adjusted": 7562,
+      "edge_crop": "left/bottom",
+      "sha256": "69daa72173834712a4769ee19026c794111734984f1d7bbe281703050cd5e683",
+      "bytes": 2504635
+    },
+    {
+      "file": "assets/s04-cycad-tree.png",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "role": "Independent parallax layer; maintain alpha and original dimensions",
+      "status": "working",
+      "edge_rgb_pixels_adjusted": 6936,
+      "edge_crop": "none intended; verify overscan",
+      "sha256": "33c5993e222e1340c513d0403b43abcb0f1a3a97b0d39055cb0e04f7bdaff28c",
+      "bytes": 2422743
+    },
+    {
+      "file": "assets/s04-triceratops-near-wet.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "Independent animal with original water patch, full-size registered canvas",
+      "status": "working",
+      "source_canvas": [
+        1672,
+        941
+      ],
+      "alpha_bbox": [
+        109,
+        23,
+        1672,
+        941
+      ],
+      "notes": "Water patch travels with this asset; use minimal parallax and blend into local surface.",
+      "sha256": "86e6a7ca26327305f292123daa9ab2ed20421bf6e13601e526177c9f51623437",
+      "bytes": 2069524
+    },
+    {
+      "file": "assets/s04-triceratops-near-body.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "Optional body-only approximation, water contact edge feathered",
+      "status": "prototype",
+      "source_canvas": [
+        1672,
+        941
+      ],
+      "notes": "No reconstructed feet below water; use waterline mask and compare wet version.",
+      "sha256": "3074af36bf536341e33c5ed437e2be4ea11e77636408544bb0f76b6f9abe7685",
+      "bytes": 1680317
+    },
+    {
+      "file": "assets/s04-triceratops-far-wet.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "Independent animal with original water patch, full-size registered canvas",
+      "status": "working",
+      "source_canvas": [
+        1672,
+        941
+      ],
+      "alpha_bbox": [
+        0,
+        141,
+        543,
+        844
+      ],
+      "notes": "Water patch travels with this asset; use minimal parallax and blend into local surface.",
+      "sha256": "a54ac9143edfeb0b6b2e87d2df0d47e20bfaed6f69553b11b68b58a393832642",
+      "bytes": 347808
+    },
+    {
+      "file": "assets/s04-triceratops-far-body.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "Optional body-only approximation, water contact edge feathered",
+      "status": "prototype",
+      "source_canvas": [
+        1672,
+        941
+      ],
+      "notes": "No reconstructed feet below water; use waterline mask and compare wet version.",
+      "sha256": "5301b034283bd73a0525a3808da9476f91f0479668d12022c5f349e3adec1acc",
+      "bytes": 292333
+    },
+    {
+      "file": "masks/s04-crocodilian-surface-cutout-alpha.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "L",
+      "role": "Manual contour + local GrabCut refinement",
+      "status": "prototype",
+      "sha256": "94de5a45668d97a660ff3c961dd974486b5cbeeb99c3c8b489d5b4bca71e2574",
+      "bytes": 13477
+    },
+    {
+      "file": "assets/s04-crocodilian-surface-cutout.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "Crocodilian eyes/head surface reveal",
+      "status": "prototype",
+      "notes": "Visible anatomy only; no reconstructed submerged body. Use scene-specific water occlusion. Inspect at final scale.",
+      "sha256": "5706ecd74348142ced04458ba19d95af52fe33aec662ece5dd753e29aea6439f",
+      "bytes": 796118
+    },
+    {
+      "file": "masks/s04-crocodilian-jaws-cutout-alpha.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "L",
+      "role": "Manual contour + local GrabCut refinement",
+      "status": "prototype",
+      "sha256": "4f760d77ee71feb16a148c1137bcd2779beca56752bc36c447dcaaa1bf183192",
+      "bytes": 20362
+    },
+    {
+      "file": "assets/s04-crocodilian-jaws-cutout.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "Open jaws cutout; different perspective, separate shot not continuous jaw animation",
+      "status": "prototype",
+      "notes": "Visible anatomy only; no reconstructed submerged body. Use scene-specific water occlusion. Inspect at final scale.",
+      "sha256": "86525746f3f554c59b7f4f2400f6d22a2cc42dd7cc2dcc031a82016f6df9c1fc",
+      "bytes": 1309240
+    },
+    {
+      "file": "masks/s04-river-surface-mask.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "L",
+      "role": "Conservative animated water region, excludes obvious foreground rocks/vegetation",
+      "status": "prototype",
+      "sha256": "e4a8644154dfa2fc397b89626b87c2f79683d83af2ecad5717ad000695376dab",
+      "bytes": 18557
+    },
+    {
+      "file": "masks/s04-crocodilian-surface-water-mask.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "L",
+      "role": "Water mask for original reference shot; do not apply to a different camera plate",
+      "status": "prototype",
+      "sha256": "9e87500ccaca4ed4a368ad22d6799c72bcf70c6859caf0dd079b23e10ec5aa14",
+      "bytes": 13313
+    },
+    {
+      "file": "masks/s04-crocodilian-open-jaws-water-mask.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "L",
+      "role": "Water mask for original reference shot; do not apply to a different camera plate",
+      "status": "prototype",
+      "sha256": "54c6efeb03d51b30ddf558dd36c65dfe2d06e151d445470cb5f452bad4473d9c",
+      "bytes": 12066
+    },
+    {
+      "file": "masks/s04-split-underwater-mask.png",
+      "width": 1671,
+      "height": 941,
+      "mode": "L",
+      "role": "Below-water alpha coverage, same 1671x941 canvas",
+      "status": "prototype",
+      "sha256": "63de7aa3cb37a62cee27a7a7fe97653a9fa25c774d8e0080393c0706b93b0860",
+      "bytes": 4102
+    },
+    {
+      "file": "masks/s04-split-waterline-band.png",
+      "width": 1671,
+      "height": 941,
+      "mode": "L",
+      "role": "Soft animated boundary/refraction band",
+      "status": "prototype",
+      "sha256": "2f19fc72927ab1ccdd401a7c55b83b7fc016991b97908d44cbccca34282b8a20",
+      "bytes": 14813
+    },
+    {
+      "file": "masks/s04-split-caustics-mask.png",
+      "width": 1671,
+      "height": 941,
+      "mode": "L",
+      "role": "Broad underwater floor zone; refine for specific rocks",
+      "status": "prototype",
+      "sha256": "0a94e9315917fba78bac089b38d0193a091c4c7c15b2c0016c1872865d9307c5",
+      "bytes": 3146
+    },
+    {
+      "file": "assets/s04-crocodilian-background-proxy.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "role": "Existing clean river regraded for reveal test; different view from crocodilian reference",
+      "status": "prototype",
+      "sha256": "2ba18243bc52925885b006252b52065f1e9e7ab71aa546b18b706397fa24eaca",
+      "bytes": 2315322
+    },
+    {
+      "file": "assets/s04-triceratops-near-water-patch.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "Approximate original water/reflection patch, registered to the animal",
+      "status": "prototype",
+      "source_canvas": [
+        1672,
+        941
+      ],
+      "notes": "For a layered prototype only; not a physically complete reflection, use wet variant if seam is visible.",
+      "sha256": "c55b2df8e991f87a5ba15ca12810e157d10cf7b8556876eaca84bc8df7b91f64",
+      "bytes": 440390
+    },
+    {
+      "file": "masks/s04-triceratops-near-reflection-mask.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "L",
+      "role": "Local water patch alpha; constrain rippling to water and not anatomy",
+      "status": "prototype",
+      "sha256": "d3646f609224d7cee86cdf5fdbf543df5e5e2363c3153adfe2fa1538ca91a13b",
+      "bytes": 65789
+    },
+    {
+      "file": "assets/s04-triceratops-far-water-patch.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "Approximate original water/reflection patch, registered to the animal",
+      "status": "prototype",
+      "source_canvas": [
+        1672,
+        941
+      ],
+      "notes": "For a layered prototype only; not a physically complete reflection, use wet variant if seam is visible.",
+      "sha256": "e6879db6826aac59e342793145935c62c627f65fd86c644b8fab713d4f7931e2",
+      "bytes": 80590
+    },
+    {
+      "file": "masks/s04-triceratops-far-reflection-mask.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "L",
+      "role": "Local water patch alpha; constrain rippling to water and not anatomy",
+      "status": "prototype",
+      "sha256": "7ab6012ebe1486557a891d616450ec31fc6cae2b9710f44d511812e08ae37a88",
+      "bytes": 18064
+    },
+    {
+      "file": "assets/s04-split-above-water-plate.png",
+      "width": 1671,
+      "height": 941,
+      "mode": "RGB",
+      "role": "Clean above-water source registered to split prototype; full-canvas backing",
+      "status": "prototype",
+      "notes": "Separate from original split reference; no animals. Keep below-water layer opaque where needed.",
+      "sha256": "c99727c6011bb1d403c8fdae90fca655f226637830211c411ecb1974dfdd1857",
+      "bytes": 2604580
+    },
+    {
+      "file": "assets/s04-split-underwater-layer.png",
+      "width": 1671,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "Underwater source with waterline alpha; registered to split prototype",
+      "status": "prototype",
+      "notes": "Only below-water region visible. Fish and caustics are baked; avoid large independent translations without overscan.",
+      "sha256": "e9fe6b379485a79952401a911a51125aa11a7b92b667bebe780068994f833cd7",
+      "bytes": 1235619
+    },
+    {
+      "file": "assets/s04-split-level-clean-prototype.png",
+      "width": 1671,
+      "height": 941,
+      "mode": "RGB",
+      "role": "Animal-free split composite from registered working layers",
+      "status": "prototype",
+      "notes": "Different source camera views; inspect waterline seam in live scene. Fish remain baked.",
+      "sha256": "b9a1098d015e6605f8442e37304a19dcacd421d4e20c9f7d4cb051983318eb76",
+      "bytes": 2649341
+    }
+  ],
+  "edge_adjustments": {
+    "vegetation-left": 8843,
+    "vegetation-right": 10260,
+    "foreground-rocks": 7562,
+    "cycad-tree": 6936,
+    "triceratops": 8203
+  },
+  "notes": [
+    "All original images preserved byte-for-byte.",
+    "Masks and crocodilian cutouts are starter prototypes, not browser-accepted.",
+    "No true clean registered background for the crocodilian source shots exists.",
+    "No new image generation; split is a composite."
+  ],
+  "validation": {
+    "originals_sha256_verified": 11,
+    "all_resource_png_verified": 32,
+    "foliage_and_rocks_alpha_unchanged": true,
+    "triceratops_alpha_reconstruction_exact": true,
+    "triceratops_layers_alpha_disjoint": true,
+    "browser_validation": false,
+    "visual_audit": "static previews inspected; masks and proxy plates require runtime acceptance"
+  }
+}

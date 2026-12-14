@@ -1,0 +1,1780 @@
+{
+  "stage": "7.0",
+  "chapter": "06 / The King of the Cretaceous",
+  "sceneManifest": "asset-manifest.json",
+  "approvedOriginals": [
+    {
+      "id": 1,
+      "file": "assets/s06-volcanic-base.png",
+      "source": "a_cinematic_ultra_detailed_landscape_matte_painti.png",
+      "kind": "base",
+      "source_size": [
+        1672,
+        941
+      ],
+      "source_sha256": "5a77ccbd5eeee9c8afa9be1a477ba0f59c52a447533ccb5d5de2bdb3d76dd2c5",
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "output_size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "output_sha256": "5a77ccbd5eeee9c8afa9be1a477ba0f59c52a447533ccb5d5de2bdb3d76dd2c5",
+      "processing": "byte-for-byte original opaque background",
+      "originalPath": "originals/s06-volcanic-base.png",
+      "cleanPath": "assets/s06-volcanic-base.png",
+      "runtimePath": "assets/s06-volcanic-base.png"
+    },
+    {
+      "id": 2,
+      "file": "assets/s06-volcano-master.png",
+      "source": "a_highly_detailed_isolated_volcano_asset_on_a_tran.png",
+      "kind": "solid",
+      "source_size": [
+        1717,
+        916
+      ],
+      "source_sha256": "76f09ff59f9aa125a1d6b9d819cad0a3df1ba0c7e7739c1f0e379fec2420faa6",
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "before": {
+        "alpha_zero": 968975,
+        "alpha_1_5": 16884,
+        "alpha_6_127": 4104,
+        "alpha_128_254": 582499,
+        "alpha_255": 310,
+        "bbox_alpha_128": [
+          0,
+          235,
+          1717,
+          760
+        ],
+        "bbox_alpha_6": [
+          0,
+          234,
+          1717,
+          761
+        ]
+      },
+      "source_edges_alpha128": {
+        "left": 36,
+        "top": 0,
+        "right": 150,
+        "bottom": 0
+      },
+      "low_alpha_saturated_rgb_noise_before": 1888,
+      "small_faint_components_removed": 14,
+      "small_faint_pixels_removed": 17,
+      "solid_core_pixels": 570390,
+      "solid_core_alpha255": 570390,
+      "processing": "alpha<=5 removed; tiny isolated faint islands removed; solid opacity normalized; 4px interior core opaque; original RGB retained on all surviving pixels",
+      "output_size": [
+        1717,
+        916
+      ],
+      "mode": "RGBA",
+      "output_sha256": "ae131589a2528594a3c33a0a325beea59b815be560e8ccff18705eb8d077ff39",
+      "after_unpadded": {
+        "alpha_zero": 985876,
+        "alpha_1_5": 0,
+        "alpha_6_127": 4048,
+        "alpha_128_254": 4897,
+        "alpha_255": 577951,
+        "bbox_alpha_128": [
+          0,
+          235,
+          1717,
+          760
+        ],
+        "bbox_alpha_6": [
+          0,
+          234,
+          1717,
+          761
+        ]
+      },
+      "after": {
+        "alpha_zero": 985876,
+        "alpha_1_5": 0,
+        "alpha_6_127": 4048,
+        "alpha_128_254": 4897,
+        "alpha_255": 577951,
+        "bbox_alpha_128": [
+          0,
+          235,
+          1717,
+          760
+        ],
+        "bbox_alpha_6": [
+          0,
+          234,
+          1717,
+          761
+        ]
+      },
+      "output_edges_alpha128": {
+        "left": 36,
+        "top": 0,
+        "right": 150,
+        "bottom": 0
+      },
+      "low_alpha_saturated_rgb_noise_after": 0,
+      "removed_nonzero_pixels": 16901,
+      "changed_alpha_pixels": 601397,
+      "opaque_pixels_added": 577641,
+      "original_rgb_preserved_where_visible": true,
+      "originalPath": "originals/s06-volcano-master.png",
+      "cleanPath": "assets/s06-volcano-master.png",
+      "runtimePath": "assets/s06-volcano-master.png"
+    },
+    {
+      "id": 3,
+      "file": "assets/s06-volcanic-smoke.png",
+      "source": "a_highly_detailed_realistic_volumetric_volcanic.png",
+      "kind": "smoke",
+      "source_size": [
+        1086,
+        1448
+      ],
+      "source_sha256": "ef95ece78ec66b17517f332e56ebfc388775c6ecf6e3e9a24cae79d39f9b0f8c",
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "before": {
+        "alpha_zero": 610160,
+        "alpha_1_5": 63208,
+        "alpha_6_127": 54872,
+        "alpha_128_254": 844288,
+        "alpha_255": 0,
+        "bbox_alpha_128": [
+          25,
+          30,
+          1052,
+          1422
+        ],
+        "bbox_alpha_6": [
+          21,
+          27,
+          1068,
+          1425
+        ]
+      },
+      "source_edges_alpha128": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "low_alpha_saturated_rgb_noise_before": 15068,
+      "small_faint_components_removed": 6,
+      "small_faint_pixels_removed": 7,
+      "processing": "alpha<=5 removed; tiny isolated faint islands removed; remaining opacity and RGB preserved exactly",
+      "output_size": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "output_sha256": "09915252dd84fdc985d902a944eadbf816b66d6c218b65158b75dd43ad0d8a6d",
+      "after_unpadded": {
+        "alpha_zero": 673375,
+        "alpha_1_5": 0,
+        "alpha_6_127": 54865,
+        "alpha_128_254": 844288,
+        "alpha_255": 0,
+        "bbox_alpha_128": [
+          25,
+          30,
+          1052,
+          1422
+        ],
+        "bbox_alpha_6": [
+          21,
+          27,
+          1068,
+          1423
+        ]
+      },
+      "after": {
+        "alpha_zero": 673375,
+        "alpha_1_5": 0,
+        "alpha_6_127": 54865,
+        "alpha_128_254": 844288,
+        "alpha_255": 0,
+        "bbox_alpha_128": [
+          25,
+          30,
+          1052,
+          1422
+        ],
+        "bbox_alpha_6": [
+          21,
+          27,
+          1068,
+          1423
+        ]
+      },
+      "output_edges_alpha128": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "low_alpha_saturated_rgb_noise_after": 0,
+      "removed_nonzero_pixels": 63215,
+      "changed_alpha_pixels": 63215,
+      "opaque_pixels_added": 0,
+      "original_rgb_preserved_where_visible": true,
+      "originalPath": "originals/s06-volcanic-smoke.png",
+      "cleanPath": "assets/s06-volcanic-smoke-source.png",
+      "runtimePath": "assets/s06-volcanic-smoke-rig.png"
+    },
+    {
+      "id": 4,
+      "file": "assets/s06-rocks-distant.png",
+      "source": "a_wide_cinematic_ultra_detailed_landscape_cutout.png",
+      "kind": "solid",
+      "source_size": [
+        1914,
+        822
+      ],
+      "source_sha256": "4ce7574da52a1ed1c4731fa3fa116c0a2106ffb69124a394549fa046589703fa",
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "before": {
+        "alpha_zero": 1054967,
+        "alpha_1_5": 17740,
+        "alpha_6_127": 5462,
+        "alpha_128_254": 495052,
+        "alpha_255": 87,
+        "bbox_alpha_128": [
+          0,
+          273,
+          1914,
+          702
+        ],
+        "bbox_alpha_6": [
+          0,
+          272,
+          1914,
+          706
+        ]
+      },
+      "source_edges_alpha128": {
+        "left": 311,
+        "top": 0,
+        "right": 178,
+        "bottom": 0
+      },
+      "low_alpha_saturated_rgb_noise_before": 490,
+      "small_faint_components_removed": 21,
+      "small_faint_pixels_removed": 22,
+      "solid_core_pixels": 481271,
+      "solid_core_alpha255": 481271,
+      "processing": "alpha<=5 removed; tiny isolated faint islands removed; solid opacity normalized; 4px interior core opaque; original RGB retained on all surviving pixels",
+      "output_size": [
+        1914,
+        822
+      ],
+      "mode": "RGBA",
+      "output_sha256": "0d4e03d4f4f6f6d23221637aaf8f9278022a0a8e77bce43a45897e5bda1639af",
+      "after_unpadded": {
+        "alpha_zero": 1072729,
+        "alpha_1_5": 0,
+        "alpha_6_127": 5385,
+        "alpha_128_254": 6320,
+        "alpha_255": 488874,
+        "bbox_alpha_128": [
+          0,
+          273,
+          1914,
+          702
+        ],
+        "bbox_alpha_6": [
+          0,
+          272,
+          1914,
+          706
+        ]
+      },
+      "after": {
+        "alpha_zero": 1072729,
+        "alpha_1_5": 0,
+        "alpha_6_127": 5385,
+        "alpha_128_254": 6320,
+        "alpha_255": 488874,
+        "bbox_alpha_128": [
+          0,
+          273,
+          1914,
+          702
+        ],
+        "bbox_alpha_6": [
+          0,
+          272,
+          1914,
+          706
+        ]
+      },
+      "output_edges_alpha128": {
+        "left": 311,
+        "top": 0,
+        "right": 178,
+        "bottom": 0
+      },
+      "low_alpha_saturated_rgb_noise_after": 0,
+      "removed_nonzero_pixels": 17762,
+      "changed_alpha_pixels": 515323,
+      "opaque_pixels_added": 488787,
+      "original_rgb_preserved_where_visible": true,
+      "originalPath": "originals/s06-rocks-distant.png",
+      "cleanPath": "assets/s06-rocks-distant.png",
+      "runtimePath": "assets/s06-rocks-distant.png"
+    },
+    {
+      "id": 5,
+      "file": "assets/s06-rocks-midground.png",
+      "source": "a_wide_cinematic_ultra_high_detail_isolated_png.png",
+      "kind": "solid",
+      "source_size": [
+        1914,
+        822
+      ],
+      "source_sha256": "6c29d7937c0688b48bc57ea8e025fddb742af37ada808b9839f9ca746985f5e7",
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "before": {
+        "alpha_zero": 948359,
+        "alpha_1_5": 23880,
+        "alpha_6_127": 5840,
+        "alpha_128_254": 595025,
+        "alpha_255": 204,
+        "bbox_alpha_128": [
+          0,
+          202,
+          1914,
+          809
+        ],
+        "bbox_alpha_6": [
+          0,
+          201,
+          1914,
+          809
+        ]
+      },
+      "source_edges_alpha128": {
+        "left": 496,
+        "top": 0,
+        "right": 378,
+        "bottom": 0
+      },
+      "low_alpha_saturated_rgb_noise_before": 684,
+      "small_faint_components_removed": 112,
+      "small_faint_pixels_removed": 186,
+      "solid_core_pixels": 580348,
+      "solid_core_alpha255": 580348,
+      "processing": "alpha<=5 removed; tiny isolated faint islands removed; solid opacity normalized; 4px interior core opaque; original RGB retained on all surviving pixels",
+      "output_size": [
+        1914,
+        822
+      ],
+      "mode": "RGBA",
+      "output_sha256": "a5d741a2cac6dad21ce775c4cef0db5d8d6f8aef74b23c22ac55a22c10098774",
+      "after_unpadded": {
+        "alpha_zero": 972425,
+        "alpha_1_5": 0,
+        "alpha_6_127": 5596,
+        "alpha_128_254": 6383,
+        "alpha_255": 588904,
+        "bbox_alpha_128": [
+          0,
+          202,
+          1914,
+          809
+        ],
+        "bbox_alpha_6": [
+          0,
+          201,
+          1914,
+          809
+        ]
+      },
+      "after": {
+        "alpha_zero": 972425,
+        "alpha_1_5": 0,
+        "alpha_6_127": 5596,
+        "alpha_128_254": 6383,
+        "alpha_255": 588904,
+        "bbox_alpha_128": [
+          0,
+          202,
+          1914,
+          809
+        ],
+        "bbox_alpha_6": [
+          0,
+          201,
+          1914,
+          809
+        ]
+      },
+      "output_edges_alpha128": {
+        "left": 496,
+        "top": 0,
+        "right": 378,
+        "bottom": 0
+      },
+      "low_alpha_saturated_rgb_noise_after": 0,
+      "removed_nonzero_pixels": 24066,
+      "changed_alpha_pixels": 621715,
+      "opaque_pixels_added": 588700,
+      "original_rgb_preserved_where_visible": true,
+      "originalPath": "originals/s06-rocks-midground.png",
+      "cleanPath": "assets/s06-rocks-midground.png",
+      "runtimePath": "assets/s06-rocks-midground.png"
+    },
+    {
+      "id": 6,
+      "file": "assets/s06-foreground-ferns.png",
+      "source": "a_highly_detailed_realistic_botanical_foreground.png",
+      "kind": "foliage",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "b3931bf919f7e1301ebaa7c6de00f97cc488104c30b36f27d583b3e65742e338",
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "before": {
+        "alpha_zero": 793218,
+        "alpha_1_5": 53233,
+        "alpha_6_127": 37595,
+        "alpha_128_254": 688417,
+        "alpha_255": 65,
+        "bbox_alpha_128": [
+          0,
+          17,
+          1325,
+          1086
+        ],
+        "bbox_alpha_6": [
+          0,
+          16,
+          1326,
+          1086
+        ]
+      },
+      "source_edges_alpha128": {
+        "left": 946,
+        "top": 0,
+        "right": 0,
+        "bottom": 1299
+      },
+      "low_alpha_saturated_rgb_noise_before": 11580,
+      "small_faint_components_removed": 174,
+      "small_faint_pixels_removed": 230,
+      "processing": "alpha<=5 removed; tiny isolated faint islands removed; near-opaque foliage normalized; mid-alpha detail and gaps preserved; original RGB retained on all surviving pixels",
+      "output_size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "output_sha256": "e574ef2a22543940d8bb2e2d7d9988b4578f683ee4603f84fd00577198056653",
+      "after_unpadded": {
+        "alpha_zero": 846681,
+        "alpha_1_5": 0,
+        "alpha_6_127": 36945,
+        "alpha_128_254": 109871,
+        "alpha_255": 579031,
+        "bbox_alpha_128": [
+          0,
+          17,
+          1325,
+          1086
+        ],
+        "bbox_alpha_6": [
+          0,
+          16,
+          1326,
+          1086
+        ]
+      },
+      "after": {
+        "alpha_zero": 846681,
+        "alpha_1_5": 0,
+        "alpha_6_127": 36945,
+        "alpha_128_254": 109871,
+        "alpha_255": 579031,
+        "bbox_alpha_128": [
+          0,
+          17,
+          1325,
+          1086
+        ],
+        "bbox_alpha_6": [
+          0,
+          16,
+          1326,
+          1086
+        ]
+      },
+      "output_edges_alpha128": {
+        "left": 947,
+        "top": 0,
+        "right": 0,
+        "bottom": 1299
+      },
+      "low_alpha_saturated_rgb_noise_after": 0,
+      "removed_nonzero_pixels": 53463,
+      "changed_alpha_pixels": 759184,
+      "opaque_pixels_added": 578966,
+      "original_rgb_preserved_where_visible": true,
+      "originalPath": "originals/s06-foreground-ferns.png",
+      "cleanPath": "assets/s06-foreground-ferns.png",
+      "runtimePath": "assets/s06-foreground-ferns.png"
+    },
+    {
+      "id": 7,
+      "file": "assets/s06-foreground-boulders.png",
+      "source": "a_highly_detailed_photorealistic_png_style_foregr.png",
+      "kind": "solid",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "1f471da3c57af57b657fae8e60a332e2154d953c2f509f6ac4a1c287fa739103",
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "before": {
+        "alpha_zero": 801733,
+        "alpha_1_5": 12858,
+        "alpha_6_127": 3624,
+        "alpha_128_254": 754202,
+        "alpha_255": 111,
+        "bbox_alpha_128": [
+          5,
+          79,
+          1448,
+          1086
+        ],
+        "bbox_alpha_6": [
+          1,
+          78,
+          1448,
+          1086
+        ]
+      },
+      "source_edges_alpha128": {
+        "left": 0,
+        "top": 0,
+        "right": 1007,
+        "bottom": 1442
+      },
+      "low_alpha_saturated_rgb_noise_before": 1835,
+      "small_faint_components_removed": 18,
+      "small_faint_pixels_removed": 32,
+      "solid_core_pixels": 746636,
+      "solid_core_alpha255": 746636,
+      "processing": "alpha<=5 removed; tiny isolated faint islands removed; solid opacity normalized; 4px interior core opaque; original RGB retained on all surviving pixels",
+      "output_size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "output_sha256": "0088b5f6b3ad8de73743f1f37678aceb4037314d101a29b8aad0f09e4b96b871",
+      "after_unpadded": {
+        "alpha_zero": 814623,
+        "alpha_1_5": 0,
+        "alpha_6_127": 3559,
+        "alpha_128_254": 3373,
+        "alpha_255": 750973,
+        "bbox_alpha_128": [
+          5,
+          79,
+          1448,
+          1086
+        ],
+        "bbox_alpha_6": [
+          1,
+          78,
+          1448,
+          1086
+        ]
+      },
+      "after": {
+        "alpha_zero": 814623,
+        "alpha_1_5": 0,
+        "alpha_6_127": 3559,
+        "alpha_128_254": 3373,
+        "alpha_255": 750973,
+        "bbox_alpha_128": [
+          5,
+          79,
+          1448,
+          1086
+        ],
+        "bbox_alpha_6": [
+          1,
+          78,
+          1448,
+          1086
+        ]
+      },
+      "output_edges_alpha128": {
+        "left": 0,
+        "top": 0,
+        "right": 1007,
+        "bottom": 1442
+      },
+      "low_alpha_saturated_rgb_noise_after": 0,
+      "removed_nonzero_pixels": 12890,
+      "changed_alpha_pixels": 768923,
+      "opaque_pixels_added": 750862,
+      "original_rgb_preserved_where_visible": true,
+      "originalPath": "originals/s06-foreground-boulders.png",
+      "cleanPath": "assets/s06-foreground-boulders.png",
+      "runtimePath": "assets/s06-foreground-boulders.png"
+    },
+    {
+      "id": 8,
+      "file": "assets/s06-foreground-tree.png",
+      "source": "a_detailed_photorealistic_png_style_cutout_image.png",
+      "kind": "foliage",
+      "source_size": [
+        1448,
+        1086
+      ],
+      "source_sha256": "88f6c6a67d51a54d6c708a4e2619f8dc21c7469f7789f675a0c724db72cb5d06",
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "before": {
+        "alpha_zero": 768497,
+        "alpha_1_5": 75567,
+        "alpha_6_127": 77427,
+        "alpha_128_254": 650952,
+        "alpha_255": 85,
+        "bbox_alpha_128": [
+          3,
+          0,
+          1448,
+          1086
+        ],
+        "bbox_alpha_6": [
+          1,
+          0,
+          1448,
+          1086
+        ]
+      },
+      "source_edges_alpha128": {
+        "left": 0,
+        "top": 1228,
+        "right": 1086,
+        "bottom": 164
+      },
+      "low_alpha_saturated_rgb_noise_before": 11147,
+      "small_faint_components_removed": 169,
+      "small_faint_pixels_removed": 242,
+      "processing": "alpha<=5 removed; tiny isolated faint islands removed; near-opaque foliage normalized; mid-alpha detail and gaps preserved; original RGB retained on all surviving pixels",
+      "output_size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "output_sha256": "73da199c0cc4869f686e77d113532eba7ef8fb95419c13c1ae147922c8de703e",
+      "after_unpadded": {
+        "alpha_zero": 844306,
+        "alpha_1_5": 0,
+        "alpha_6_127": 76277,
+        "alpha_128_254": 222343,
+        "alpha_255": 429602,
+        "bbox_alpha_128": [
+          3,
+          0,
+          1448,
+          1086
+        ],
+        "bbox_alpha_6": [
+          2,
+          0,
+          1448,
+          1086
+        ]
+      },
+      "after": {
+        "alpha_zero": 844306,
+        "alpha_1_5": 0,
+        "alpha_6_127": 76277,
+        "alpha_128_254": 222343,
+        "alpha_255": 429602,
+        "bbox_alpha_128": [
+          3,
+          0,
+          1448,
+          1086
+        ],
+        "bbox_alpha_6": [
+          2,
+          0,
+          1448,
+          1086
+        ]
+      },
+      "output_edges_alpha128": {
+        "left": 0,
+        "top": 1228,
+        "right": 1086,
+        "bottom": 164
+      },
+      "low_alpha_saturated_rgb_noise_after": 0,
+      "removed_nonzero_pixels": 75809,
+      "changed_alpha_pixels": 764641,
+      "opaque_pixels_added": 429517,
+      "original_rgb_preserved_where_visible": true,
+      "originalPath": "originals/s06-foreground-tree.png",
+      "cleanPath": "assets/s06-foreground-tree.png",
+      "runtimePath": "assets/s06-foreground-tree.png"
+    },
+    {
+      "id": 9,
+      "file": "assets/s06-main-reveal-rock.png",
+      "source": "a_hyper_realistic_highly_detailed_isolation_png_c.png",
+      "kind": "solid",
+      "source_size": [
+        1086,
+        1448
+      ],
+      "source_sha256": "78d5ef0262f62a46c695e7ddeca4bd5ce8663cad1e50672bc9765d975a83619b",
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "before": {
+        "alpha_zero": 594276,
+        "alpha_1_5": 8191,
+        "alpha_6_127": 3272,
+        "alpha_128_254": 966591,
+        "alpha_255": 198,
+        "bbox_alpha_128": [
+          0,
+          5,
+          1086,
+          1448
+        ],
+        "bbox_alpha_6": [
+          0,
+          5,
+          1086,
+          1448
+        ]
+      },
+      "source_edges_alpha128": {
+        "left": 55,
+        "top": 0,
+        "right": 1443,
+        "bottom": 1086
+      },
+      "low_alpha_saturated_rgb_noise_before": 1740,
+      "small_faint_components_removed": 28,
+      "small_faint_pixels_removed": 34,
+      "solid_core_pixels": 958492,
+      "solid_core_alpha255": 958492,
+      "processing": "alpha<=5 removed; tiny isolated faint islands removed; solid opacity normalized; 4px interior core opaque; original RGB retained on all surviving pixels",
+      "output_size": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "output_sha256": "12c03d83d49c1ca6b2e5907b6043f621e2a58d33cb7a78631d8a04436e076974",
+      "after_unpadded": {
+        "alpha_zero": 602501,
+        "alpha_1_5": 0,
+        "alpha_6_127": 3197,
+        "alpha_128_254": 3648,
+        "alpha_255": 963182,
+        "bbox_alpha_128": [
+          0,
+          5,
+          1086,
+          1448
+        ],
+        "bbox_alpha_6": [
+          0,
+          5,
+          1086,
+          1448
+        ]
+      },
+      "after": {
+        "alpha_zero": 602501,
+        "alpha_1_5": 0,
+        "alpha_6_127": 3197,
+        "alpha_128_254": 3648,
+        "alpha_255": 963182,
+        "bbox_alpha_128": [
+          0,
+          5,
+          1086,
+          1448
+        ],
+        "bbox_alpha_6": [
+          0,
+          5,
+          1086,
+          1448
+        ]
+      },
+      "output_edges_alpha128": {
+        "left": 55,
+        "top": 0,
+        "right": 1443,
+        "bottom": 1086
+      },
+      "low_alpha_saturated_rgb_noise_after": 0,
+      "removed_nonzero_pixels": 8225,
+      "changed_alpha_pixels": 976423,
+      "opaque_pixels_added": 962984,
+      "original_rgb_preserved_where_visible": true,
+      "originalPath": "originals/s06-main-reveal-rock.png",
+      "cleanPath": "assets/s06-main-reveal-rock.png",
+      "runtimePath": "assets/s06-main-reveal-rock.png"
+    },
+    {
+      "id": 10,
+      "file": "assets/s06-trex-master.png",
+      "source": "a_hyper_realistic_cinematic_high_detail_render_p.png",
+      "kind": "solid",
+      "source_size": [
+        1914,
+        822
+      ],
+      "source_sha256": "27a9f38f2c57c32937b89d8166778a6a3b73cd0548e2fd95883abf666eac520d",
+      "padding_ltrb": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "before": {
+        "alpha_zero": 825927,
+        "alpha_1_5": 47439,
+        "alpha_6_127": 10824,
+        "alpha_128_254": 688469,
+        "alpha_255": 649,
+        "bbox_alpha_128": [
+          27,
+          3,
+          1909,
+          817
+        ],
+        "bbox_alpha_6": [
+          25,
+          0,
+          1912,
+          818
+        ]
+      },
+      "source_edges_alpha128": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "low_alpha_saturated_rgb_noise_before": 8658,
+      "small_faint_components_removed": 168,
+      "small_faint_pixels_removed": 255,
+      "solid_core_pixels": 663999,
+      "solid_core_alpha255": 663999,
+      "processing": "alpha<=5 removed; tiny isolated faint islands removed; solid opacity normalized; 4px interior core opaque; original RGB retained on all surviving pixels",
+      "output_size": [
+        2106,
+        1014
+      ],
+      "mode": "RGBA",
+      "output_sha256": "b42af8f0591d871e151bf21f878ffe5e5522f9f1137f529c77b630ad9101c3c1",
+      "after_unpadded": {
+        "alpha_zero": 873621,
+        "alpha_1_5": 0,
+        "alpha_6_127": 10464,
+        "alpha_128_254": 10411,
+        "alpha_255": 678812,
+        "bbox_alpha_128": [
+          27,
+          3,
+          1909,
+          817
+        ],
+        "bbox_alpha_6": [
+          25,
+          0,
+          1910,
+          818
+        ]
+      },
+      "after": {
+        "alpha_zero": 1435797,
+        "alpha_1_5": 0,
+        "alpha_6_127": 10464,
+        "alpha_128_254": 10411,
+        "alpha_255": 678812,
+        "bbox_alpha_128": [
+          123,
+          99,
+          2005,
+          913
+        ],
+        "bbox_alpha_6": [
+          121,
+          96,
+          2006,
+          914
+        ]
+      },
+      "output_edges_alpha128": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "low_alpha_saturated_rgb_noise_after": 0,
+      "removed_nonzero_pixels": 47694,
+      "changed_alpha_pixels": 740682,
+      "opaque_pixels_added": 678163,
+      "original_rgb_preserved_where_visible": true,
+      "originalPath": "originals/s06-trex-master.png",
+      "cleanPath": "assets/s06-trex-master.png",
+      "runtimePath": "assets/s06-trex-master.png"
+    },
+    {
+      "id": 11,
+      "file": "assets/s06-trex-closeup.png",
+      "source": "a_hyper_realistic_ultra_detailed_digital_render_o.png",
+      "kind": "solid",
+      "source_size": [
+        1672,
+        941
+      ],
+      "source_sha256": "f5243f9f04256c60f1306d99030fa9f31826251f53a4d3cdd7ab30c77d0edfc9",
+      "padding_ltrb": [
+        64,
+        80,
+        0,
+        0
+      ],
+      "before": {
+        "alpha_zero": 402239,
+        "alpha_1_5": 19248,
+        "alpha_6_127": 6073,
+        "alpha_128_254": 1145459,
+        "alpha_255": 333,
+        "bbox_alpha_128": [
+          69,
+          1,
+          1672,
+          941
+        ],
+        "bbox_alpha_6": [
+          67,
+          0,
+          1672,
+          941
+        ]
+      },
+      "source_edges_alpha128": {
+        "left": 0,
+        "top": 0,
+        "right": 672,
+        "bottom": 790
+      },
+      "low_alpha_saturated_rgb_noise_before": 6990,
+      "small_faint_components_removed": 121,
+      "small_faint_pixels_removed": 214,
+      "solid_core_pixels": 1131077,
+      "solid_core_alpha255": 1131077,
+      "processing": "alpha<=5 removed; tiny isolated faint islands removed; solid opacity normalized; 4px interior core opaque; original RGB retained on all surviving pixels",
+      "output_size": [
+        1736,
+        1021
+      ],
+      "mode": "RGBA",
+      "output_sha256": "7c1648e6b7f328ccabbcfa45a90361707f8e420d50bf440b48767e57f3145029",
+      "after_unpadded": {
+        "alpha_zero": 421701,
+        "alpha_1_5": 0,
+        "alpha_6_127": 5798,
+        "alpha_128_254": 6582,
+        "alpha_255": 1139271,
+        "bbox_alpha_128": [
+          69,
+          1,
+          1672,
+          941
+        ],
+        "bbox_alpha_6": [
+          67,
+          0,
+          1672,
+          941
+        ]
+      },
+      "after": {
+        "alpha_zero": 620805,
+        "alpha_1_5": 0,
+        "alpha_6_127": 5798,
+        "alpha_128_254": 6582,
+        "alpha_255": 1139271,
+        "bbox_alpha_128": [
+          133,
+          81,
+          1736,
+          1021
+        ],
+        "bbox_alpha_6": [
+          131,
+          80,
+          1736,
+          1021
+        ]
+      },
+      "output_edges_alpha128": {
+        "left": 0,
+        "top": 0,
+        "right": 672,
+        "bottom": 790
+      },
+      "low_alpha_saturated_rgb_noise_after": 0,
+      "removed_nonzero_pixels": 19462,
+      "changed_alpha_pixels": 1167599,
+      "opaque_pixels_added": 1138938,
+      "original_rgb_preserved_where_visible": true,
+      "originalPath": "originals/s06-trex-closeup.png",
+      "cleanPath": "assets/s06-trex-closeup.png",
+      "runtimePath": "assets/s06-trex-closeup.png"
+    },
+    {
+      "id": 12,
+      "file": "assets/s06-trex-scale-profile.png",
+      "source": "a_hyper_realistic_highly_detailed_full_body_side.png",
+      "kind": "solid",
+      "source_size": [
+        1914,
+        822
+      ],
+      "source_sha256": "3916a7a2b50b9c0614a1909d5d8a37eb3f850acec5b8ea3afc4e1b70f306c2e0",
+      "padding_ltrb": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "before": {
+        "alpha_zero": 1083084,
+        "alpha_1_5": 20221,
+        "alpha_6_127": 7294,
+        "alpha_128_254": 461343,
+        "alpha_255": 1366,
+        "bbox_alpha_128": [
+          14,
+          120,
+          1902,
+          788
+        ],
+        "bbox_alpha_6": [
+          13,
+          119,
+          1902,
+          790
+        ]
+      },
+      "source_edges_alpha128": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "low_alpha_saturated_rgb_noise_before": 2124,
+      "small_faint_components_removed": 179,
+      "small_faint_pixels_removed": 364,
+      "solid_core_pixels": 441116,
+      "solid_core_alpha255": 441116,
+      "processing": "alpha<=5 removed; tiny isolated faint islands removed; solid opacity normalized; 4px interior core opaque; original RGB retained on all surviving pixels",
+      "output_size": [
+        2074,
+        982
+      ],
+      "mode": "RGBA",
+      "output_sha256": "9ef5909dac6b22708744380086b3bd786f8b93b4c76a0ed52f50eeb1bed53216",
+      "after_unpadded": {
+        "alpha_zero": 1103669,
+        "alpha_1_5": 0,
+        "alpha_6_127": 6871,
+        "alpha_128_254": 7185,
+        "alpha_255": 455583,
+        "bbox_alpha_128": [
+          14,
+          120,
+          1902,
+          788
+        ],
+        "bbox_alpha_6": [
+          13,
+          119,
+          1902,
+          789
+        ]
+      },
+      "after": {
+        "alpha_zero": 1567029,
+        "alpha_1_5": 0,
+        "alpha_6_127": 6871,
+        "alpha_128_254": 7185,
+        "alpha_255": 455583,
+        "bbox_alpha_128": [
+          94,
+          200,
+          1982,
+          868
+        ],
+        "bbox_alpha_6": [
+          93,
+          199,
+          1982,
+          869
+        ]
+      },
+      "output_edges_alpha128": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "low_alpha_saturated_rgb_noise_after": 0,
+      "removed_nonzero_pixels": 20585,
+      "changed_alpha_pixels": 485216,
+      "opaque_pixels_added": 454217,
+      "original_rgb_preserved_where_visible": true,
+      "originalPath": "originals/s06-trex-scale-profile.png",
+      "cleanPath": "assets/s06-trex-scale-profile.png",
+      "runtimePath": "assets/s06-trex-scale-profile.png"
+    }
+  ],
+  "textures": {
+    "assets/s06-foreground-boulders.png": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "sha256": "0088b5f6b3ad8de73743f1f37678aceb4037314d101a29b8aad0f09e4b96b871"
+    },
+    "assets/s06-foreground-ferns.png": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "sha256": "e574ef2a22543940d8bb2e2d7d9988b4578f683ee4603f84fd00577198056653"
+    },
+    "assets/s06-foreground-tree.png": {
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGBA",
+      "sha256": "73da199c0cc4869f686e77d113532eba7ef8fb95419c13c1ae147922c8de703e"
+    },
+    "assets/s06-main-reveal-rock.png": {
+      "size": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "sha256": "12c03d83d49c1ca6b2e5907b6043f621e2a58d33cb7a78631d8a04436e076974"
+    },
+    "assets/s06-rocks-distant.png": {
+      "size": [
+        1914,
+        822
+      ],
+      "mode": "RGBA",
+      "sha256": "0d4e03d4f4f6f6d23221637aaf8f9278022a0a8e77bce43a45897e5bda1639af"
+    },
+    "assets/s06-rocks-midground.png": {
+      "size": [
+        1914,
+        822
+      ],
+      "mode": "RGBA",
+      "sha256": "a5d741a2cac6dad21ce775c4cef0db5d8d6f8aef74b23c22ac55a22c10098774"
+    },
+    "assets/s06-trex-closeup.png": {
+      "size": [
+        1736,
+        1021
+      ],
+      "mode": "RGBA",
+      "sha256": "7c1648e6b7f328ccabbcfa45a90361707f8e420d50bf440b48767e57f3145029"
+    },
+    "assets/s06-trex-master.png": {
+      "size": [
+        2106,
+        1014
+      ],
+      "mode": "RGBA",
+      "sha256": "b42af8f0591d871e151bf21f878ffe5e5522f9f1137f529c77b630ad9101c3c1"
+    },
+    "assets/s06-trex-scale-profile.png": {
+      "size": [
+        2074,
+        982
+      ],
+      "mode": "RGBA",
+      "sha256": "9ef5909dac6b22708744380086b3bd786f8b93b4c76a0ed52f50eeb1bed53216"
+    },
+    "assets/s06-volcanic-base.png": {
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256": "5a77ccbd5eeee9c8afa9be1a477ba0f59c52a447533ccb5d5de2bdb3d76dd2c5"
+    },
+    "assets/s06-volcanic-smoke-rig.png": {
+      "size": [
+        1342,
+        1648
+      ],
+      "mode": "RGBA",
+      "sha256": "aaaff153b360d1b4f130645467130d2557b4f137ff76cf99136c2b7fb0abe2b0"
+    },
+    "assets/s06-volcanic-smoke-source.png": {
+      "size": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "sha256": "09915252dd84fdc985d902a944eadbf816b66d6c218b65158b75dd43ad0d8a6d"
+    },
+    "assets/s06-volcano-master.png": {
+      "size": [
+        1717,
+        916
+      ],
+      "mode": "RGBA",
+      "sha256": "ae131589a2528594a3c33a0a325beea59b815be560e8ccff18705eb8d077ff39"
+    },
+    "assets/trex-closeup-blink-atlas.png": {
+      "size": [
+        858,
+        54
+      ],
+      "mode": "RGBA",
+      "sha256": "477640896d27924a1dc6a85ec38ba88806d754d6243bc8083e6a470ed21c5a49"
+    },
+    "assets/trex-master-blink-atlas.png": {
+      "size": [
+        637,
+        44
+      ],
+      "mode": "RGBA",
+      "sha256": "1b388dd58a0cf273e8ecb62088bbc00f796b13b14e77234fca245d130d703503"
+    }
+  },
+  "masks": {
+    "masks/closeup-tip-feather.png": {
+      "texture": "assets/s06-trex-closeup.png",
+      "size": [
+        1736,
+        1021
+      ],
+      "mode": "L",
+      "sha256": "daa8ec8d4946baab73876b26b19967fdfe47e1bdb139ebf3fb4c1211569de1fd",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/distant-base-feather.png": {
+      "texture": "assets/s06-rocks-distant.png",
+      "size": [
+        1914,
+        822
+      ],
+      "mode": "L",
+      "sha256": "5b7dd87fc733d6fd5c2b4af17712bd478a90d68e9c4e3867b00a3ec257a3253a",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/fern-golden-right.png": {
+      "texture": "assets/s06-foreground-ferns.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "b8dc96ac0eab8bf638f175e0b9d55289cf8f55433ca8f6b5e63064bdeb23c046",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/fern-low-right.png": {
+      "texture": "assets/s06-foreground-ferns.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "2beeeea009dc7f188e70d01760d19ddca9756c1c6515b3fcc25a1472572bf367",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/fern-lower-arch.png": {
+      "texture": "assets/s06-foreground-ferns.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "79ad3ad7b128248f34ca0601a867096c934f1f887dd47fe4e33e87704970e9ec",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/fern-middle-arch.png": {
+      "texture": "assets/s06-foreground-ferns.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "1ec892c94f8ba2be8beb345a765a70929af4d880ce654fa5322dcb950765c29d",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/fern-root-lock.png": {
+      "texture": "assets/s06-foreground-ferns.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "904f68dce87180742b2b501054ace9783a52794fcec7f34b522f6e68567699b6",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/fern-upper-arch.png": {
+      "texture": "assets/s06-foreground-ferns.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "1b8c7be7e9be11977c8b15113e368fc3350dab8eff9a6ecf3172040b39ea53a3",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/fern-upper-left.png": {
+      "texture": "assets/s06-foreground-ferns.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "fad3bb98ac5cc719dccdaa93ad6364eed05c1d7f82cc1197a6abf4246fae579b",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/fern-visible-influence.png": {
+      "texture": "assets/s06-foreground-ferns.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "1bc7c49efe3cf289fbfe0862c2ef71f9d4d1739c1a43d46bbbddf2bdaff4f97d",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/fern-weights-rgb-a.png": {
+      "texture": "assets/s06-foreground-ferns.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGB",
+      "sha256": "bab5bb19306e77262a3fb558c5953837b5c9f19c09bc5c247ab11f5fa6e43578",
+      "interpretation": "linear RGB data; see rig/smoke config for channels"
+    },
+    "masks/fern-weights-rgb-b.png": {
+      "texture": "assets/s06-foreground-ferns.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGB",
+      "sha256": "e96308c8bf810b9aa79196942e27440a1c503e2753842ca4cf882f580113f823",
+      "interpretation": "linear RGB data; see rig/smoke config for channels"
+    },
+    "masks/mid-base-feather.png": {
+      "texture": "assets/s06-rocks-midground.png",
+      "size": [
+        1914,
+        822
+      ],
+      "mode": "L",
+      "sha256": "e6217244a219bf6c1d1aa62e85e58696058b82568553d1af4d26e51a3b48048e",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/s06-smoke-deform-mask.png": {
+      "texture": "assets/s06-volcanic-smoke-rig.png",
+      "size": [
+        1342,
+        1648
+      ],
+      "mode": "L",
+      "sha256": "91a620627fc92a6b6413255b510da15b2d291dcecbdfcb5f7946d5a6235322ab",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/s06-smoke-dissipate-mask.png": {
+      "texture": "assets/s06-volcanic-smoke-rig.png",
+      "size": [
+        1342,
+        1648
+      ],
+      "mode": "L",
+      "sha256": "c029ec0980aa5660939043921b8b1148ceb72b4f9c6c677cc05b9885bbcd9d1b",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/s06-smoke-motion-rgb.png": {
+      "texture": "assets/s06-volcanic-smoke-rig.png",
+      "size": [
+        1342,
+        1648
+      ],
+      "mode": "RGB",
+      "sha256": "18e2ef21447f033f5a74568585c80760c2f8748a3a723dc094a8dc88be8f3e9d",
+      "interpretation": "linear RGB data; see rig/smoke config for channels"
+    },
+    "masks/s06-smoke-rise-mask.png": {
+      "texture": "assets/s06-volcanic-smoke-rig.png",
+      "size": [
+        1342,
+        1648
+      ],
+      "mode": "L",
+      "sha256": "913ff7059f13ac63ddab6bd054579e668455243eedf5e58f035bdf4de657bcea",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/s06-volcano-crater-mask.png": {
+      "texture": "assets/s06-volcano-master.png",
+      "size": [
+        1717,
+        916
+      ],
+      "mode": "L",
+      "sha256": "7b84751a9e71d24561f63935a2bfa4104b08615b0735499d74131337a35253ea",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/s06-volcano-lava-mask.png": {
+      "texture": "assets/s06-volcano-master.png",
+      "size": [
+        1717,
+        916
+      ],
+      "mode": "L",
+      "sha256": "075a9859f95233edc88cb097c822de5a14280a9f1498ff31bf88fe3285fcfbf7",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/tree-center-hanging.png": {
+      "texture": "assets/s06-foreground-tree.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "eea51d4f5452e7d884fcd44ff05b9e64572a2eaee0ebae38bbe5fd4736a90629",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/tree-center-left.png": {
+      "texture": "assets/s06-foreground-tree.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "e17f9f0ec8c2e6a0c289356c1b1ba938cf8309b55d3efd567bd10ad12dea4d37",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/tree-fixed-mesh-cells.png": {
+      "texture": "assets/s06-foreground-tree.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "834a54548a7c8238f03596969ae0c8d278a47c4a8a74dc78ac6aff906a74bcce",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/tree-left-hanging.png": {
+      "texture": "assets/s06-foreground-tree.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "09984177bff7ffbad82567cf193857fcf246f792c90701b801ff782c325e14c0",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/tree-left-upper.png": {
+      "texture": "assets/s06-foreground-tree.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "af3a9f7af24c8f1b6b72cadf7549a6932c391dfaa3e1bce47736c4625af04816",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/tree-middle-right.png": {
+      "texture": "assets/s06-foreground-tree.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "8666570a0829a3f86119b393ad6be2da7f3864effb59c349c39f5bac81efa6c2",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/tree-right-hanging.png": {
+      "texture": "assets/s06-foreground-tree.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "20f23a35f23fc982eeb8a55ed0860de6b73f4cd4bb5bc724d7e250522f0f6efb",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/tree-structural-core.png": {
+      "texture": "assets/s06-foreground-tree.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "1e92b368637261066e71c2d708ae7d27eb21904dfcce2ce8835f8f11b61f12b1",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/tree-structure-lock.png": {
+      "texture": "assets/s06-foreground-tree.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "68298dcdae63b4cd06773b58779e34e6cc1a6c136866f42e8bbb910fa8e0a3d4",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/tree-visible-influence.png": {
+      "texture": "assets/s06-foreground-tree.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "L",
+      "sha256": "3a3e2186f625e703ef0ab1b6c1a7cd8b04071322a3e0539661428d4292f38b50",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/tree-weights-rgb-a.png": {
+      "texture": "assets/s06-foreground-tree.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGB",
+      "sha256": "0a844123ce8a5b21e1471f4cd929c6eb84839639172a72eb89f563b2be701a04",
+      "interpretation": "linear RGB data; see rig/smoke config for channels"
+    },
+    "masks/tree-weights-rgb-b.png": {
+      "texture": "assets/s06-foreground-tree.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "mode": "RGB",
+      "sha256": "debd55fb943e810e575609f5a761cb32f4a2cc97f6024cc2315f30ee575a5d67",
+      "interpretation": "linear RGB data; see rig/smoke config for channels"
+    },
+    "masks/trex-closeup-breath.png": {
+      "texture": "assets/s06-trex-closeup.png",
+      "size": [
+        1736,
+        1021
+      ],
+      "mode": "L",
+      "sha256": "7661243853e535251fa23a029779d84c8d32c23f3446f1e2c3113b5984d611f1",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/trex-closeup-fixed-cells.png": {
+      "texture": "assets/s06-trex-closeup.png",
+      "size": [
+        1736,
+        1021
+      ],
+      "mode": "L",
+      "sha256": "a58ffb6d65b18f9f61dbb94d5af14a970b4fb2e37b32dcc291fff3853a0e67af",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/trex-closeup-head.png": {
+      "texture": "assets/s06-trex-closeup.png",
+      "size": [
+        1736,
+        1021
+      ],
+      "mode": "L",
+      "sha256": "0c85918c63a80a162d54be7a7fa50040da5535405c564be1cbb56ad92ae4a439",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/trex-closeup-neck.png": {
+      "texture": "assets/s06-trex-closeup.png",
+      "size": [
+        1736,
+        1021
+      ],
+      "mode": "L",
+      "sha256": "b8665b1051bc17065f1f4893023f5fb2de183168938e47da86bbe7653f4d8c31",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/trex-closeup-structural-core.png": {
+      "texture": "assets/s06-trex-closeup.png",
+      "size": [
+        1736,
+        1021
+      ],
+      "mode": "L",
+      "sha256": "dc9a4abe6419b57b1aae46b16598d25b06e4f729d8991df2af9f835d0d073dfb",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/trex-closeup-tail.png": {
+      "texture": "assets/s06-trex-closeup.png",
+      "size": [
+        1736,
+        1021
+      ],
+      "mode": "L",
+      "sha256": "0c85918c63a80a162d54be7a7fa50040da5535405c564be1cbb56ad92ae4a439",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/trex-closeup-weights-rgb.png": {
+      "texture": "assets/s06-trex-closeup.png",
+      "size": [
+        1736,
+        1021
+      ],
+      "mode": "RGB",
+      "sha256": "a20da4e67ec306f8457026ca54a8fa546278f76ea0c147d1300e44b20a3667cc",
+      "interpretation": "linear RGB data; see rig/smoke config for channels"
+    },
+    "masks/trex-master-breath.png": {
+      "texture": "assets/s06-trex-master.png",
+      "size": [
+        2106,
+        1014
+      ],
+      "mode": "L",
+      "sha256": "be3cfd67bda500a036da5420bb4fa6c0e643e36b5ed82553a941d16b23576301",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/trex-master-fixed-cells.png": {
+      "texture": "assets/s06-trex-master.png",
+      "size": [
+        2106,
+        1014
+      ],
+      "mode": "L",
+      "sha256": "582981529fb3a1f4d647408c0171ae4ecfd2dea02c4711aa631bea08181c5b36",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/trex-master-head.png": {
+      "texture": "assets/s06-trex-master.png",
+      "size": [
+        2106,
+        1014
+      ],
+      "mode": "L",
+      "sha256": "a485f3caf7c0ce15ef0ba7ead79caf02f48658789439c7ad31d85fccce123c98",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/trex-master-neck.png": {
+      "texture": "assets/s06-trex-master.png",
+      "size": [
+        2106,
+        1014
+      ],
+      "mode": "L",
+      "sha256": "89cce0b7d065d571f5710f4f6ebbbb3da9d87ac7b7b9b0dad891769c9f373946",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/trex-master-structural-core.png": {
+      "texture": "assets/s06-trex-master.png",
+      "size": [
+        2106,
+        1014
+      ],
+      "mode": "L",
+      "sha256": "7a6f844b03da71b35e2ac362ee585eed04a304c3ca6ff41ff87f5e9d8812d5db",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/trex-master-tail.png": {
+      "texture": "assets/s06-trex-master.png",
+      "size": [
+        2106,
+        1014
+      ],
+      "mode": "L",
+      "sha256": "57cba23eeb149866c9957fe4f5dc17f9a252a1ea8ed4323333644a2252021f37",
+      "interpretation": "linear scalar in R/luminance"
+    },
+    "masks/trex-master-weights-rgb.png": {
+      "texture": "assets/s06-trex-master.png",
+      "size": [
+        2106,
+        1014
+      ],
+      "mode": "RGB",
+      "sha256": "e3188e657d05704d432c3e68ece755cd607283b1f726a4d8c318bb036fb68b00",
+      "interpretation": "linear RGB data; see rig/smoke config for channels"
+    },
+    "masks/volcano-base-feather.png": {
+      "texture": "assets/s06-volcano-master.png",
+      "size": [
+        1717,
+        916
+      ],
+      "mode": "L",
+      "sha256": "9f4e5ba3319de9246ad3b729458781623ea0d4ec829c42eeef4e1b9aa2a52a03",
+      "interpretation": "linear scalar in R/luminance"
+    }
+  },
+  "coordinateConvention": "Native top-left image pixel space; see per-rig coordinate convention. No arbitrary resampling or cropping.",
+  "runtimeAuthority": "reference/cinematic-timeline.mjs + layout.mjs, asset-manifest.json, rig configs, reference/smoke-config.json"
+}

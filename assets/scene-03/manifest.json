@@ -1,0 +1,405 @@
+{
+  "assets": [
+    {
+      "name": "s03-sky-base.png",
+      "source_filename": "a_cinematic_ultra_high_detail_stormy_sky_backgrou.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "sha256_original": "fb9a244deb0d588c601fd657313668a3ae48384a280dad279a40deca5f3943ab",
+      "sha256_clean": "fb9a244deb0d588c601fd657313668a3ae48384a280dad279a40deca5f3943ab",
+      "visible_rgb_changed_pixels": 0,
+      "alpha_changed_pixels": 0,
+      "alpha_mass_change_percent": 0.0,
+      "bbox_alpha_gt_8": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-clouds-far.png",
+      "source_filename": "a_wide_cinematic_isolated_cloud_asset_on_a_trans.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256_original": "ec8704d4eb7b351990a247202a4b7d1c7299f4d8b6a070afafb6cd5710c6a078",
+      "sha256_clean": "fc4e25ecc4a481cda69ecc25884158a1a6b929f43811437d998c8f78709ce5b2",
+      "visible_rgb_changed_pixels": 2242,
+      "alpha_changed_pixels": 2036,
+      "alpha_mass_change_percent": -0.00169,
+      "bbox_alpha_gt_8": [
+        13,
+        80,
+        2158,
+        620
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-clouds-mid.png",
+      "source_filename": "штормовое_облако_с_золотистым_светом.png",
+      "size": [
+        1774,
+        887
+      ],
+      "mode": "RGBA",
+      "sha256_original": "c51a75b526a7bd87f13352ca0e0e964c8f5e2eb8ea58076f5bf3c1528df611db",
+      "sha256_clean": "f42b305f4bb0c33354b2f10f813fea3f028a1c7d01bae91a6439f52b57619c18",
+      "visible_rgb_changed_pixels": 11057,
+      "alpha_changed_pixels": 9933,
+      "alpha_mass_change_percent": -0.00504,
+      "bbox_alpha_gt_8": [
+        29,
+        48,
+        1744,
+        848
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-clouds-near.png",
+      "source_filename": "объёмная_грозовая_облачность_в_тумане.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256_original": "d8869a42d537d77a8086b01c096e5095a8d00ccc26f67da3fe0a6ea455342822",
+      "sha256_clean": "81a138dce40197f111a1493ddce5a2d7d66ea241820203e38a04ba53e9eb1fd9",
+      "visible_rgb_changed_pixels": 4431,
+      "alpha_changed_pixels": 4396,
+      "alpha_mass_change_percent": -0.00225,
+      "bbox_alpha_gt_8": [
+        26,
+        25,
+        2155,
+        711
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-mountains-far.png",
+      "source_filename": "a_cinematic_ultra_detailed_landscape_asset_on_a_t.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256_original": "75f94323275a69c560cb7d3263e492867e52a979d6c43cf39f7104bafefc435a",
+      "sha256_clean": "22345aed929128124f97372a415e26b7e1ceedd1d73787f834705d8762a53977",
+      "visible_rgb_changed_pixels": 9170,
+      "alpha_changed_pixels": 38939,
+      "alpha_mass_change_percent": -0.02653,
+      "bbox_alpha_gt_8": [
+        0,
+        150,
+        2172,
+        675
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-cliffs-midground.png",
+      "source_filename": "a_highly_detailed_cinematic_photorealistic_natur.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256_original": "cba2668a7d959929058fb194f008e437789ab1b57157995f4cdefe0c34af767c",
+      "sha256_clean": "9592ed8f903ecb8e6546438e8d98162fe40aaa087048416fb8be0de08709d8a9",
+      "visible_rgb_changed_pixels": 10003,
+      "alpha_changed_pixels": 57373,
+      "alpha_mass_change_percent": -0.02392,
+      "bbox_alpha_gt_8": [
+        14,
+        14,
+        2156,
+        706
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-rock-left.png",
+      "source_filename": "a_highly_detailed_photorealistic_landscape_prop_a.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256_original": "a1b1ac484005de221bc7c4bd11530a39919e5e471b982fa0319c6277e84efd42",
+      "sha256_clean": "042be58b472b7f8928899266bb6912918a6398889e4b7763738e9b98b13da1b2",
+      "visible_rgb_changed_pixels": 9266,
+      "alpha_changed_pixels": 9303,
+      "alpha_mass_change_percent": -0.0058,
+      "bbox_alpha_gt_8": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-rock-right.png",
+      "source_filename": "скалы_с_мхом_и_папоротниками.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256_original": "1da475536f219798dcdc8ff87d926f0c8dae15ce6b40b8e87f6cf8d4f625d73d",
+      "sha256_clean": "db7c5139796c66eda9219e4e9b94d5b9772626de8264530b7766faa26fb7f5d0",
+      "visible_rgb_changed_pixels": 9515,
+      "alpha_changed_pixels": 10313,
+      "alpha_mass_change_percent": -0.00609,
+      "bbox_alpha_gt_8": [
+        23,
+        11,
+        1536,
+        1024
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-pterosaur-master.png",
+      "source_filename": "a_highly_detailed_realistic_pterosaur_pteranodon.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256_original": "305c4be51eee894f7e82e8fb79f0184fb96bdcc98446819e39ad0edee99b5e63",
+      "sha256_clean": "7212a48a890dfa299b6d4fbcd6294e1c66dedda96097f0a533ed7524ccc26e30",
+      "visible_rgb_changed_pixels": 3931,
+      "alpha_changed_pixels": 0,
+      "alpha_mass_change_percent": 0.0,
+      "bbox_alpha_gt_8": [
+        14,
+        15,
+        2160,
+        706
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-pterosaur-wing-close.png",
+      "source_filename": "a_highly_detailed_close_up_isolated_asset_on_a_tra.png",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGBA",
+      "sha256_original": "d8ef230a393c35c6ce9c07cf978fbfbf294e47753bd57583358cff9fe3963cbf",
+      "sha256_clean": "741830fcb65324af749a2f8aa444ab2821229c11cd906d781afb94586e125dd0",
+      "visible_rgb_changed_pixels": 3248,
+      "alpha_changed_pixels": 0,
+      "alpha_mass_change_percent": 0.0,
+      "bbox_alpha_gt_8": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-pterosaur-body.png",
+      "source_filename": "s03-pterosaur-body.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256_original": "3365d2007bf8009c42fad69a42d2c7a23b469f1e5bc966294d8f2ad0ee1b7ec5",
+      "sha256_clean": "bea217d282dcf27fa119c50f4956cb3af596a69549fdd5ee0d7c4f5f64dd87ef",
+      "visible_rgb_changed_pixels": 1121,
+      "alpha_changed_pixels": 0,
+      "alpha_mass_change_percent": 0.0,
+      "bbox_alpha_gt_8": [
+        743,
+        30,
+        1538,
+        706
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-wing-left-glide.png",
+      "source_filename": "s03-wing-left-glide.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256_original": "f6fe7472667b4711de07e10b1b28568cad7889bb772ad46af4be009ebca7f0e6",
+      "sha256_clean": "9b3be24e4d23d2a8e357b8fe2d6e68671338983f5bc66f333a730e9dfe1f7d66",
+      "visible_rgb_changed_pixels": 1303,
+      "alpha_changed_pixels": 0,
+      "alpha_mass_change_percent": 0.0,
+      "bbox_alpha_gt_8": [
+        14,
+        15,
+        1051,
+        563
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-wing-right-glide.png",
+      "source_filename": "s03-wing-right-glide.png",
+      "size": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "sha256_original": "0895d9331a0203b5640c359d16500b0cd0d2374030b6e66cb09c36b3c1766732",
+      "sha256_clean": "7f2d0e578a9f820a7c4314cee07bbdbb23153e131741efd83b565db0fa0440e3",
+      "visible_rgb_changed_pixels": 1090,
+      "alpha_changed_pixels": 0,
+      "alpha_mass_change_percent": 0.0,
+      "bbox_alpha_gt_8": [
+        1051,
+        218,
+        2160,
+        561
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-wing-left-up.png",
+      "source_filename": "s03-wing-left-up.png",
+      "size": [
+        2172,
+        1764
+      ],
+      "mode": "RGBA",
+      "sha256_original": "f690737182d64f2fc5e5281ab9934ffa8024b8d84fe34377403b8d64a2ffabef",
+      "sha256_clean": "39a0abc322583d50c18729d081960c454f726b5a2403bd29629622de4e5761c2",
+      "visible_rgb_changed_pixels": 978,
+      "alpha_changed_pixels": 0,
+      "alpha_mass_change_percent": 0.0,
+      "bbox_alpha_gt_8": [
+        174,
+        288,
+        1051,
+        1082
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-wing-right-up.png",
+      "source_filename": "s03-wing-right-up.png",
+      "size": [
+        2172,
+        1764
+      ],
+      "mode": "RGBA",
+      "sha256_original": "421ea912dbb4f3a130a655a3ec562b6d30da8d9944c056593a142fa52518391b",
+      "sha256_clean": "e85d2b770946fd08c21aa562ada7dd9620a0fb7f2a75e2c6a04db20ca357781b",
+      "visible_rgb_changed_pixels": 675,
+      "alpha_changed_pixels": 0,
+      "alpha_mass_change_percent": 0.0,
+      "bbox_alpha_gt_8": [
+        1051,
+        509,
+        2002,
+        1081
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-wing-left-down.png",
+      "source_filename": "s03-wing-left-down.png",
+      "size": [
+        2172,
+        1764
+      ],
+      "mode": "RGBA",
+      "sha256_original": "fa21eb73bef0c25421f4e351ad9d30d342f4067714fa2907ede8c142e29ca8a1",
+      "sha256_clean": "7c1d89ed5e0734d0bab198e934e4f2fcd1d261ea900c98a3b473cbec9d2bab3e",
+      "visible_rgb_changed_pixels": 1052,
+      "alpha_changed_pixels": 0,
+      "alpha_mass_change_percent": 0.0,
+      "bbox_alpha_gt_8": [
+        70,
+        575,
+        1051,
+        1176
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-wing-right-down.png",
+      "source_filename": "s03-wing-right-down.png",
+      "size": [
+        2172,
+        1764
+      ],
+      "mode": "RGBA",
+      "sha256_original": "137a0d633065f5d22ed931398834fa7157d20b2f44cd008cc17ac5a18e74901f",
+      "sha256_clean": "c2449196400a0746e05b6257e24359e9bc0fa101eb33acd4d576e27042eccada",
+      "visible_rgb_changed_pixels": 793,
+      "alpha_changed_pixels": 0,
+      "alpha_mass_change_percent": 0.0,
+      "bbox_alpha_gt_8": [
+        1051,
+        804,
+        2085,
+        1464
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    },
+    {
+      "name": "s03-pterosaur-shadow.png",
+      "source_filename": "s03-pterosaur-shadow.png",
+      "size": [
+        2172,
+        1764
+      ],
+      "mode": "RGBA",
+      "sha256_original": "c6c1c56321708f79fdbbc90770ed4b3e676a6675948aab201c30db7aa8752b16",
+      "sha256_clean": "b5b16d4d20d74e30d6b729c62f158af268a64be82597bee437bd6cd8a434a8ed",
+      "visible_rgb_changed_pixels": 467780,
+      "alpha_changed_pixels": 0,
+      "alpha_mass_change_percent": 0.0,
+      "bbox_alpha_gt_8": [
+        14,
+        535,
+        2160,
+        1226
+      ],
+      "notes": "Original scene coordinates retained; no crop or resize."
+    }
+  ],
+  "waterfall_masks": {
+    "coordinate_space": [
+      2172,
+      724
+    ],
+    "count": 10,
+    "type": "8-bit grayscale, feathered hand-mapped starting masks; verify and refine during browser integration"
+  },
+  "rig": {
+    "original_canvas": [
+      2172,
+      724
+    ],
+    "expanded_canvas": [
+      2172,
+      1764
+    ],
+    "original_offset": [
+      0,
+      520
+    ],
+    "note": "UP/DOWN already expanded; GLIDE/body/master original coordinates. Do not recenter."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "idle": {
+    "first": 3838988,
+    "last": 3876927,
+    "framesBefore": 35,
+    "framesAfter": 510,
+    "falls": 17402,
+    "river": 30129
+  },
+  "01-idle-desktop": {
+    "errors": []
+  },
+  "slow": {
+    "endProgress": "100",
+    "zoom": "1.090"
+  },
+  "02-slow-full-desktop": {
+    "errors": []
+  },
+  "03-reverse-desktop": {
+    "errors": []
+  },
+  "04-pointer-desktop": {
+    "errors": []
+  },
+  "mobile": {
+    "endProgress": "100",
+    "zoom": "1.045"
+  },
+  "05-mobile-full": {
+    "errors": []
+  }
+}

@@ -1,0 +1,535 @@
+.scene {
+  position: relative;
+  height: 320svh;
+  background: #05384e;
+  box-shadow: 0 -55px 95px 22px rgba(4, 52, 72, 0.62);
+  z-index: 1;
+}
+
+.scene[data-ocean-panel-open="true"] {
+  z-index: 90;
+}
+
+.scene:before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -13svh;
+  left: 0;
+  width: 100%;
+  height: 13svh;
+  background: linear-gradient(transparent, rgba(6, 77, 96, 0.78));
+  pointer-events: none;
+}
+
+.viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(
+    circle at 42% 2%,
+    #147b89,
+    #07566e 35%,
+    #06374c 78%
+  );
+}
+
+.world,
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.layer .layout,
+.layer .scroll,
+.layer .pointer,
+.layer .idle {
+  position: absolute;
+}
+
+.layer .scroll,
+.layer .pointer,
+.layer .idle {
+  inset: 0;
+}
+
+.scroll {
+  transform: translate3d(
+      var(--ocean-scroll-x, 0px),
+      var(--ocean-scroll-y, 0px),
+      0
+    )
+    scale(var(--ocean-scroll-scale, 1));
+  transform-origin: center;
+}
+
+.pointer {
+  transform: translate3d(
+    var(--ocean-pointer-x, 0px),
+    var(--ocean-pointer-y, 0px),
+    0
+  );
+}
+
+.idle {
+  transform: translate3d(var(--ocean-idle-x, 0px), var(--ocean-idle-y, 0px), 0);
+}
+
+.layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+}
+
+.surfaceCanvas,
+.sunRays,
+.caustics {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.surfaceCanvas {
+  object-fit: cover;
+}
+
+.sunRays {
+  background:
+    linear-gradient(
+      103deg,
+      transparent 21%,
+      rgba(202, 238, 220, 0.11) 35%,
+      transparent 45%
+    ),
+    linear-gradient(
+      112deg,
+      transparent 29%,
+      rgba(195, 228, 213, 0.08) 40%,
+      transparent 53%
+    );
+  mask-image: linear-gradient(#000 0%, transparent 64%);
+  opacity: var(--ocean-sun-opacity, 0);
+  transform: translateX(var(--ocean-sun-x, 0px));
+  mix-blend-mode: screen;
+}
+
+.caustics {
+  background-image:
+    repeating-linear-gradient(
+      108deg,
+      transparent 0 36px,
+      rgba(214, 245, 224, 0.26) 38px 39px,
+      transparent 42px 74px
+    ),
+    repeating-linear-gradient(
+      16deg,
+      transparent 0 28px,
+      rgba(183, 230, 218, 0.13) 30px,
+      transparent 32px 65px
+    );
+  background-size:
+    150px 160px,
+    190px 180px;
+  background-position:
+    var(--ocean-caustic-x, 0px) var(--ocean-caustic-y, 0px),
+    calc(0px - var(--ocean-caustic-x, 0px))
+      calc(var(--ocean-caustic-y, 0px) * 0.7);
+  -webkit-mask-image: var(--ocean-caustic-mask);
+  mask-image: var(--ocean-caustic-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: var(--ocean-caustic-opacity, 0);
+  mix-blend-mode: screen;
+}
+
+.atmosphereCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.base {
+  z-index: 0;
+  --ocean-caustic-mask: url("/assets-optimized/scene-05/s05-ocean-base-caustics-alpha.png");
+  .layout {
+    inset: -8%;
+  }
+  img {
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+  .caustics {
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    -webkit-mask-position: center;
+    mask-position: center;
+    opacity: calc(var(--ocean-caustic-opacity, 0) * 0.45);
+  }
+}
+
+.fishFar {
+  z-index: 1;
+  .layout {
+    left: 18%;
+    top: 48%;
+    width: 5.5vw;
+    aspect-ratio: 3 / 1;
+  }
+  img {
+    opacity: 0.55;
+    filter: brightness(0.66) saturate(0.65);
+  }
+}
+
+.mosasaur {
+  z-index: 2;
+  .layout {
+    left: 57.5%;
+    top: 52%;
+    width: 73vw;
+    aspect-ratio: 3 / 1;
+    transform: translate(-50%, -50%);
+  }
+  img {
+    opacity: var(--ocean-mosasaur-opacity, 0.62);
+    filter: brightness(var(--ocean-mosasaur-brightness, 0.53))
+      saturate(var(--ocean-mosasaur-saturation, 0.52));
+  }
+  .rigCanvas {
+    position: absolute;
+    left: -5.1565%;
+    top: -24.3094%;
+    width: 110.313%;
+    height: 148.619%;
+    opacity: 0;
+    filter: brightness(var(--ocean-mosasaur-brightness, 0.53))
+      saturate(var(--ocean-mosasaur-saturation, 0.52));
+  }
+  &[data-rig-active="true"] .rigCanvas {
+    opacity: var(--ocean-mosasaur-opacity, 0.62);
+  }
+  &[data-rig-active="true"] .rigFallback {
+    opacity: 0;
+  }
+}
+
+.midground {
+  z-index: 3;
+  --ocean-caustic-mask: url("/assets-optimized/scene-05/s05-rocks-midground-caustics-alpha.png");
+  .layout {
+    left: 56%;
+    top: 88%;
+    width: 53vw;
+    aspect-ratio: 2 / 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.fishNear {
+  z-index: 4;
+  .layout {
+    left: 21%;
+    top: 64%;
+    width: 9vw;
+    aspect-ratio: 3 / 1;
+  }
+  img {
+    opacity: 0.85;
+    filter: brightness(0.82) saturate(0.83);
+  }
+}
+
+.fishNearB {
+  z-index: 4;
+  .layout {
+    left: 82%;
+    top: 69%;
+    width: 6vw;
+    aspect-ratio: 3 / 1;
+  }
+  img {
+    opacity: 0.75;
+    filter: brightness(0.76) saturate(0.72);
+  }
+}
+
+.fishFar img,
+.fishNear img,
+.fishNearB img {
+  transform: translate3d(var(--ocean-fish-x, 0px), var(--ocean-fish-y, 0px), 0)
+    rotate(var(--ocean-fish-tilt, 0deg));
+}
+
+.rockLeft,
+.rockRight {
+  z-index: 5;
+  .layout {
+    top: -7svh;
+    width: 80svh;
+    height: 120svh;
+  }
+}
+
+.rockLeft {
+  --ocean-caustic-mask: url("/assets-optimized/scene-05/s05-rock-left-caustics-alpha.png");
+}
+
+.rockRight {
+  --ocean-caustic-mask: url("/assets-optimized/scene-05/s05-rock-right-caustics-alpha.png");
+}
+
+.rockLeft .layout {
+  left: calc(23vw - 80svh);
+}
+
+.rockRight .layout {
+  left: 77vw;
+}
+
+.entrance {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  opacity: var(--ocean-entrance-opacity, 0.36);
+  background: linear-gradient(180deg, #064563 0%, #065776 43%, transparent 80%);
+}
+
+.copy {
+  position: absolute;
+  z-index: 8;
+  left: clamp(26px, 4vw, 72px);
+  top: clamp(105px, 15svh, 180px);
+  width: min(54vw, 760px);
+  color: var(--ivory);
+  pointer-events: none;
+  text-shadow: 0 2px 24px rgba(0, 19, 31, 0.55);
+}
+
+.overline,
+.rail {
+  color: var(--ivory);
+  font-size: 0.69rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.overline {
+  margin: 0;
+  color: #dbd4bf;
+}
+
+.ancientCopy,
+.leviathanCopy {
+  position: absolute;
+  top: 37px;
+  left: 0;
+  width: 100%;
+}
+
+.ancientCopy {
+  opacity: var(--ocean-intro-opacity, 1);
+}
+
+.leviathanCopy {
+  opacity: var(--ocean-finale-opacity, 0);
+}
+
+.copy h2 {
+  margin: 0;
+  font: 400 clamp(3.8rem, 7vw, 7.2rem) / 0.98 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.copy h2 + p {
+  margin: 1.35rem 0 0;
+  max-width: 31rem;
+  line-height: 1.55;
+  font-size: clamp(0.94rem, 1.3vw, 1.16rem);
+}
+
+.rail {
+  position: absolute;
+  z-index: 8;
+  bottom: 26px;
+  left: clamp(26px, 4vw, 72px);
+  right: clamp(28px, 5vw, 90px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  text-shadow: 0 2px 12px #002435;
+  pointer-events: none;
+}
+
+.rail span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.rail b {
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  font-size: 0;
+  background: #dec9a0;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .copy {
+    width: min(63vw, 670px);
+  }
+  .mosasaur .layout {
+    width: 80vw;
+  }
+  .midground .layout {
+    width: 70vw;
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .scene {
+    height: 300svh;
+  }
+  .base img {
+    object-position: 37% 50%;
+  }
+  .mosasaur .layout {
+    left: 50%;
+    top: 51%;
+    width: 88vw;
+  }
+  .midground .layout {
+    left: 55%;
+    top: 96%;
+    width: 96vw;
+  }
+  .rockLeft,
+  .rockRight {
+    .layout {
+      top: -5svh;
+      width: 74.667svh;
+      height: 112svh;
+    }
+  }
+  .rockLeft .layout {
+    left: calc(28vw - 74.667svh);
+  }
+  .rockRight .layout {
+    left: 72vw;
+  }
+  .fishFar .layout {
+    left: 18%;
+    top: 45%;
+    width: 15vw;
+  }
+  .fishNear .layout {
+    left: 15%;
+    top: 73%;
+    width: 26vw;
+  }
+  .fishNearB .layout {
+    left: 74%;
+    top: 73%;
+    width: 17vw;
+  }
+  .copy {
+    left: 7vw;
+    top: clamp(105px, 15svh, 145px);
+    width: 86vw;
+  }
+  .copy h2 {
+    font-size: clamp(3.2rem, 14vw, 5rem);
+  }
+  .copy h2 + p {
+    max-width: 18rem;
+    margin-top: 0.9rem;
+    font-size: 0.88rem;
+  }
+  .rail {
+    left: 7vw;
+    right: 7vw;
+    bottom: 20px;
+    font-size: 0.57rem;
+  }
+  .rail b {
+    width: 32px;
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .copy {
+    top: 88px;
+  }
+  .copy h2 {
+    font-size: clamp(2.9rem, 6vw, 5rem);
+  }
+  .copy h2 + p {
+    margin-top: 0.7rem;
+  }
+}
+
+.scaleAnimal {
+  filter: drop-shadow(0 0.035px 0.06px #0716109c);
+}
+
+.scaleBody,
+.scaleLowerJaw,
+.scaleNearFlipper,
+.scaleFarFlipper {
+  stroke: #66583d;
+  stroke-width: 0.035;
+  stroke-linejoin: round;
+}
+
+.scaleLowerJaw {
+  fill: #aa9061;
+}
+
+.scaleFarFlipper {
+  fill: #9d8760;
+}
+
+.scaleLine {
+  fill: none;
+  stroke: #6c5d42;
+  stroke-width: 0.035;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scaleTooth {
+  fill: #eee0bb;
+  stroke: #8e7954;
+  stroke-width: 0.012;
+}
+
+.scaleEye {
+  fill: #283d38;
+  stroke: #f0ddb2;
+  stroke-width: 0.025;
+}
+
+.scaleSources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+  margin: 0.65rem 0 1rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}

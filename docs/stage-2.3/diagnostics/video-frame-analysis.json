@@ -1,0 +1,20 @@
+{
+  "desktop": {
+    "decodedFrames": 476,
+    "analysisResolution": "160x100",
+    "firstFrameMeanLuma": 61.86,
+    "medianFrameDelta": 0.32,
+    "p95FrameDelta": 1.62,
+    "maxFrameDelta": 4.84,
+    "fullyDarkFrames": 0
+  },
+  "mobile": {
+    "decodedFrames": 426,
+    "analysisResolution": "160x100",
+    "firstFrameMeanLuma": 19.81,
+    "medianFrameDelta": 0.08,
+    "p95FrameDelta": 0.46,
+    "maxFrameDelta": 1.36,
+    "fullyDarkFrames": 0
+  }
+}

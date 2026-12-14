@@ -1,0 +1,322 @@
+[
+  {
+    "label": "desktop",
+    "phase": 0,
+    "state": {
+      "phase": "0",
+      "progress": "10",
+      "zoom": "1.095"
+    },
+    "image": {
+      "loaded": true,
+      "src": "http://127.0.0.1:4174/assets-optimized/scene-02/s02-forest-entrance-base.webp"
+    },
+    "figures": [],
+    "hotspots": 0,
+    "hotspotDetails": [],
+    "errors": []
+  },
+  {
+    "label": "desktop",
+    "phase": 1,
+    "state": {
+      "phase": "1",
+      "progress": "30",
+      "zoom": "1.095"
+    },
+    "image": {
+      "loaded": true,
+      "src": "http://127.0.0.1:4174/assets-optimized/scene-02/s02-forest-footprints-base.webp"
+    },
+    "figures": [],
+    "hotspots": 0,
+    "hotspotDetails": [],
+    "errors": []
+  },
+  {
+    "label": "desktop",
+    "phase": 2,
+    "state": {
+      "phase": "2",
+      "progress": "52",
+      "zoom": "1.089"
+    },
+    "image": {
+      "loaded": true,
+      "src": "http://127.0.0.1:4174/assets-optimized/scene-02/s02-forest-clearing-base.webp"
+    },
+    "figures": [
+      {
+        "kind": "ornitholestes",
+        "x": 243,
+        "y": 491,
+        "width": 220,
+        "height": 146
+      },
+      {
+        "kind": "dryosaurus",
+        "x": 850,
+        "y": 367,
+        "width": 424,
+        "height": 318
+      }
+    ],
+    "hotspots": 3,
+    "hotspotDetails": [
+      {
+        "id": "forest-dryosaurus-speed",
+        "hidden": false,
+        "transform": "translate3d(1040.2px, 586.521px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-dryosaurus-diet",
+        "hidden": false,
+        "transform": "translate3d(900.424px, 424.513px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-ornitholestes",
+        "hidden": false,
+        "transform": "translate3d(326.74px, 552.078px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-glyptops",
+        "hidden": true,
+        "transform": ""
+      },
+      {
+        "id": "forest-jurassic-flora",
+        "hidden": true,
+        "transform": ""
+      }
+    ],
+    "errors": []
+  },
+  {
+    "label": "desktop",
+    "phase": 3,
+    "state": {
+      "phase": "3",
+      "progress": "74",
+      "zoom": "1.081"
+    },
+    "image": {
+      "loaded": true,
+      "src": "http://127.0.0.1:4174/assets-optimized/scene-02/s02-forest-stream-base.webp"
+    },
+    "figures": [
+      {
+        "kind": "glyptops",
+        "x": 888,
+        "y": 335,
+        "width": 280,
+        "height": 122
+      }
+    ],
+    "hotspots": 2,
+    "hotspotDetails": [
+      {
+        "id": "forest-dryosaurus-speed",
+        "hidden": true,
+        "transform": "translate3d(1048.05px, 575.132px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-dryosaurus-diet",
+        "hidden": true,
+        "transform": "translate3d(895.394px, 398.194px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-ornitholestes",
+        "hidden": true,
+        "transform": "translate3d(268.839px, 537.515px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-glyptops",
+        "hidden": false,
+        "transform": "translate3d(1039.05px, 385.929px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-jurassic-flora",
+        "hidden": false,
+        "transform": "translate3d(1299.57px, 260.543px, 0px) translate(-50%, -50%)"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "label": "desktop",
+    "phase": 4,
+    "state": {
+      "phase": "4",
+      "progress": "93",
+      "zoom": "1.104"
+    },
+    "image": {
+      "loaded": true,
+      "src": "http://127.0.0.1:4174/assets-optimized/scene-02/s02-forest-canopy-base.webp"
+    },
+    "figures": [],
+    "hotspots": 0,
+    "hotspotDetails": [],
+    "errors": []
+  },
+  {
+    "label": "mobile",
+    "phase": 0,
+    "state": {
+      "phase": "0",
+      "progress": "10",
+      "zoom": "1.053"
+    },
+    "image": {
+      "loaded": true,
+      "src": "http://127.0.0.1:4174/assets-optimized/scene-02/s02-forest-entrance-base.webp"
+    },
+    "figures": [],
+    "hotspots": 0,
+    "hotspotDetails": [],
+    "errors": []
+  },
+  {
+    "label": "mobile",
+    "phase": 1,
+    "state": {
+      "phase": "1",
+      "progress": "30",
+      "zoom": "1.053"
+    },
+    "image": {
+      "loaded": true,
+      "src": "http://127.0.0.1:4174/assets-optimized/scene-02/s02-forest-footprints-base.webp"
+    },
+    "figures": [],
+    "hotspots": 0,
+    "hotspotDetails": [],
+    "errors": []
+  },
+  {
+    "label": "mobile",
+    "phase": 2,
+    "state": {
+      "phase": "2",
+      "progress": "52",
+      "zoom": "1.049"
+    },
+    "image": {
+      "loaded": true,
+      "src": "http://127.0.0.1:4174/assets-optimized/scene-02/s02-forest-clearing-base.webp"
+    },
+    "figures": [
+      {
+        "kind": "ornitholestes",
+        "x": 25,
+        "y": 426,
+        "width": 135,
+        "height": 90
+      },
+      {
+        "kind": "dryosaurus",
+        "x": 83,
+        "y": 400,
+        "width": 319,
+        "height": 239
+      }
+    ],
+    "hotspots": 3,
+    "hotspotDetails": [
+      {
+        "id": "forest-dryosaurus-speed",
+        "hidden": false,
+        "transform": "translate3d(226.521px, 565.045px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-dryosaurus-diet",
+        "hidden": false,
+        "transform": "translate3d(121.18px, 442.945px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-ornitholestes",
+        "hidden": false,
+        "transform": "translate3d(76.0173px, 463.696px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-glyptops",
+        "hidden": true,
+        "transform": ""
+      },
+      {
+        "id": "forest-jurassic-flora",
+        "hidden": true,
+        "transform": ""
+      }
+    ],
+    "errors": []
+  },
+  {
+    "label": "mobile",
+    "phase": 3,
+    "state": {
+      "phase": "3",
+      "progress": "74",
+      "zoom": "1.045"
+    },
+    "image": {
+      "loaded": true,
+      "src": "http://127.0.0.1:4174/assets-optimized/scene-02/s02-forest-stream-base.webp"
+    },
+    "figures": [
+      {
+        "kind": "glyptops",
+        "x": 203,
+        "y": 367,
+        "width": 163,
+        "height": 71
+      }
+    ],
+    "hotspots": 2,
+    "hotspotDetails": [
+      {
+        "id": "forest-dryosaurus-speed",
+        "hidden": true,
+        "transform": "translate3d(225.416px, 557.178px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-dryosaurus-diet",
+        "hidden": true,
+        "transform": "translate3d(114.544px, 428.668px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-ornitholestes",
+        "hidden": true,
+        "transform": "translate3d(67.0098px, 450.508px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-glyptops",
+        "hidden": false,
+        "transform": "translate3d(290.584px, 397.207px, 0px) translate(-50%, -50%)"
+      },
+      {
+        "id": "forest-jurassic-flora",
+        "hidden": false,
+        "transform": "translate3d(320.418px, 296.331px, 0px) translate(-50%, -50%)"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "label": "mobile",
+    "phase": 4,
+    "state": {
+      "phase": "4",
+      "progress": "93",
+      "zoom": "1.058"
+    },
+    "image": {
+      "loaded": true,
+      "src": "http://127.0.0.1:4174/assets-optimized/scene-02/s02-forest-canopy-base.webp"
+    },
+    "figures": [],
+    "hotspots": 0,
+    "hotspotDetails": [],
+    "errors": []
+  }
+]

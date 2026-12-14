@@ -1,0 +1,170 @@
+[
+  {
+    "viewport": "desktop",
+    "targetProgress": 0,
+    "progress": 0,
+    "hero": {
+      "x": 509,
+      "y": 434,
+      "width": 668,
+      "bottom": 768
+    },
+    "distant": {
+      "x": 1114,
+      "y": 460,
+      "width": 237,
+      "bottom": 619
+    },
+    "ground": {
+      "x": -101,
+      "y": 612,
+      "width": 1642,
+      "bottom": 936
+    },
+    "camera": {
+      "valley": 1.03,
+      "near": 1
+    },
+    "screenshot": "docs/stage-2.1/screenshots/grounded-desktop-000.png"
+  },
+  {
+    "viewport": "desktop",
+    "targetProgress": 75,
+    "progress": 75,
+    "hero": {
+      "x": 390,
+      "y": 329,
+      "width": 877,
+      "bottom": 768
+    },
+    "distant": {
+      "x": 1120,
+      "y": 435,
+      "width": 254,
+      "bottom": 604
+    },
+    "ground": {
+      "x": -410,
+      "y": 563,
+      "width": 2156,
+      "bottom": 988
+    },
+    "camera": {
+      "valley": 1.102,
+      "near": 1.313
+    },
+    "screenshot": "docs/stage-2.1/screenshots/grounded-desktop-075.png"
+  },
+  {
+    "viewport": "desktop",
+    "targetProgress": 100,
+    "progress": 100,
+    "hero": {
+      "x": 328,
+      "y": 272,
+      "width": 996,
+      "bottom": 769
+    },
+    "distant": {
+      "x": 1121,
+      "y": 432,
+      "width": 256,
+      "bottom": 603
+    },
+    "ground": {
+      "x": -580,
+      "y": 536,
+      "width": 2446,
+      "bottom": 1019
+    },
+    "camera": {
+      "valley": 1.11,
+      "near": 1.49
+    },
+    "screenshot": "docs/stage-2.1/screenshots/grounded-desktop-100.png"
+  },
+  {
+    "viewport": "mobile",
+    "targetProgress": 0,
+    "progress": 0,
+    "hero": {
+      "x": 52,
+      "y": 489,
+      "width": 326,
+      "bottom": 652
+    },
+    "distant": {
+      "x": 272,
+      "y": 558,
+      "width": 100,
+      "bottom": 625
+    },
+    "ground": {
+      "x": -27,
+      "y": 523,
+      "width": 445,
+      "bottom": 869
+    },
+    "camera": {
+      "valley": 1.03,
+      "near": 1
+    },
+    "screenshot": "docs/stage-2.1/screenshots/grounded-mobile-000.png"
+  },
+  {
+    "viewport": "mobile",
+    "targetProgress": 75,
+    "progress": 75,
+    "hero": {
+      "x": 1,
+      "y": 452,
+      "width": 403,
+      "bottom": 654
+    },
+    "distant": {
+      "x": 263,
+      "y": 549,
+      "width": 107,
+      "bottom": 621
+    },
+    "ground": {
+      "x": -97,
+      "y": 495,
+      "width": 550,
+      "bottom": 923
+    },
+    "camera": {
+      "valley": 1.102,
+      "near": 1.237
+    },
+    "screenshot": "docs/stage-2.1/screenshots/grounded-mobile-075.png"
+  },
+  {
+    "viewport": "mobile",
+    "targetProgress": 100,
+    "progress": 100,
+    "hero": {
+      "x": -28,
+      "y": 429,
+      "width": 456,
+      "bottom": 657
+    },
+    "distant": {
+      "x": 262,
+      "y": 548,
+      "width": 108,
+      "bottom": 620
+    },
+    "ground": {
+      "x": -140,
+      "y": 478,
+      "width": 622,
+      "bottom": 962
+    },
+    "camera": {
+      "valley": 1.11,
+      "near": 1.4
+    },
+    "screenshot": "docs/stage-2.1/screenshots/grounded-mobile-100.png"
+  }
+]

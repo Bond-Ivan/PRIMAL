@@ -1,0 +1,186 @@
+{
+  "desktop": {
+    "0": {
+      "progress": "0",
+      "zoom": "1.000",
+      "heroToBase": 0.4377405617885513,
+      "distantToBase": 0.15093972647612808,
+      "detailToBase": 0.10376914257636558,
+      "heroFootBottom": 773.3408203125,
+      "heroImageBottom": 768.3408203125,
+      "distantFootBottom": 624.8328247070312,
+      "distantImageBottom": 622.5359497070312,
+      "detail": {
+        "x": 921.59375,
+        "y": 733.5,
+        "right": 1079.984375,
+        "bottom": 825.890625
+      },
+      "scene2Top": 2340
+    },
+    "25": {
+      "progress": "25",
+      "zoom": "1.019",
+      "heroToBase": 0.4377406167135301,
+      "distantToBase": 0.15093970236609378,
+      "detailToBase": 0.10376913198222172,
+      "heroFootBottom": 771.5859985351562,
+      "heroImageBottom": 766.491943359375,
+      "distantFootBottom": 620.2860717773438,
+      "distantImageBottom": 617.9459838867188,
+      "detail": {
+        "x": 917.2793579101562,
+        "y": 730.9961547851562,
+        "right": 1078.647705078125,
+        "bottom": 825.1237182617188
+      },
+      "scene2Top": 1980
+    },
+    "50": {
+      "progress": "50",
+      "zoom": "1.054",
+      "heroToBase": 0.437740570515623,
+      "distantToBase": 0.15093970973319445,
+      "detailToBase": 0.10376915424455359,
+      "heroFootBottom": 769.5841064453125,
+      "heroImageBottom": 764.3120727539062,
+      "distantFootBottom": 612.997314453125,
+      "distantImageBottom": 610.575439453125,
+      "detail": {
+        "x": 907.5902099609375,
+        "y": 727.5759887695312,
+        "right": 1074.5972900390625,
+        "bottom": 824.9926147460938
+      },
+      "scene2Top": 1620
+    },
+    "75": {
+      "progress": "75",
+      "zoom": "1.085",
+      "heroToBase": 0.4377405761518282,
+      "distantToBase": 0.1509397497293046,
+      "detailToBase": 0.10376913387057185,
+      "heroFootBottom": 767.61474609375,
+      "heroImageBottom": 762.1897583007812,
+      "distantFootBottom": 606.483642578125,
+      "distantImageBottom": 603.9915161132812,
+      "detail": {
+        "x": 901.7932739257812,
+        "y": 724.3875122070312,
+        "right": 1073.6470947265625,
+        "bottom": 824.63134765625
+      },
+      "scene2Top": 1260
+    },
+    "90": {
+      "progress": "90",
+      "zoom": "1.085",
+      "heroToBase": 0.4377405761518282,
+      "distantToBase": 0.1509397497293046,
+      "detailToBase": 0.10376917072494768,
+      "heroFootBottom": 772.9638061523438,
+      "heroImageBottom": 767.538818359375,
+      "distantFootBottom": 611.8326416015625,
+      "distantImageBottom": 609.340576171875,
+      "detail": {
+        "x": 910.4732666015625,
+        "y": 729.736572265625,
+        "right": 1082.3271484375,
+        "bottom": 829.9804077148438
+      },
+      "scene2Top": 1044
+    }
+  },
+  "mobile": {
+    "0": {
+      "progress": "0",
+      "zoom": "1.000",
+      "heroToBase": 0.7170018143332325,
+      "distantToBase": 0.23586332022981554,
+      "detailToBase": 0.23586332022981554,
+      "heroFootBottom": 653.5756225585938,
+      "heroImageBottom": 651.3568725585938,
+      "distantFootBottom": 626.1656494140625,
+      "distantImageBottom": 625.1968994140625,
+      "detail": {
+        "x": 222.296875,
+        "y": 616.109375,
+        "right": 319.796875,
+        "bottom": 672.984375
+      },
+      "scene2Top": 1814.59375
+    },
+    "25": {
+      "progress": "25",
+      "zoom": "1.010",
+      "heroToBase": 0.7170017791923018,
+      "distantToBase": 0.23586333002142326,
+      "detailToBase": 0.23586333002142326,
+      "heroFootBottom": 652.8446044921875,
+      "heroImageBottom": 650.6036376953125,
+      "distantFootBottom": 625.1605224609375,
+      "distantImageBottom": 624.1820678710938,
+      "detail": {
+        "x": 221.78204345703125,
+        "y": 615.003662109375,
+        "right": 320.2570495605469,
+        "bottom": 672.4474487304688
+      },
+      "scene2Top": 1571.59375
+    },
+    "50": {
+      "progress": "50",
+      "zoom": "1.029",
+      "heroToBase": 0.7170017857583618,
+      "distantToBase": 0.23586332031660331,
+      "detailToBase": 0.23586332031660331,
+      "heroFootBottom": 651.8184814453125,
+      "heroImageBottom": 649.5355834960938,
+      "distantFootBottom": 623.6163330078125,
+      "distantImageBottom": 622.61962890625,
+      "detail": {
+        "x": 220.34170532226562,
+        "y": 613.2694702148438,
+        "right": 320.6594543457031,
+        "bottom": 671.7881469726562
+      },
+      "scene2Top": 1328.59375
+    },
+    "75": {
+      "progress": "75",
+      "zoom": "1.052",
+      "heroToBase": 0.717001815529539,
+      "distantToBase": 0.23586332952440087,
+      "detailToBase": 0.2358632944362802,
+      "heroFootBottom": 651.7084350585938,
+      "heroImageBottom": 649.3743286132812,
+      "distantFootBottom": 622.8731689453125,
+      "distantImageBottom": 621.85400390625,
+      "detail": {
+        "x": 218.98951721191406,
+        "y": 612.2939453125,
+        "right": 321.55950927734375,
+        "bottom": 672.12646484375
+      },
+      "scene2Top": 1086.59375
+    },
+    "90": {
+      "progress": "90",
+      "zoom": "1.052",
+      "heroToBase": 0.717001815529539,
+      "distantToBase": 0.23586332952440087,
+      "detailToBase": 0.2358632944362802,
+      "heroFootBottom": 651.7084350585938,
+      "heroImageBottom": 649.3743286132812,
+      "distantFootBottom": 622.8731689453125,
+      "distantImageBottom": 621.85400390625,
+      "detail": {
+        "x": 218.98951721191406,
+        "y": 612.2939453125,
+        "right": 321.55950927734375,
+        "bottom": 672.12646484375
+      },
+      "scene2Top": 940.59375
+    }
+  }
+}

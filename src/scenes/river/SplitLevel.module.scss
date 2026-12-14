@@ -1,0 +1,235 @@
+.scene {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--split-reveal-top, 105%) - 2%),
+    #000 calc(var(--split-reveal-top, 105%) + 2%)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--split-reveal-top, 105%) - 2%),
+    #000 calc(var(--split-reveal-top, 105%) + 2%)
+  );
+  background: #092e31;
+}
+
+.world,
+.splitImage,
+.deepScene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.splitImage {
+  display: block;
+  opacity: 1;
+  object-fit: cover;
+  max-width: none;
+}
+
+.splitImage {
+  transform: translate3d(
+      var(--split-image-x, 0px),
+      var(--split-image-y, 0px),
+      0
+    )
+    scale(var(--split-image-scale, 1.52));
+}
+
+.deepScene {
+  opacity: 0;
+}
+
+.depthFallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.fishClip {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  opacity: var(--fish-opacity, 0);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--fish-surface-y, 100%) - 1%),
+    #000 calc(var(--fish-surface-y, 100%) + 3%)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--fish-surface-y, 100%) - 1%),
+    #000 calc(var(--fish-surface-y, 100%) + 3%)
+  );
+}
+.fishField {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(
+      var(--split-image-x, 0px),
+      var(--split-image-y, 0px),
+      0
+    )
+    scale(var(--split-image-scale, 1.52));
+}
+.scene[data-split-shot="beneath"] .fishClip {
+  display: none;
+}
+.fish {
+  position: absolute;
+  display: block;
+  width: var(--fish-width);
+  max-width: none;
+  height: auto;
+  user-select: none;
+  filter: saturate(0.84) brightness(0.86) hue-rotate(9deg);
+  opacity: var(--fish-depth-opacity, 0.85);
+  transform-origin: 50% 50%;
+}
+.fish1 {
+  --fish-width: min(19vw, 270px);
+  left: 18%;
+  top: 62%;
+  animation: fishGlideRight 19s ease-in-out infinite alternate;
+}
+.fish2 {
+  --fish-width: min(17vw, 240px);
+  left: 60%;
+  top: 64%;
+  animation: fishGlideLeft 23s ease-in-out infinite alternate;
+}
+.fish3 {
+  --fish-width: min(10vw, 140px);
+  --fish-depth-opacity: 0.74;
+  left: 39%;
+  top: 67%;
+  animation: fishGlideRight 25s ease-in-out infinite alternate;
+}
+.fish4 {
+  --fish-width: min(9vw, 125px);
+  --fish-depth-opacity: 0.72;
+  left: 68%;
+  top: 73%;
+  animation: fishGlideLeft 21s ease-in-out infinite alternate;
+}
+.fish5 {
+  --fish-width: min(11vw, 150px);
+  --fish-depth-opacity: 0.76;
+  left: 25%;
+  top: 74%;
+  animation: fishGlideRight 29s ease-in-out infinite alternate;
+}
+.scene[data-split-shot="beneath"] .fish1 {
+  left: 17%;
+  top: 45%;
+}
+.scene[data-split-shot="beneath"] .fish2 {
+  left: 61%;
+  top: 38%;
+}
+.scene[data-split-shot="beneath"] .fish3 {
+  left: 40%;
+  top: 55%;
+}
+.scene[data-split-shot="beneath"] .fish4 {
+  left: 65%;
+  top: 62%;
+}
+.scene[data-split-shot="beneath"] .fish5 {
+  left: 17%;
+  top: 60%;
+}
+.scene:not([data-split-motion="true"]) .fish {
+  animation-play-state: paused;
+}
+@keyframes fishGlideRight {
+  from {
+    transform: translate3d(-12px, 3px, 0) rotate(-1deg);
+  }
+  to {
+    transform: translate3d(25px, -5px, 0) rotate(1deg);
+  }
+}
+@keyframes fishGlideLeft {
+  from {
+    transform: translate3d(15px, -3px, 0) rotate(1deg);
+  }
+  to {
+    transform: translate3d(-24px, 5px, 0) rotate(-1deg);
+  }
+}
+
+.effects {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: var(--split-effects-opacity, 0);
+}
+
+@media (max-width: 700px) {
+  .fish1 {
+    --fish-width: 31vw;
+    left: 20%;
+    top: 64%;
+  }
+  .fish2 {
+    --fish-width: 27vw;
+    left: 53%;
+    top: 68%;
+  }
+  .fish3 {
+    --fish-width: 16vw;
+    left: 49%;
+    top: 68%;
+  }
+  .fish4 {
+    --fish-width: 15vw;
+    left: 70%;
+    top: 75%;
+  }
+  .fish5 {
+    --fish-width: 17vw;
+    left: 20%;
+    top: 72%;
+  }
+  .scene[data-split-shot="beneath"] .fish1 {
+    left: 20%;
+    top: 45%;
+  }
+  .scene[data-split-shot="beneath"] .fish2 {
+    left: 54%;
+    top: 40%;
+  }
+  .scene[data-split-shot="beneath"] .fish3 {
+    left: 38%;
+    top: 56%;
+  }
+  .scene[data-split-shot="beneath"] .fish4 {
+    left: 63%;
+    top: 60%;
+  }
+  .scene[data-split-shot="beneath"] .fish5 {
+    left: 17%;
+    top: 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fish {
+    animation: none;
+  }
+}

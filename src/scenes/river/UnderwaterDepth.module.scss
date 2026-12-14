@@ -1,0 +1,205 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.composition {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 177.78vh);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: -1.6%;
+  width: 103.2%;
+  height: 103.2%;
+  object-fit: fill;
+  max-width: none;
+  will-change: transform;
+}
+
+.base {
+  z-index: 0;
+}
+.water {
+  z-index: 1;
+  opacity: 0.72;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 21%, transparent 45%);
+  mask-image: linear-gradient(to bottom, #000 0 21%, transparent 45%);
+  animation: surfaceFlow 6.8s ease-in-out infinite;
+  will-change: translate;
+}
+
+@keyframes surfaceFlow {
+  0%,
+  100% {
+    translate: -11px 0;
+    scale: 1.014;
+  }
+  25% {
+    translate: 2px -1px;
+    scale: 1.018;
+  }
+  50% {
+    translate: 12px 1px;
+    scale: 1.013;
+  }
+  75% {
+    translate: -2px 0;
+    scale: 1.017;
+  }
+}
+
+.stage[data-depth-motion="false"] .water {
+  animation-play-state: paused;
+}
+.deep {
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at 56% 57%, #0e62522b, transparent 42%),
+    linear-gradient(180deg, transparent 38%, #052c2c26 88%);
+  mix-blend-mode: multiply;
+}
+.far {
+  z-index: 3;
+  top: 7.3%;
+  left: -1%;
+  width: 102%;
+  height: 100%;
+}
+.mid {
+  z-index: 4;
+  top: 13%;
+  left: -1%;
+  width: 102%;
+  height: 100%;
+}
+.rays {
+  z-index: 5;
+  background:
+    linear-gradient(104deg, transparent 17%, #f5d9850e 29%, transparent 40%),
+    linear-gradient(110deg, transparent 27%, #ffe7a414 35%, transparent 43%),
+    linear-gradient(106deg, transparent 37%, #e7dfad0c 42%, transparent 48%);
+  clip-path: polygon(0 0, 80% 0, 100% 80%, 0 89%);
+  mix-blend-mode: screen;
+  opacity: 0.65;
+  transform-origin: 28% 0;
+}
+.haze {
+  z-index: 6;
+  background: linear-gradient(
+    180deg,
+    transparent 15%,
+    #123f3510 51%,
+    #071f1e2d 100%
+  );
+}
+.fish,
+.particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fish {
+  z-index: 7;
+}
+.fishAnchor {
+  position: absolute;
+  left: 79%;
+  top: 44%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.particles {
+  z-index: 8;
+}
+.left,
+.right {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  will-change: transform;
+}
+.left {
+  z-index: 9;
+  width: 68%;
+  left: -5%;
+  bottom: -5.5%;
+  transform-origin: 5% 100%;
+}
+.right {
+  z-index: 10;
+  width: 57%;
+  right: -6.4%;
+  bottom: -0.7%;
+  transform-origin: 97% 100%;
+}
+.stones {
+  z-index: 11;
+  transform-origin: 50% 100%;
+}
+.vignette {
+  position: absolute;
+  z-index: 12;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #02181363, transparent 50%),
+    linear-gradient(0deg, #02110c7a, transparent 21%);
+}
+
+@media (max-width: 700px) {
+  .composition {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .fill {
+    object-fit: cover;
+  }
+  .water {
+    opacity: 0.65;
+  }
+  .far,
+  .mid {
+    top: -1.6%;
+    left: -1.6%;
+    width: 103.2%;
+    height: 103.2%;
+  }
+  .left {
+    width: 240%;
+    left: -50%;
+    bottom: -1%;
+  }
+  .right {
+    width: 240%;
+    right: -50%;
+    bottom: -1%;
+  }
+  .stones {
+    object-position: center bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water {
+    animation: none;
+    will-change: auto;
+  }
+  .fill,
+  .left,
+  .right {
+    will-change: auto;
+  }
+}

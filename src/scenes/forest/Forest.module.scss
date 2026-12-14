@@ -1,0 +1,870 @@
+.scene {
+  position: relative;
+  height: 400svh;
+  background: #06120e;
+  --camera-x: 0px;
+  --camera-y: 0px;
+  --camera-zoom: 1;
+  --near-shift: 0px;
+  --curtain-opacity: 0;
+}
+.viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #10251c;
+}
+.worldCamera {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  transform: translate3d(var(--camera-x), var(--camera-y), 0)
+    scale(var(--camera-zoom));
+  transform-origin: 52% 70%;
+  will-change: transform;
+}
+.worldIdle {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.worldPointer {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(var(--pointer-x, 0px), var(--pointer-y, 0px), 0);
+}
+.forestWater {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.27;
+  pointer-events: none;
+  mix-blend-mode: normal;
+}
+.forestWater[data-forest-water="entrance"] {
+  mask-image: radial-gradient(
+    ellipse 14% 15% at 84% 81%,
+    transparent 0 45%,
+    #000 100%
+  );
+}
+.panorama,
+.panorama img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.panorama img {
+  object-fit: cover;
+  object-position: center;
+}
+.scene[data-phase-index="2"] .panorama img {
+  object-position: 50% 53%;
+}
+.scene[data-phase-index="3"] .panorama img {
+  object-position: 55% 51%;
+}
+.figure {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -90%);
+  pointer-events: none;
+}
+.figure picture,
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.figure img {
+  position: relative;
+  z-index: 1;
+}
+.dryosaurus {
+  left: 72%;
+  top: 72%;
+  width: clamp(260px, 27vw, 560px);
+  filter: brightness(0.86) saturate(0.79);
+}
+.ornitholestes {
+  left: 46%;
+  top: 70%;
+  width: clamp(120px, 11vw, 230px);
+  filter: brightness(0.78) saturate(0.72);
+  z-index: 1;
+}
+.glyptops {
+  left: 70%;
+  top: 52%;
+  width: clamp(135px, 18vw, 350px);
+  filter: brightness(0.87) saturate(0.76);
+}
+.contactShadow {
+  position: absolute;
+  z-index: 0;
+  left: 15%;
+  right: 15%;
+  bottom: 9%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #020704e8 15%,
+    #0207049c 55%,
+    transparent 78%
+  );
+  filter: blur(4px);
+}
+.footShadow {
+  position: absolute;
+  z-index: 0;
+  bottom: 8%;
+  width: 13%;
+  height: 4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #020704ed, transparent 74%);
+  filter: blur(2px);
+}
+.rearFootShadow {
+  left: 30%;
+}
+.frontFootShadow {
+  left: 48%;
+}
+.ornitholestes .contactShadow {
+  bottom: 8%;
+  filter: blur(2px);
+}
+.ornitholestes .footShadow {
+  bottom: 8%;
+  width: 10%;
+  height: 3%;
+}
+.ornitholestes .rearFootShadow {
+  left: 36%;
+}
+.ornitholestes .frontFootShadow {
+  left: 52%;
+}
+.glyptops .contactShadow {
+  bottom: 8%;
+  left: 11%;
+  right: 8%;
+  height: 10%;
+  filter: blur(2px);
+}
+.dragonfly {
+  position: absolute;
+  z-index: 3;
+  left: 64%;
+  top: 31%;
+  width: clamp(30px, 3.2vw, 70px);
+  filter: brightness(0.68);
+}
+.dragonfly picture,
+.dragonfly img {
+  display: block;
+  width: 100%;
+}
+.streamGlints {
+  position: absolute;
+  left: 17%;
+  right: 15%;
+  top: 64%;
+  height: 24%;
+  z-index: 1;
+  opacity: 0.45;
+  background: repeating-linear-gradient(
+    168deg,
+    transparent 0 22px,
+    #f2dfa51b 23px 24px,
+    transparent 26px 48px
+  );
+  mask-image: radial-gradient(ellipse, black 4%, transparent 72%);
+  animation: stream 8s linear infinite paused;
+  pointer-events: none;
+}
+.streamMist {
+  position: absolute;
+  z-index: 1;
+  left: 35%;
+  right: 30%;
+  top: 64%;
+  height: 12%;
+  pointer-events: none;
+  opacity: 0.14;
+  background: radial-gradient(ellipse, #e2ddbd8f, transparent 70%);
+  animation: mist 9s ease-in-out infinite alternate paused;
+}
+.playing .streamMist {
+  animation-play-state: running;
+}
+@keyframes mist {
+  to {
+    transform: translateX(8%);
+    opacity: 0.08;
+  }
+}
+.playing .streamGlints {
+  animation-play-state: running;
+}
+@keyframes stream {
+  to {
+    background-position: 110px 0;
+  }
+}
+.foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  transform: translate3d(
+    var(--pointer-near-x, 0px),
+    var(--pointer-near-y, 0px),
+    0
+  );
+}
+.flyingLeaves {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.foregroundLayer {
+  position: absolute;
+  transform: translate3d(0, 0, 0);
+}
+.foregroundLayer picture,
+.foregroundLayer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.foregroundLayer img {
+  object-fit: cover;
+}
+.foregroundfernleft {
+  left: -17%;
+  bottom: -25%;
+  width: 44%;
+  height: 54%;
+  transform: translate3d(calc(var(--near-shift) * -1.5), 0, 0);
+}
+.foregroundfernright {
+  right: -18%;
+  bottom: -26%;
+  width: 44%;
+  height: 56%;
+  transform: translate3d(calc(var(--near-shift) * 1.5), 0, 0);
+}
+.canopyoverhang {
+  left: -9%;
+  top: -21%;
+  width: 118%;
+  height: 48%;
+  transform: translate3d(0, calc(var(--near-shift) * -0.38), 0);
+}
+.macrodewleaf {
+  left: -16%;
+  bottom: -30%;
+  width: 33%;
+  height: 54%;
+  transform: translate3d(calc(var(--near-shift) * -1.8), 0, 0) rotate(-4deg);
+  mask-image: linear-gradient(to right, #000 62%, transparent 100%);
+}
+.scene[data-phase-index="2"] .foregroundfernleft {
+  width: 33%;
+  height: 39%;
+  left: -13%;
+}
+.scene[data-phase-index="2"] .foregroundfernright {
+  width: 33%;
+  height: 39%;
+  right: -13%;
+}
+.scene[data-phase-index="3"] .macrodewleaf {
+  width: 22%;
+  bottom: -36%;
+  left: -13%;
+}
+.playing .foregroundfernleft img {
+  transform-origin: 24% 95%;
+  animation: frond-left 5.4s ease-in-out infinite alternate;
+}
+.playing .foregroundfernright img {
+  transform-origin: 77% 97%;
+  animation: frond-right 7.1s ease-in-out infinite alternate;
+}
+.playing .macrodewleaf img {
+  transform-origin: 78% 92%;
+  animation: frond-right 8.3s ease-in-out infinite alternate;
+}
+.playing .canopyoverhang img {
+  transform-origin: 50% 0;
+  animation: frond-left 10.2s ease-in-out infinite alternate;
+}
+@keyframes frond-left {
+  to {
+    transform: rotate(1.8deg) translateX(5px);
+  }
+}
+@keyframes frond-right {
+  to {
+    transform: rotate(-2.2deg) translateX(-4px);
+  }
+}
+.motes {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.dew {
+  position: absolute;
+  z-index: 5;
+  left: 14%;
+  bottom: 22%;
+  width: 17%;
+  height: 24%;
+  pointer-events: none;
+}
+.dew i {
+  position: absolute;
+  top: 25%;
+  left: 32%;
+  width: 4px;
+  height: 7px;
+  border-radius: 50% 50% 55% 55%;
+  background: #e7e9d4c9;
+  box-shadow: 0 0 7px #f5f1d6a8;
+  animation: dew-fall 6.8s ease-in infinite paused;
+}
+.dew i:nth-child(2) {
+  left: 68%;
+  top: 12%;
+  animation-delay: -3.4s;
+  animation-duration: 8.7s;
+}
+.playing .dew i {
+  animation-play-state: running;
+}
+@keyframes dew-fall {
+  0%,
+  52% {
+    transform: translateY(0);
+    opacity: 0.12;
+  }
+  54% {
+    opacity: 0.9;
+  }
+  78% {
+    transform: translateY(38px);
+    opacity: 0.7;
+  }
+  82%,
+  100% {
+    transform: translateY(42px);
+    opacity: 0;
+  }
+}
+.motes i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #d9bf80a8;
+  box-shadow: 0 0 9px #e4d19a;
+  animation: drift 9s ease-in-out infinite alternate paused;
+}
+.motes i:nth-child(1) {
+  left: 19%;
+  top: 33%;
+}
+.motes i:nth-child(2) {
+  left: 63%;
+  top: 28%;
+  animation-delay: -3s;
+  animation-duration: 12s;
+}
+.motes i:nth-child(3) {
+  left: 43%;
+  top: 67%;
+  animation-delay: -6s;
+}
+.motes i:nth-child(4) {
+  left: 75%;
+  top: 58%;
+  animation-delay: -2s;
+  animation-duration: 14s;
+}
+.motes i:nth-child(5) {
+  left: 34%;
+  top: 46%;
+  animation-delay: -7s;
+  animation-duration: 11s;
+}
+.playing .motes i {
+  animation-play-state: running;
+}
+@keyframes drift {
+  to {
+    transform: translate3d(14px, -23px, 0);
+    opacity: 0.2;
+  }
+}
+.sunshaft {
+  position: absolute;
+  z-index: 3;
+  left: 48%;
+  top: -20%;
+  width: 30%;
+  height: 72%;
+  pointer-events: none;
+  opacity: 0.26;
+  background: linear-gradient(174deg, #f8df9138, transparent 85%);
+  clip-path: polygon(28% 0, 42% 0, 100% 100%, 0 100%);
+  animation: shaft 11s ease-in-out infinite alternate paused;
+}
+.scene[data-phase-index="1"] .sunshaft,
+.scene[data-phase-index="3"] .sunshaft {
+  left: 12%;
+  width: 22%;
+  opacity: 0.18;
+}
+.forestHaze {
+  position: absolute;
+  z-index: 2;
+  left: 24%;
+  top: 35%;
+  width: 48%;
+  height: 35%;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #c4d2b637, transparent 72%);
+  opacity: 0;
+  animation: forest-haze 19s ease-in-out infinite alternate paused;
+}
+.scene[data-phase-index="3"] .forestHaze {
+  opacity: 0.36;
+}
+.playing .forestHaze {
+  animation-play-state: running;
+}
+@keyframes forest-haze {
+  to {
+    transform: translate3d(12%, -4%, 0) scale(1.08);
+    opacity: 0.14;
+  }
+}
+.lightPool {
+  position: absolute;
+  z-index: 3;
+  left: 43%;
+  top: 24%;
+  width: 38%;
+  height: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse,
+    #f6d88732,
+    #e7c87412 44%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  animation: forest-light 14s ease-in-out infinite alternate paused;
+}
+.playing .lightPool {
+  animation-play-state: running;
+}
+.scene[data-phase-index="1"] .lightPool,
+.scene[data-phase-index="3"] .lightPool {
+  left: 13%;
+  top: 32%;
+  width: 31%;
+  height: 35%;
+  opacity: 0.3;
+}
+@keyframes forest-light {
+  to {
+    transform: translate3d(5%, -3%, 0) scale(1.08);
+    opacity: 0.68;
+  }
+}
+.playing .sunshaft {
+  animation-play-state: running;
+}
+@keyframes shaft {
+  to {
+    opacity: 0.35;
+    transform: translateX(2%);
+  }
+}
+.transitionCurtain {
+  position: absolute;
+  inset: -2%;
+  z-index: 95;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 53% 55%,
+    #10251b 0%,
+    #071710 68%,
+    #030c09 100%
+  );
+  opacity: var(--curtain-opacity);
+}
+.transitionCurtain[data-phase-ready="false"] {
+  opacity: 1;
+}
+.transitionCurtain[data-phase-ready="true"] {
+  transition: opacity 0.24s ease-out;
+}
+.copy {
+  position: absolute;
+  z-index: 12;
+  left: clamp(24px, 7vw, 130px);
+  top: clamp(100px, 18vh, 190px);
+  width: min(560px, 49vw);
+  color: #f9edd4;
+  text-shadow: 0 2px 15px #010a07ed;
+  animation: copy-enter 0.55s ease-out both;
+  pointer-events: none;
+}
+.copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -65% -75%;
+  background: radial-gradient(
+    ellipse,
+    #0617109a 0%,
+    #06171062 24%,
+    #06171025 43%,
+    transparent 62%
+  );
+  pointer-events: none;
+}
+.scene[data-phase-index="1"] .copy::before,
+.scene[data-phase-index="3"] .copy::before {
+  background: radial-gradient(
+    ellipse,
+    #061710ad 0%,
+    #0617106c 24%,
+    #0617102d 43%,
+    transparent 62%
+  );
+}
+@keyframes copy-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.overline {
+  color: #eacb87;
+  font-size: 0.72rem;
+  letter-spacing: 0.23em;
+}
+.copy h2 {
+  margin: 1.2rem 0;
+  font: 400 clamp(3rem, 6.5vw, 7.4rem)/0.92 var(--font-display);
+  letter-spacing: -0.035em;
+}
+.copy h2 em {
+  font-weight: 400;
+}
+.copy > p:not(.overline) {
+  max-width: 28rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  line-height: 1.5;
+}
+.copy .detail {
+  color: #e5ddc9;
+  font-size: 0.88rem !important;
+  max-width: 25rem;
+}
+.scene[data-phase-index="1"] .copy,
+.scene[data-phase-index="3"] .copy {
+  left: auto;
+  right: clamp(24px, 7vw, 130px);
+}
+.scene[data-phase-index="3"] .copy {
+  left: clamp(24px, 7vw, 130px);
+  right: auto;
+  width: min(500px, 39vw);
+}
+.scene[data-phase-index="2"] .copy {
+  top: 13vh;
+  width: min(510px, 38vw);
+}
+.actions {
+  position: absolute;
+  z-index: 91;
+  left: clamp(24px, 7vw, 130px);
+  bottom: clamp(78px, 11vh, 125px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: min(760px, 86vw);
+}
+.actions button {
+  min-height: 48px;
+  padding: 10px 15px;
+  color: #f7e7c4;
+  border: 1px solid #d7bd82a8;
+  background: #071a15db;
+  backdrop-filter: blur(8px);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  text-align: left;
+}
+.actions button:hover,
+.actions button:focus-visible,
+.actions button[aria-pressed="true"] {
+  background: #264439ed;
+  outline: 1px solid #f0d995;
+}
+.actions small {
+  display: block;
+  margin-top: 4px;
+  color: #eadab8;
+  font-size: 0.65rem;
+  letter-spacing: 0;
+}
+.rail {
+  position: absolute;
+  z-index: 92;
+  left: clamp(24px, 7vw, 130px);
+  right: clamp(24px, 7vw, 130px);
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #e8d1a4;
+  font-size: 0.69rem;
+  letter-spacing: 0.16em;
+  text-shadow: 0 1px 8px #000;
+}
+.rail b {
+  display: inline-block;
+  width: 27px;
+  height: 1px;
+  vertical-align: middle;
+  background: currentColor;
+  margin: 0 5px;
+}
+.rail button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.rail button:focus-visible {
+  outline: 2px solid #f0d995;
+}
+.lens {
+  position: absolute;
+  z-index: 86;
+  top: 0;
+  left: 0;
+  width: clamp(180px, 18vw, 230px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  pointer-events: none;
+  border: 2px solid #efd695;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px #092118a8,
+    0 12px 35px #0009;
+  background: #10271c;
+}
+.lens img {
+  position: absolute;
+  max-width: none;
+  display: block;
+}
+.lensCrosshair {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #f0d8995c;
+  border-radius: 50%;
+}
+.lensCrosshair::before,
+.lensCrosshair::after {
+  content: "";
+  position: absolute;
+  background: #f0d8998a;
+}
+.lensCrosshair::before {
+  width: 1px;
+  height: 18px;
+  left: 50%;
+  top: 0;
+}
+.lensCrosshair::after {
+  height: 1px;
+  width: 18px;
+  left: 0;
+  top: 50%;
+}
+@media (max-width: 1024px) {
+  .copy {
+    width: min(420px, 58vw);
+  }
+  .dryosaurus {
+    width: 36vw;
+    left: 70%;
+  }
+  .ornitholestes {
+    width: 15vw;
+  }
+  .glyptops {
+    width: 23vw;
+  }
+}
+@media (max-width: 700px) {
+  .scene {
+    height: 370svh;
+  }
+  .worldCamera {
+    inset: -5%;
+  }
+  .panorama img {
+    object-position: 50% center;
+  }
+  .scene[data-phase-index="2"] .panorama img {
+    object-position: 59% center;
+  }
+  .scene[data-phase-index="3"] .panorama img {
+    object-position: 57% center;
+  }
+  .foregroundfernleft {
+    left: -34%;
+    bottom: -19%;
+    width: 77%;
+    height: 39%;
+  }
+  .foregroundfernright {
+    right: -36%;
+    bottom: -20%;
+    width: 77%;
+    height: 39%;
+  }
+  .canopyoverhang {
+    left: -20%;
+    width: 140%;
+    height: 31%;
+    top: -12%;
+  }
+  .macrodewleaf {
+    left: -36%;
+    bottom: -23%;
+    width: 62%;
+    height: 39%;
+  }
+  .scene[data-phase-index="3"] .macrodewleaf {
+    left: -39%;
+    bottom: -25%;
+    width: 56%;
+  }
+  .dryosaurus {
+    width: min(78vw, 390px);
+    left: 62%;
+    top: 73%;
+  }
+  .ornitholestes {
+    width: 27vw;
+    left: 23%;
+    top: 70%;
+  }
+  .glyptops {
+    width: 40vw;
+    left: 72%;
+    top: 55%;
+  }
+  .dragonfly {
+    width: 34px;
+    left: 82%;
+    top: 39%;
+  }
+  .copy,
+  .scene[data-phase-index="1"] .copy,
+  .scene[data-phase-index="3"] .copy {
+    left: 24px;
+    right: 24px;
+    top: 91px;
+    bottom: auto;
+    width: auto;
+  }
+  .copy h2 {
+    font-size: clamp(2.7rem, 12vw, 4.7rem);
+    max-width: 360px;
+  }
+  .copy > p:not(.overline) {
+    max-width: 330px;
+    font-size: 0.95rem;
+  }
+  .copy .detail {
+    display: none;
+  }
+  .scene[data-phase-index="2"] .copy {
+    top: 87px;
+    width: auto;
+  }
+  .actions {
+    left: 18px;
+    right: 18px;
+    bottom: 74px;
+    gap: 5px;
+    max-width: none;
+  }
+  .actions button {
+    min-height: 42px;
+    padding: 7px 9px;
+    font-size: 0.56rem;
+    flex: 1 1 auto;
+  }
+  .actions small {
+    font-size: 0.56rem;
+  }
+  .rail {
+    left: 19px;
+    right: 19px;
+    bottom: 17px;
+    font-size: 0.57rem;
+  }
+  .rail > span:nth-child(2) {
+    display: none;
+  }
+  .lens {
+    width: 170px;
+  }
+}
+@media (max-width: 360px) {
+  .copy h2 {
+    font-size: 2.5rem;
+  }
+  .actions button {
+    font-size: 0.52rem;
+  }
+  .actions small {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy {
+    animation: none;
+  }
+  .playing .foregroundLayer img,
+  .playing .motes i,
+  .playing .sunshaft,
+  .playing .streamGlints,
+  .playing .streamMist,
+  .playing .dew i {
+    animation: none;
+  }
+}

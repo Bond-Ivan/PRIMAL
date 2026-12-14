@@ -1,0 +1,142 @@
+{
+  "scene": 1,
+  "count": 17,
+  "assets": [
+    {
+      "layer": "valley-base",
+      "original": "/scene-01/s01-dawn-titans-base.png",
+      "originalSha256": "39a9561db2a9c28fde1e9930863ff5a811b2cc98a6c1685cc10522966a958a90",
+      "webp": "/assets-optimized/scene-01/s01-dawn-titans-base.webp",
+      "webpBytes": 288844,
+      "webpSha256": "d26fbaa6f78bd2d652b431e2a461994853fc2b2d2a32e04f777f4f8a43a04ad7"
+    },
+    {
+      "layer": "mountain-ridge",
+      "original": "/scene-01/mountain-waterfall-ridge.png",
+      "originalSha256": "6b2feba0f2cec8d400e1a7de489ebad83e7096234a2279bc3e31aad3cd24fbed",
+      "webp": "/assets-optimized/scene-01/mountain-waterfall-ridge.webp",
+      "webpBytes": 565456,
+      "webpSha256": "1e23ab65262806a8bbd450ae9bc5e8da3b05a2503381f527b214c225ddaf5e3f"
+    },
+    {
+      "layer": "deep-fog",
+      "original": "/source-library/assets/atmosphere/fog-deep.png",
+      "originalSha256": "3239a9091ce1cca35c6ccd2f47d0f036e9c15633b54a9b00e6c8786c602ebb75",
+      "webp": "/assets-optimized/scene-01/fog-deep.webp",
+      "webpBytes": 141652,
+      "webpSha256": "ac41a9fe35306e5214fa2eeb3a29e9cde249d71bf1de2cf4993d4e62e11b6607"
+    },
+    {
+      "layer": "midground-forest",
+      "original": "/scene-01/s01-midground-forest.png",
+      "originalSha256": "c170eec8cb26867346b0636d07f5b1755c60dfae04dfda44cf877c12f5d6ff33",
+      "webp": "/assets-optimized/scene-01/s01-midground-forest.webp",
+      "webpBytes": 721388,
+      "webpSha256": "c33b7a8e7638986ea8584c631c5c4c64f36e514d2e9ce995463d8a15b4024b07"
+    },
+    {
+      "layer": "sauropod-upright",
+      "original": "/source-library/assets/creatures/sauropod-upright.png",
+      "originalSha256": "63b5784a90956b02d6bbbb69c1842e67f2340fdcb5df1ec36a6f39f167a6230f",
+      "webp": "/assets-optimized/scene-01/sauropod-upright.webp",
+      "webpBytes": 211540,
+      "webpSha256": "54052d700c25c4b93fc7e6fbcce65f8d15b502cd0eab24a64825c976469fde1b"
+    },
+    {
+      "layer": "sunbeams",
+      "original": "/source-library/assets/atmosphere/sunbeams-warm.png",
+      "originalSha256": "84c33d9d96f80d04d3581c1002d8d056da238a73e116ad51015ce2412d6e2785",
+      "webp": "/assets-optimized/scene-01/sunbeams-warm.webp",
+      "webpBytes": 92678,
+      "webpSha256": "004ac6ef789dd2bde64bb4b4b0decffb93b71f877372d8a44118751632d09de4"
+    },
+    {
+      "layer": "sauropod-hero",
+      "original": "/source-library/assets/creatures/sauropod-hero.png",
+      "originalSha256": "18cfb6db1d27f8f7ee76ddddb9ab24ec012655c38596779a00b3888739782f3a",
+      "webp": "/assets-optimized/scene-01/sauropod-hero.webp",
+      "webpBytes": 243268,
+      "webpSha256": "ff43cc0b4b5f5b8dd5880eb0410d4269f557288f704c9f77382cec67aed35be4"
+    },
+    {
+      "layer": "riverbank",
+      "original": "/scene-01/s01-ground-riverbank.png",
+      "originalSha256": "32d5e1cde9303dae68d1d44000c9774e32afd96bd51dea73dea8de4d8342a004",
+      "webp": "/assets-optimized/scene-01/s01-ground-riverbank.webp",
+      "webpBytes": 971896,
+      "webpSha256": "c8a175381c333d3fb18cb22e17b97e5c2cedb684f31888d94c94b48574011722"
+    },
+    {
+      "layer": "ground-fog",
+      "original": "/source-library/assets/atmosphere/fog-ground.png",
+      "originalSha256": "0e480abf6675028a26745e81a7abdfad3ccfb089dc8db4fb3942d3de682550bb",
+      "webp": "/assets-optimized/scene-01/fog-ground.webp",
+      "webpBytes": 84794,
+      "webpSha256": "afb003875b1d79674c2ea877058ab793331a4f9623baabe194c93f1ad89eae96"
+    },
+    {
+      "layer": "mid-fog",
+      "original": "/source-library/assets/atmosphere/fog-mid.png",
+      "originalSha256": "a2c2c935c505b452b2dd4524816c1a9cfad2e7f6b426f84a837d588980d19d1d",
+      "webp": "/assets-optimized/scene-01/fog-mid.webp",
+      "webpBytes": 97278,
+      "webpSha256": "1570a30c5fc1068a9b1f0fd020a870ad21347db5562563b0a99d1c38b0932435"
+    },
+    {
+      "layer": "tree-massive",
+      "original": "/scene-01/tree-massive.png",
+      "originalSha256": "077e4d8119f8a3e756ab2466c07ccb466331ed780d12ebabe7c3524cdb3ec525",
+      "webp": "/assets-optimized/scene-01/tree-massive.webp",
+      "webpBytes": 732128,
+      "webpSha256": "d90e324b161837d48d4369f830682af9f4ed2c895112423039111f28901153b3"
+    },
+    {
+      "layer": "canopy-top",
+      "original": "/scene-01/s01-canopy-top.png",
+      "originalSha256": "85bf0383c925e508eba6dbd58cb3c7fc8d6e4ac237eeb380af1e1000c49b728c",
+      "webp": "/assets-optimized/scene-01/s01-canopy-top.webp",
+      "webpBytes": 526224,
+      "webpSha256": "8dfa9a5e2c344800b55feb8ecc55aad13eb0a5a923addb89d3feb2f1080e186a"
+    },
+    {
+      "layer": "fern-left",
+      "original": "/scene-01/fern-bush.png",
+      "originalSha256": "336c9271483ad1340276c04c45881e2c9b3683112d7586e78b1affc3a9bef121",
+      "webp": "/assets-optimized/scene-01/fern-bush.webp",
+      "webpBytes": 666460,
+      "webpSha256": "22e4f3a2f403a0ce5fcc571d0a2af354ab7445631bf40dc0a4fbf1831cec9d06"
+    },
+    {
+      "layer": "foreground-right",
+      "original": "/scene-01/s01-foreground-right.png",
+      "originalSha256": "9f83e6729bd24fb9de6b06851369c5264ef3f54134b3a1b9f0a8f105c02d4cb4",
+      "webp": "/assets-optimized/scene-01/s01-foreground-right.webp",
+      "webpBytes": 577074,
+      "webpSha256": "67dfe2a0d7f99f8bb9e59d957625878803864974afedfa916e5bbed757977d7b"
+    },
+    {
+      "layer": "dew-leaf",
+      "original": "/scene-01/dew-leaf.png",
+      "originalSha256": "1dd1e4e3a309c0f9ac7de948bf70ef064ea2877627b08ef454679803d81fb0bf",
+      "webp": "/assets-optimized/scene-01/dew-leaf.webp",
+      "webpBytes": 464906,
+      "webpSha256": "1d37f88248da66b4abb4a5a673e9be0006c37b8f9b58bafa1f92441abc3d9ae7"
+    },
+    {
+      "layer": "pollen",
+      "original": "/source-library/assets/atmosphere/pollen-gold.png",
+      "originalSha256": "b07bfcf35f41d237d2dbae317a16b7ddd4b89783203bc21fee273baa79b656a7",
+      "webp": "/assets-optimized/scene-01/pollen-gold.webp",
+      "webpBytes": 20442,
+      "webpSha256": "4510c86c31347fbb43e16eb650f4a79df8ba5d026b5a2f215a994145d400c764"
+    },
+    {
+      "layer": "vignette",
+      "original": "/source-library/assets/atmosphere/vignette.png",
+      "originalSha256": "f569e765774729c4365c3316990b5ef76d7816f104d68cfe567e7113f8c5fd59",
+      "webp": "/assets-optimized/scene-01/vignette.webp",
+      "webpBytes": 53428,
+      "webpSha256": "d7d6a1f8f3d2e537a58f3878df0fa0b623a68f7bb3491cc2a0f26cd08c0f9166"
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+[
+  {
+    "viewport": "desktop-1440",
+    "target": 0,
+    "actual": 0,
+    "anchors": {
+      "hero": {
+        "x": 849.6,
+        "y": 756,
+        "width": 668.2
+      },
+      "distant": {
+        "x": 1235.2,
+        "y": 607.7,
+        "width": 237.3
+      }
+    },
+    "file": "desktop-1440-progress-000.png"
+  },
+  {
+    "viewport": "desktop-1440",
+    "target": 10,
+    "actual": 10,
+    "anchors": {
+      "hero": {
+        "x": 849.6,
+        "y": 756,
+        "width": 668.2
+      },
+      "distant": {
+        "x": 1235.2,
+        "y": 607.7,
+        "width": 237.3
+      }
+    },
+    "file": "desktop-1440-progress-010.png"
+  },
+  {
+    "viewport": "desktop-1440",
+    "target": 20,
+    "actual": 20,
+    "anchors": {
+      "hero": {
+        "x": 849.6,
+        "y": 756,
+        "width": 668.2
+      },
+      "distant": {
+        "x": 1237,
+        "y": 605.8,
+        "width": 239.4
+      }
+    },
+    "file": "desktop-1440-progress-020.png"
+  },
+  {
+    "viewport": "desktop-1440",
+    "target": 30,
+    "actual": 30,
+    "anchors": {
+      "hero": {
+        "x": 847.4,
+        "y": 755.2,
+        "width": 706.2
+      },
+      "distant": {
+        "x": 1239.3,
+        "y": 603.4,
+        "width": 242
+      }
+    },
+    "file": "desktop-1440-progress-030.png"
+  },
+  {
+    "viewport": "desktop-1440",
+    "target": 40,
+    "actual": 40,
+    "anchors": {
+      "hero": {
+        "x": 845.3,
+        "y": 754.5,
+        "width": 744.2
+      },
+      "distant": {
+        "x": 1241.6,
+        "y": 601.1,
+        "width": 244.7
+      }
+    },
+    "file": "desktop-1440-progress-040.png"
+  },
+  {
+    "viewport": "desktop-1440",
+    "target": 50,
+    "actual": 50,
+    "anchors": {
+      "hero": {
+        "x": 843.1,
+        "y": 753.7,
+        "width": 782.3
+      },
+      "distant": {
+        "x": 1243.9,
+        "y": 598.7,
+        "width": 247.3
+      }
+    },
+    "file": "desktop-1440-progress-050.png"
+  },
+  {
+    "viewport": "desktop-1440",
+    "target": 60,
+    "actual": 60,
+    "anchors": {
+      "hero": {
+        "x": 841,
+        "y": 752.9,
+        "width": 820.3
+      },
+      "distant": {
+        "x": 1246.2,
+        "y": 596.3,
+        "width": 250
+      }
+    },
+    "file": "desktop-1440-progress-060.png"
+  },
+  {
+    "viewport": "desktop-1440",
+    "target": 70,
+    "actual": 70,
+    "anchors": {
+      "hero": {
+        "x": 838.8,
+        "y": 752.2,
+        "width": 858.3
+      },
+      "distant": {
+        "x": 1248.5,
+        "y": 594,
+        "width": 252.6
+      }
+    },
+    "file": "desktop-1440-progress-070.png"
+  },
+  {
+    "viewport": "desktop-1440",
+    "target": 80,
+    "actual": 80,
+    "anchors": {
+      "hero": {
+        "x": 836.7,
+        "y": 751.4,
+        "width": 915
+      },
+      "distant": {
+        "x": 1250.7,
+        "y": 591.6,
+        "width": 255.2
+      }
+    },
+    "file": "desktop-1440-progress-080.png"
+  },
+  {
+    "viewport": "desktop-1440",
+    "target": 90,
+    "actual": 90,
+    "anchors": {
+      "hero": {
+        "x": 835.6,
+        "y": 751,
+        "width": 988.2
+      },
+      "distant": {
+        "x": 1251.2,
+        "y": 591.2,
+        "width": 255.7
+      }
+    },
+    "file": "desktop-1440-progress-090.png"
+  },
+  {
+    "viewport": "desktop-1440",
+    "target": 100,
+    "actual": 100,
+    "anchors": {
+      "hero": {
+        "x": 835.6,
+        "y": 751,
+        "width": 995.6
+      },
+      "distant": {
+        "x": 1251.2,
+        "y": 591.2,
+        "width": 255.7
+      }
+    },
+    "file": "desktop-1440-progress-100.png"
+  },
+  {
+    "viewport": "mobile-390",
+    "target": 0,
+    "actual": 0,
+    "anchors": {
+      "hero": {
+        "x": 218.4,
+        "y": 624.5,
+        "width": 325.6
+      },
+      "distant": {
+        "x": 322.8,
+        "y": 607.2,
+        "width": 100.4
+      }
+    },
+    "file": "mobile-390-progress-000.png"
+  },
+  {
+    "viewport": "mobile-390",
+    "target": 10,
+    "actual": 8,
+    "anchors": {
+      "hero": {
+        "x": 218.4,
+        "y": 624.5,
+        "width": 325.6
+      },
+      "distant": {
+        "x": 322.8,
+        "y": 607.2,
+        "width": 100.4
+      }
+    },
+    "file": "mobile-390-progress-010.png"
+  },
+  {
+    "viewport": "mobile-390",
+    "target": 20,
+    "actual": 18,
+    "anchors": {
+      "hero": {
+        "x": 218.4,
+        "y": 624.5,
+        "width": 325.6
+      },
+      "distant": {
+        "x": 322.3,
+        "y": 606.6,
+        "width": 101.1
+      }
+    },
+    "file": "mobile-390-progress-020.png"
+  },
+  {
+    "viewport": "mobile-390",
+    "target": 30,
+    "actual": 28,
+    "anchors": {
+      "hero": {
+        "x": 216.7,
+        "y": 623.9,
+        "width": 336.6
+      },
+      "distant": {
+        "x": 321.5,
+        "y": 605.7,
+        "width": 102.2
+      }
+    },
+    "file": "mobile-390-progress-030.png"
+  },
+  {
+    "viewport": "mobile-390",
+    "target": 40,
+    "actual": 39,
+    "anchors": {
+      "hero": {
+        "x": 214.3,
+        "y": 623.1,
+        "width": 352.2
+      },
+      "distant": {
+        "x": 320.6,
+        "y": 604.7,
+        "width": 103.4
+      }
+    },
+    "file": "mobile-390-progress-040.png"
+  },
+  {
+    "viewport": "mobile-390",
+    "target": 50,
+    "actual": 49,
+    "anchors": {
+      "hero": {
+        "x": 212.2,
+        "y": 622.3,
+        "width": 365.9
+      },
+      "distant": {
+        "x": 319.8,
+        "y": 603.8,
+        "width": 104.5
+      }
+    },
+    "file": "mobile-390-progress-050.png"
+  },
+  {
+    "viewport": "mobile-390",
+    "target": 60,
+    "actual": 58,
+    "anchors": {
+      "hero": {
+        "x": 210.1,
+        "y": 621.6,
+        "width": 379.5
+      },
+      "distant": {
+        "x": 318.9,
+        "y": 603,
+        "width": 105.6
+      }
+    },
+    "file": "mobile-390-progress-060.png"
+  },
+  {
+    "viewport": "mobile-390",
+    "target": 70,
+    "actual": 68,
+    "anchors": {
+      "hero": {
+        "x": 208,
+        "y": 620.8,
+        "width": 393.2
+      },
+      "distant": {
+        "x": 318.1,
+        "y": 602.1,
+        "width": 106.7
+      }
+    },
+    "file": "mobile-390-progress-070.png"
+  },
+  {
+    "viewport": "mobile-390",
+    "target": 80,
+    "actual": 78,
+    "anchors": {
+      "hero": {
+        "x": 205.9,
+        "y": 620.1,
+        "width": 406.8
+      },
+      "distant": {
+        "x": 317.3,
+        "y": 601.2,
+        "width": 107.8
+      }
+    },
+    "file": "mobile-390-progress-080.png"
+  },
+  {
+    "viewport": "mobile-390",
+    "target": 90,
+    "actual": 88,
+    "anchors": {
+      "hero": {
+        "x": 204.4,
+        "y": 619.5,
+        "width": 444.8
+      },
+      "distant": {
+        "x": 317,
+        "y": 600.8,
+        "width": 108.2
+      }
+    },
+    "file": "mobile-390-progress-090.png"
+  },
+  {
+    "viewport": "mobile-390",
+    "target": 100,
+    "actual": 100,
+    "anchors": {
+      "hero": {
+        "x": 204.4,
+        "y": 577.5,
+        "width": 455.9
+      },
+      "distant": {
+        "x": 317,
+        "y": 558.8,
+        "width": 108.2
+      }
+    },
+    "file": "mobile-390-progress-100.png"
+  }
+]

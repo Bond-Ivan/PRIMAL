@@ -1,0 +1,159 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  padding: max(1rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom))
+    clamp(1rem, 5vw, 6rem);
+  background: #020b09c9;
+  backdrop-filter: blur(7px);
+  opacity: 0;
+}
+
+.dialog {
+  width: min(52rem, 100%);
+  height: min(90dvh, 58rem);
+  max-height: calc(
+    100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 2rem
+  );
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #f4ecd7;
+  background:
+    radial-gradient(circle at 85% 0%, #57705832, transparent 44%),
+    linear-gradient(145deg, #17342dec, #071711fa 75%);
+  border: 1px solid #d3b77782;
+  box-shadow:
+    0 2rem 7rem #000c,
+    inset 0 0 0 1px #ffffff0a;
+  opacity: 0;
+  transform: translate3d(-24px, 16px, 0);
+  clip-path: inset(0 100% 0 0);
+}
+
+.dialog [data-reveal] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.backdrop[data-dialog-kind="compare"] .dialog {
+  width: min(66rem, 100%);
+  height: min(96dvh, 65rem);
+  max-height: calc(
+    100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1rem
+  );
+}
+
+.backdrop[data-dialog-kind="journal"] .dialog {
+  width: min(49rem, 100%);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #dac491;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  flex: none;
+  padding: 1rem clamp(1.2rem, 2.5vw, 2.2rem);
+  border-bottom: 1px solid #d3b77741;
+  background: #0b211bf0;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-padding-bottom: 2rem;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 0 clamp(1.2rem, 2.5vw, 2.2rem) 1rem;
+  scrollbar-color: #c1a66780 transparent;
+  scrollbar-width: thin;
+}
+
+.footer {
+  flex: none;
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem clamp(1.2rem, 2.5vw, 2.2rem)
+    max(0.85rem, env(safe-area-inset-bottom));
+  border-top: 1px solid #d3b77750;
+  background: #0a1c16f5;
+}
+
+.topBar button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d3b7778a;
+  background: #10271f;
+  color: #f4e8c8;
+  cursor: pointer;
+  font-size: 1.8rem;
+  line-height: 1;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.topBar button:hover,
+.topBar button:focus-visible {
+  border-color: #f0d59a;
+  background: #254334;
+}
+
+.topBar button:focus-visible {
+  outline: 2px solid #f0d59a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .backdrop {
+    place-items: center;
+    padding: max(0.6rem, env(safe-area-inset-top))
+      max(0.6rem, env(safe-area-inset-right))
+      max(0.6rem, env(safe-area-inset-bottom))
+      max(0.6rem, env(safe-area-inset-left));
+  }
+
+  .dialog,
+  .backdrop[data-dialog-kind="compare"] .dialog,
+  .backdrop[data-dialog-kind="journal"] .dialog {
+    width: 100%;
+    height: min(
+      92dvh,
+      calc(
+        100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1.2rem
+      )
+    );
+    max-height: calc(
+      100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1.2rem
+    );
+    border-radius: 1rem;
+    transform: translate3d(0, 30px, 0);
+  }
+
+  .topBar {
+    padding: 0.55rem 1rem;
+  }
+
+  .body {
+    padding: 0 1rem 1rem;
+  }
+
+  .footer {
+    padding: 0.65rem 1rem max(0.7rem, env(safe-area-inset-bottom));
+  }
+}

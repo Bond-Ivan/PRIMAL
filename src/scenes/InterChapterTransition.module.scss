@@ -1,0 +1,145 @@
+.bridge {
+  position: relative;
+  z-index: 65;
+  height: 0;
+  width: 100%;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.loadSentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.atmosphere,
+.texture,
+.light {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: calc(var(--bridge-height) / -2);
+  height: var(--bridge-height);
+  pointer-events: none;
+}
+
+.atmosphere {
+  mask-image: url("/assets-optimized/transitions/atmosphere-mask.png");
+  mask-size: 100% 100%;
+  background:
+    radial-gradient(
+      ellipse 38% 86% at 13% 48%,
+      rgb(var(--bridge-light) / 0.48),
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 44% 82% at 83% 57%,
+      rgb(var(--bridge-upper) / 0.64),
+      transparent 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(var(--bridge-upper) / 0) 0%,
+      rgb(var(--bridge-upper) / 0.64) 24%,
+      rgb(var(--bridge-middle) / 0.93) 43%,
+      rgb(var(--bridge-middle) / 1) 50%,
+      rgb(var(--bridge-middle) / 0.93) 57%,
+      rgb(var(--bridge-lower) / 0.64) 76%,
+      rgb(var(--bridge-lower) / 0) 100%
+    );
+}
+
+.texture {
+  background-image: var(--bridge-texture);
+  background-size: cover;
+  background-position: center 54%;
+  opacity: 0.3;
+  mask-image: url("/assets-optimized/transitions/atmosphere-mask.png");
+  mask-size: 100% 100%;
+}
+
+.light {
+  background:
+    radial-gradient(
+      ellipse 34% 43% at 30% 43%,
+      rgb(var(--bridge-light) / 0.25),
+      transparent 86%
+    ),
+    radial-gradient(
+      ellipse 52% 39% at 76% 61%,
+      rgb(var(--bridge-lower) / 0.35),
+      transparent 85%
+    );
+}
+
+.bridge[data-kind="forest-mist"] .texture {
+  opacity: 0.23;
+  background-size: cover;
+  background-position: center 62%;
+}
+
+.bridge[data-kind="canopy-cloud"] .texture {
+  opacity: 0.46;
+  background-position: 50% 42%;
+}
+
+.bridge[data-kind="low-cloud"] .texture {
+  opacity: 0.39;
+  background-position: 50% 65%;
+}
+
+.bridge[data-kind="water-depth"] .texture {
+  opacity: 0.21;
+  mix-blend-mode: screen;
+}
+
+.bridge[data-kind="water-depth"] .light {
+  background: radial-gradient(
+    ellipse 60% 48% at 29% 39%,
+    rgb(var(--bridge-light) / 0.24),
+    transparent 82%
+  );
+}
+
+.bridge[data-kind="ash-montage"] .texture {
+  opacity: 0.32;
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: screen;
+}
+
+.bridge[data-kind="ash-montage"] .light {
+  background: radial-gradient(
+    ellipse 42% 45% at 78% 69%,
+    rgb(var(--bridge-light) / 0.25),
+    transparent 82%
+  );
+}
+
+main:has([data-museum-dialog]) .bridge {
+  visibility: hidden;
+}
+
+@media (max-width: 700px) {
+  .bridge {
+    --bridge-height: 22svh !important;
+  }
+  .bridge[data-kind="canopy-cloud"],
+  .bridge[data-kind="ash-montage"] {
+    --bridge-height: 26svh !important;
+  }
+  .texture {
+    background-size: auto 180%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bridge {
+    // All bridge layers are static; document scroll alone moves the atmosphere.
+    transition: none;
+  }
+}

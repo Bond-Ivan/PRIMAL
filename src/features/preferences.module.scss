@@ -1,0 +1,425 @@
+.backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: #020a08ba;
+  backdrop-filter: blur(7px);
+  animation: scrimIn 0.27s ease-out both;
+}
+.backdrop[data-closing="true"] {
+  animation: scrimOut 0.2s ease-in both;
+}
+.panel {
+  position: relative;
+  isolation: isolate;
+  width: min(59rem, 100%);
+  max-height: min(90svh, 50rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d4b36fa8;
+  border-radius: 0.85rem;
+  background: #0a211b;
+  box-shadow:
+    0 2rem 6rem #000c,
+    inset 0 0 0 3px #06130fa6,
+    inset 0 0 0 4px #c9a96c41;
+  color: var(--ivory);
+  animation: panelIn 0.27s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.panel[data-closing="true"] {
+  animation: panelOut 0.2s ease-in both;
+}
+.sceneWash {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #082018ec 0%, #0a231add 54%, #0b241bbd 100%),
+    linear-gradient(#06201766, #06130fc9),
+    url("/assets-optimized/scene-01/s01-dawn-titans-base.webp") center / cover;
+  opacity: 0.98;
+  pointer-events: none;
+}
+.cornerFern {
+  position: absolute;
+  z-index: -1;
+  right: -1.5rem;
+  bottom: -3rem;
+  width: 19rem;
+  height: 15rem;
+  background: url("/assets-optimized/scene-01/fern-bush.webp") center / contain
+    no-repeat;
+  opacity: 0.38;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+.inner {
+  padding: clamp(1.5rem, 4vw, 3.3rem);
+}
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+.brand {
+  display: grid;
+  gap: 0.2rem;
+  color: var(--ivory);
+}
+.brand span {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: 0.2em;
+}
+.brand small {
+  color: var(--gold);
+  font-size: 0.56rem;
+  letter-spacing: 0.34em;
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border: 1px solid #d5b575a3;
+  border-radius: 0.45rem;
+  background: #0b211ad9;
+  color: #f0d69b;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.close:hover {
+  background: #294337;
+  border-color: #f4d995;
+  transform: rotate(8deg);
+}
+.close:active {
+  transform: scale(0.94);
+}
+.close:focus-visible,
+.motionSwitch:focus-visible,
+.qualityGroup button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.55rem 0 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #c9a96c5b;
+}
+.heading img {
+  width: 4.15rem;
+  height: 4.15rem;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 0.2rem 0.45rem #0009);
+}
+.heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3.45rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.setting {
+  display: grid;
+  grid-template-columns: 8.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.6rem;
+  min-height: 10.5rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid #c9a96c5b;
+}
+.illustration {
+  width: 8.4rem;
+  height: 8.4rem;
+  object-fit: contain;
+  filter: drop-shadow(0 0.45rem 0.45rem #0009);
+}
+.copy {
+  padding-left: 1.5rem;
+  border-left: 1px solid #c9a96c88;
+}
+.copy h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.copy p {
+  max-width: 24rem;
+  margin: 0.45rem 0 0;
+  color: #ddd3b9;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+.motionSwitch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 7.6rem;
+  height: 2.7rem;
+  padding: 0.25rem 1.05rem 0.25rem 0.35rem;
+  border: 1px solid #d2ae6f;
+  border-radius: 99px;
+  background: #173126;
+  color: #c3b28e;
+  cursor: pointer;
+  transition:
+    background 0.24s ease,
+    border-color 0.24s ease,
+    color 0.24s ease;
+}
+.motionSwitch[aria-pressed="true"] {
+  justify-content: flex-start;
+  padding-right: 0.35rem;
+  padding-left: 1.05rem;
+  color: #fff0ca;
+  background: #8063317a;
+  border-color: #f0d28e;
+}
+.motionLabel {
+  font-size: 0.72rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.motionKnob {
+  position: absolute;
+  left: 0.33rem;
+  width: 2.05rem;
+  height: 2.05rem;
+  flex: none;
+  border-radius: 50%;
+  background: #baac88;
+  box-shadow: 0 0 0.4rem #0009;
+  transition:
+    transform 0.24s ease,
+    background 0.24s ease,
+    box-shadow 0.24s ease;
+}
+.motionSwitch[aria-pressed="true"] .motionKnob {
+  transform: translateX(4.85rem);
+  background: #fff1bd;
+  box-shadow: 0 0 0.65rem #f8d889b8;
+}
+.motionSwitch:hover,
+.qualityGroup button:hover {
+  border-color: #f7dc9b;
+}
+.qualityGroup {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 15.5rem;
+  min-height: 2.85rem;
+  padding: 0.2rem;
+  border: 1px solid #d2ae6f;
+  border-radius: 99px;
+  background: #0b231c;
+}
+.qualityMarker {
+  position: absolute;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  left: 0.2rem;
+  width: calc(50% - 0.2rem);
+  border-radius: 99px;
+  background: linear-gradient(160deg, #f3d994, #b98739);
+  box-shadow: 0 0 0.7rem #e5b95f70;
+  transition: transform 0.27s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.qualityGroup[data-settings-quality="full"] .qualityMarker {
+  transform: translateX(100%);
+}
+.qualityGroup button {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: #f3ead7;
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 0.22s ease,
+    transform 0.18s ease;
+}
+.qualityGroup button[aria-pressed="true"] {
+  color: #18241c;
+  font-weight: 700;
+}
+.qualityGroup button:active {
+  transform: scale(0.94);
+}
+.note {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 5.2rem;
+  padding-top: 1.35rem;
+}
+.noteIcon {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  color: var(--gold);
+}
+.note p {
+  max-width: 39rem;
+  margin: 0;
+  padding-left: 1.5rem;
+  border-left: 1px solid #c9a96c88;
+  color: #e7dcc5;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+@keyframes scrimIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scrimOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes panelOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+@media (max-width: 700px) {
+  .panel {
+    width: min(100%, 33rem);
+    max-height: calc(100dvh - 1.5rem);
+  }
+  .inner {
+    padding: 1.35rem;
+  }
+  .heading {
+    gap: 0.65rem;
+  }
+  .heading img {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+  .heading h2 {
+    font-size: clamp(1.9rem, 7vw, 2.8rem);
+  }
+  .setting {
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+    gap: 0.7rem 1rem;
+    min-height: 0;
+    padding: 1.1rem 0;
+  }
+  .illustration {
+    width: 5.6rem;
+    height: 5.6rem;
+  }
+  .copy {
+    padding-left: 0.9rem;
+  }
+  .copy h3 {
+    font-size: 1.35rem;
+  }
+  .copy p {
+    font-size: 0.94rem;
+  }
+  .motionGroup {
+    grid-column: 2;
+    justify-self: start;
+    margin-left: 0.9rem;
+  }
+  .qualityGroup {
+    grid-column: 1 / -1;
+    justify-self: end;
+    width: min(16rem, 100%);
+  }
+  .note {
+    gap: 0.8rem;
+  }
+  .note p {
+    padding-left: 0.9rem;
+    font-size: 0.9rem;
+  }
+  .cornerFern {
+    width: 12rem;
+    height: 10rem;
+  }
+}
+@media (max-width: 360px) {
+  .inner {
+    padding: 1rem;
+  }
+  .illustration {
+    width: 4.6rem;
+    height: 4.6rem;
+  }
+  .setting {
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+  .copy p {
+    font-size: 0.87rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .backdrop[data-closing="true"],
+  .panel,
+  .panel[data-closing="true"] {
+    animation-duration: 0.01ms;
+  }
+  .close,
+  .motionSwitch,
+  .motionKnob,
+  .qualityMarker,
+  .qualityGroup button {
+    transition-duration: 0.01ms;
+  }
+}

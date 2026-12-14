@@ -1,0 +1,212 @@
+.scene {
+  position: relative;
+  z-index: 2;
+  height: 400svh;
+  background: #24130f;
+  box-shadow: 0 -48px 92px 18px rgba(12, 28, 32, 0.52);
+}
+
+.scene[data-king-panel-open="true"] {
+  z-index: 200;
+}
+
+.scene::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -10svh;
+  left: 0;
+  width: 100%;
+  height: 10svh;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(20, 31, 31, 0.7));
+}
+
+.viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #27120d;
+}
+
+.world,
+.layer,
+.shadows {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.world {
+  inset: 0;
+}
+
+.canvas {
+  position: absolute;
+  z-index: 12;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.world[data-gpu-active="true"] .canvas {
+  opacity: 1;
+}
+.world[data-gpu-active="true"] .layer,
+.world[data-gpu-active="true"] .shadows {
+  opacity: 0;
+}
+
+.layer {
+  display: block;
+  max-width: none;
+  transform-origin: top left;
+  backface-visibility: hidden;
+  will-change: transform;
+  user-select: none;
+}
+
+.shadows {
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+
+.copy {
+  position: absolute;
+  z-index: 20;
+  top: clamp(108px, 15svh, 172px);
+  left: clamp(26px, 4vw, 72px);
+  width: min(45vw, 670px);
+  color: var(--ivory);
+  pointer-events: none;
+  text-shadow: 0 3px 28px rgba(20, 8, 5, 0.82);
+}
+
+.overline,
+.rail {
+  font-size: 0.69rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.overline {
+  margin: 0 0 1.25rem;
+  color: #f0ca8a;
+  font-weight: 600;
+}
+
+.copy h2 {
+  margin: 0;
+  font: 400 clamp(3.8rem, 6.6vw, 7.1rem) / 0.97 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.copy h2 + p {
+  margin: 1.35rem 0 0;
+  max-width: 30rem;
+  font-size: clamp(0.94rem, 1.25vw, 1.14rem);
+  line-height: 1.55;
+}
+
+.scene[data-king-phase="encounter"] .copy h2,
+.scene[data-king-phase="king"] .copy h2 {
+  font-size: clamp(3.5rem, 5.6vw, 6.3rem);
+}
+
+.rail {
+  position: absolute;
+  z-index: 20;
+  right: clamp(28px, 5vw, 90px);
+  bottom: 26px;
+  left: clamp(26px, 4vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ivory);
+  font-weight: 600;
+  text-shadow: 0 2px 12px #180c0a;
+  pointer-events: none;
+}
+
+.rail span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.rail b {
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: #dec9a0;
+  font-size: 0;
+}
+
+@media (max-width: 700px) {
+  .copy {
+    top: clamp(92px, 13svh, 140px);
+    left: 24px;
+    width: min(82vw, 460px);
+  }
+
+  .copy h2,
+  .scene[data-king-phase="encounter"] .copy h2,
+  .scene[data-king-phase="king"] .copy h2 {
+    font-size: clamp(2.65rem, 10vw, 4.6rem);
+  }
+
+  .copy h2 + p {
+    max-width: 19rem;
+    font-size: 0.91rem;
+  }
+
+  .rail {
+    right: 24px;
+    left: 24px;
+    font-size: 0.61rem;
+  }
+
+  .rail span:last-child {
+    max-width: 45%;
+    text-align: right;
+  }
+}
+
+@media (max-height: 520px) {
+  .copy {
+    top: 86px;
+  }
+
+  .copy h2,
+  .scene[data-king-phase="encounter"] .copy h2,
+  .scene[data-king-phase="king"] .copy h2 {
+    font-size: clamp(2.7rem, 5vw, 4rem);
+  }
+
+  .copy h2 + p {
+    margin-top: 0.65rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .scene[data-king-phase="encounter"] .copy {
+    width: 245px;
+  }
+
+  .scene[data-king-phase="encounter"] .copy h2 {
+    font-size: clamp(2.65rem, 3.35vw, 3.35rem);
+  }
+
+  .scene[data-king-phase="encounter"] .copy h2 + p {
+    font-size: 0.9rem;
+  }
+}

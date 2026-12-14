@@ -1,0 +1,218 @@
+.header {
+  position: fixed;
+  z-index: 80;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  padding: 1.3rem clamp(1rem, 3vw, 3.5rem);
+  background: linear-gradient(#061310cc, #06131000);
+  transition:
+    background 0.35s ease,
+    backdrop-filter 0.35s ease;
+  animation: headerEnter 0.75s ease-out both;
+}
+.scrolled {
+  background: linear-gradient(#061713bd, #06171366);
+  backdrop-filter: blur(14px);
+}
+@keyframes headerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.desktopNav {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+.navigation {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: clamp(1rem, 2.3vw, 2.7rem);
+}
+.navigation a {
+  position: relative;
+  color: var(--ivory);
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-size: 0.76rem;
+  letter-spacing: 0.17em;
+  padding: 0.5rem 0.15rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease;
+}
+.navigation a::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  background: var(--gold);
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+.navigation a:hover,
+.navigation .active {
+  color: var(--gold);
+}
+.navigation a:hover::after,
+.navigation .active::after {
+  transform: scaleX(1);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: max-content;
+}
+.soundSlot,
+.languageSlot,
+.settingsSlot {
+  display: inline-flex;
+  align-items: center;
+}
+.controls .settingsButton,
+.controls .menuButton {
+  display: grid;
+  place-items: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-color: #c9a96c88;
+  border-radius: 0.55rem;
+  background: linear-gradient(145deg, #102820ee, #071914ed);
+  color: var(--gold);
+  box-shadow:
+    0 0.45rem 1.35rem #0004,
+    inset 0 1px #f4e2ad14;
+  backdrop-filter: blur(14px);
+}
+.controls .settingsButton svg,
+.controls .menuButton svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.controls .settingsButton:hover,
+.controls .menuButton:hover {
+  border-color: #e1bd77;
+  background: #16332a;
+}
+.controls .settingsButton:focus-visible,
+.controls .menuButton:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.mobileToggle {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    animation: none;
+    transition: none;
+  }
+  .navigation a::after {
+    transition: none;
+  }
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem clamp(1rem, 3vw, 3.5rem);
+  background: var(--ink);
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.2rem;
+}
+.footerLinks a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.footerLinks a:hover,
+.footerLinks a:focus-visible {
+  color: var(--gold);
+}
+@media (max-width: 800px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footerLinks {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 1000px) {
+  .header {
+    grid-template-columns: auto 1fr;
+  }
+  .desktopNav {
+    display: none;
+  }
+  .controls {
+    justify-self: end;
+  }
+  .mobileToggle {
+    display: inline-flex;
+  }
+}
+@media (max-width: 600px) {
+  .header {
+    align-items: start;
+    gap: 0.3rem;
+    padding: 0.75rem;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    grid-template-areas:
+      "sound settings menu"
+      "language language language";
+    justify-items: end;
+    gap: 0.35rem 0.25rem;
+  }
+  .soundSlot {
+    grid-area: sound;
+  }
+  .settingsSlot {
+    grid-area: settings;
+  }
+  .mobileToggle {
+    grid-area: menu;
+  }
+  .languageSlot {
+    grid-area: language;
+  }
+  .footer {
+    flex-direction: column;
+  }
+}
+
+.routeLoading {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 8rem 2rem;
+  background: var(--ink);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}

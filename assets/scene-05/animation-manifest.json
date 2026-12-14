@@ -1,0 +1,79 @@
+{
+  "stage": "6.2",
+  "sourcePack": "PRIMAL_Stage6_Working_Assets.zip",
+  "maskConversion": "Exact L8 intensity promoted to RGBA alpha; ffmpeg alphaextract PSNR inf against source",
+  "sources": [
+    {
+      "path": "assets/scene-05/working/s05-mosasaur-rig.png",
+      "bytes": 1638666,
+      "sha256": "af61f30520a6283f8a0ffb08ba0e8c758a4b3ccfda8d128647627b189607c6fb"
+    },
+    {
+      "path": "src/scenes/ocean/mosasaur-rig.json",
+      "bytes": 116164,
+      "sha256": "249d12f26b47380341f78721524b0bac3131cc7f63aa6d1062f158202d59e924"
+    },
+    {
+      "path": "assets/scene-05/masks/s05-ocean-base-caustics-mask.png",
+      "bytes": 34513,
+      "sha256": "942b967a84c05dc941e510354a7cbe8e5f55eb3cd594dc385d3e0880bf1bd288"
+    },
+    {
+      "path": "assets/scene-05/masks/s05-rocks-midground-caustics-mask.png",
+      "bytes": 158716,
+      "sha256": "5c872b74755bb68b9f06072422164054753c9b6e66e53bf3c664dcd0e7bb9258"
+    },
+    {
+      "path": "assets/scene-05/masks/s05-rock-left-caustics-mask.png",
+      "bytes": 158409,
+      "sha256": "5a044a5f66f38d24dc55ad69b7fbfa67c461116838dce1f0f55c41aeabf1e148"
+    },
+    {
+      "path": "assets/scene-05/masks/s05-rock-right-caustics-mask.png",
+      "bytes": 143807,
+      "sha256": "cd12870eb226e257e04a18da40da85307164c654fdd6b8eca2349cb7366abeb9"
+    },
+    {
+      "path": "assets/scene-05/masks/s05-mosasaur-master-caustics-mask.png",
+      "bytes": 97208,
+      "sha256": "c030a8e2bb66122ae3a446247013cdb0c804e219cbfa518c53e0795695fb07d3"
+    },
+    {
+      "path": "assets/scene-05/masks/s05-mosasaur-rig-caustics-mask.png",
+      "bytes": 100965,
+      "sha256": "b9e3b4dfe91b2f3601e12f7bebb8b3c1cf83f64fb9a7559fad7fce50e0f7509a"
+    }
+  ],
+  "runtime": [
+    {
+      "path": "public/assets-optimized/scene-05/s05-mosasaur-rig.webp",
+      "bytes": 261982,
+      "sha256": "d34c152f8f922ce85f31c5f6d3eccaf12f4533cf72c2df546cf7b4979755c7d8"
+    },
+    {
+      "path": "public/assets-optimized/scene-05/s05-mosasaur-rig-caustics-mask.png",
+      "bytes": 100965,
+      "sha256": "b9e3b4dfe91b2f3601e12f7bebb8b3c1cf83f64fb9a7559fad7fce50e0f7509a"
+    },
+    {
+      "path": "public/assets-optimized/scene-05/s05-ocean-base-caustics-alpha.png",
+      "bytes": 62073,
+      "sha256": "d23ee8965de2d50afded3cad5fa9104bd7a1353e1fd6cf87f26bd97e6f068b49"
+    },
+    {
+      "path": "public/assets-optimized/scene-05/s05-rocks-midground-caustics-alpha.png",
+      "bytes": 259871,
+      "sha256": "ecb3031cda1ed301e4471c749ace1a5a8ec93ab6efdf505c7a3d147737f298f2"
+    },
+    {
+      "path": "public/assets-optimized/scene-05/s05-rock-left-caustics-alpha.png",
+      "bytes": 255430,
+      "sha256": "33b49836852b6a9d1c81d7f13694a3b9be2e716cfcf0f68d1dcf4a2f2ce4624b"
+    },
+    {
+      "path": "public/assets-optimized/scene-05/s05-rock-right-caustics-alpha.png",
+      "bytes": 228443,
+      "sha256": "34e9cb978ab1e7224d9b365acd8e928241229d08153da7b2d1d4cc742dd61b5d"
+    }
+  ]
+}

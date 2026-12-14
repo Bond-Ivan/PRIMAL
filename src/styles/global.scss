@@ -1,0 +1,72 @@
+:root {
+  --ink: #091a18;
+  --forest: #102b25;
+  --deep: #071412;
+  --gold: #c9a96c;
+  --ivory: #f4eee0;
+  --muted: #b6c0b6;
+  --line: #6e806d88;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: Inter, Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  color: var(--ivory);
+  background: var(--ink);
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button,
+input {
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+::selection {
+  color: var(--ink);
+  background: var(--gold);
+}
+[data-quality="light"] img {
+  filter: saturate(0.7) brightness(0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:lang(ru) {
+  --font-display: Georgia, "PT Serif", "Times New Roman", serif;
+  --font-body: Inter, Arial, Helvetica, sans-serif;
+}
+:lang(zh-Hans) {
+  --font-display: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  --font-body:
+    "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif;
+}
+:lang(ru) h1,
+:lang(zh-Hans) h1,
+:lang(ru) h2,
+:lang(zh-Hans) h2 {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  line-height: 1.12;
+}

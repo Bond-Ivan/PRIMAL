@@ -1,0 +1,798 @@
+{
+  "version": "4.0",
+  "note": "Параметры движения — стартовые для прототипа, не подтверждённая реализованная анимация. PNG неподвижны. Сцены — антология эпох, а не одна экосистема.",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Рассвет титанов",
+      "en": "Dawn of Titans",
+      "era": "Юра: художественный образ зауроподов",
+      "range": [
+        0,
+        13
+      ],
+      "durationVh": 150,
+      "intro": "Сначала видна капля на листе. Затем камера проходит через влажную растительность и открывает долину с длинношеими гигантами.",
+      "wow": "Ближний папоротник закрывает текст и выходит за край; силуэт зауропода становится виден постепенно.",
+      "audio": "Тихий ветер, капли, далёкий гул стада, вода. Плавно ввести музыкальную тему.",
+      "transition": "Сдвиг ближнего ствола раскрывает лес следующей главы.",
+      "layers": [
+        {
+          "id": "s01-dawn-titans-base",
+          "path": "assets/backgrounds/s01-dawn-titans-base.png",
+          "zIndex": 0,
+          "mouseAmplitudePx": 4,
+          "scroll": "scale 1.00 → 1.12",
+          "role": "Фон"
+        },
+        {
+          "id": "mountain-waterfall-ridge",
+          "path": "assets/landscape/mountain-waterfall-ridge.png",
+          "zIndex": 10,
+          "mouseAmplitudePx": 7,
+          "scroll": "x -1% → +2%",
+          "role": "Дальний рельеф"
+        },
+        {
+          "id": "sunbeams-warm",
+          "path": "assets/atmosphere/sunbeams-warm.png",
+          "zIndex": 14,
+          "mouseAmplitudePx": 5,
+          "scroll": "opacity .25 → .55",
+          "role": "Лучи"
+        },
+        {
+          "id": "sauropod-upright",
+          "path": "assets/creatures/sauropod-upright.png",
+          "zIndex": 20,
+          "mouseAmplitudePx": 10,
+          "scroll": "scale .55 → .70; x +6% → -2%",
+          "role": "Дальний гигант"
+        },
+        {
+          "id": "sauropod-hero",
+          "path": "assets/creatures/sauropod-hero.png",
+          "zIndex": 24,
+          "mouseAmplitudePx": 15,
+          "scroll": "x +12% → -8%; scale .85 → 1.05",
+          "role": "Герой"
+        },
+        {
+          "id": "fog-ground",
+          "path": "assets/atmosphere/fog-ground.png",
+          "zIndex": 30,
+          "mouseAmplitudePx": 18,
+          "scroll": "x -5% → +5%",
+          "role": "Туман"
+        },
+        {
+          "id": "tree-massive",
+          "path": "assets/vegetation/tree-massive.png",
+          "zIndex": 40,
+          "mouseAmplitudePx": 25,
+          "scroll": "x -6% → -19%",
+          "role": "Ствол-перекрытие"
+        },
+        {
+          "id": "fern-bush",
+          "path": "assets/vegetation/fern-bush.png",
+          "zIndex": 50,
+          "mouseAmplitudePx": 34,
+          "scroll": "scale 1 → 1.23; x -10%",
+          "role": "Ближний план"
+        },
+        {
+          "id": "dew-leaf",
+          "path": "assets/detail/dew-leaf.png",
+          "zIndex": 55,
+          "mouseAmplitudePx": 40,
+          "scroll": "scale 1.2 → 1.75; y -15%",
+          "role": "Макро"
+        },
+        {
+          "id": "pollen-gold",
+          "path": "assets/atmosphere/pollen-gold.png",
+          "zIndex": 60,
+          "mouseAmplitudePx": 28,
+          "scroll": "drift",
+          "role": "Частицы"
+        },
+        {
+          "id": "vignette",
+          "path": "assets/atmosphere/vignette.png",
+          "zIndex": 80,
+          "mouseAmplitudePx": 0,
+          "scroll": "opacity .5",
+          "role": "Виньетка"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Лес гигантов",
+      "en": "The Ancient Forest",
+      "era": "Юрский лес: художественная реконструкция",
+      "range": [
+        13,
+        25
+      ],
+      "durationVh": 165,
+      "intro": "Камера опускается к поверхности земли. Из-за мокрых веток видны небольшие динозавры и дальний силуэт гиганта.",
+      "wow": "Небольшой теропод появляется из-за ствола, перед ним пролетают листья, след на грунте открывается через маску.",
+      "audio": "Насекомые, шорох листьев, капли, шаги. Музыка остаётся едва слышимой.",
+      "transition": "Камера поднимается к кроне; через облако происходит переход в небо.",
+      "layers": [
+        {
+          "id": "s02-ancient-forest-base",
+          "path": "assets/backgrounds/s02-ancient-forest-base.png",
+          "zIndex": 0,
+          "mouseAmplitudePx": 3,
+          "scroll": "scale 1.04 → 1.17",
+          "role": "Фон"
+        },
+        {
+          "id": "forest-trunks",
+          "path": "assets/vegetation/forest-trunks.png",
+          "zIndex": 10,
+          "mouseAmplitudePx": 9,
+          "scroll": "y +4% → -4%",
+          "role": "Средние стволы"
+        },
+        {
+          "id": "sauropod-upright",
+          "path": "assets/creatures/sauropod-upright.png",
+          "zIndex": 16,
+          "mouseAmplitudePx": 8,
+          "scroll": "x -5%",
+          "role": "Дальний силуэт"
+        },
+        {
+          "id": "small-theropod",
+          "path": "assets/creatures/small-theropod.png",
+          "zIndex": 22,
+          "mouseAmplitudePx": 14,
+          "scroll": "x -10% → +12%; reveal",
+          "role": "Мелкий динозавр"
+        },
+        {
+          "id": "feathered-theropod",
+          "path": "assets/creatures/feathered-theropod.png",
+          "zIndex": 24,
+          "mouseAmplitudePx": 12,
+          "scroll": "x +8% → -7%",
+          "role": "Мелкий динозавр"
+        },
+        {
+          "id": "fog-mid",
+          "path": "assets/atmosphere/fog-mid.png",
+          "zIndex": 30,
+          "mouseAmplitudePx": 18,
+          "scroll": "drift",
+          "role": "Туман"
+        },
+        {
+          "id": "footprint-mud",
+          "path": "assets/detail/footprint-mud.png",
+          "zIndex": 33,
+          "mouseAmplitudePx": 18,
+          "scroll": "scale .8 → 1.1",
+          "role": "След"
+        },
+        {
+          "id": "mossy-log",
+          "path": "assets/geology/mossy-log.png",
+          "zIndex": 40,
+          "mouseAmplitudePx": 26,
+          "scroll": "x -5% → -15%",
+          "role": "Передний ствол"
+        },
+        {
+          "id": "large-leaf-plant",
+          "path": "assets/vegetation/large-leaf-plant.png",
+          "zIndex": 50,
+          "mouseAmplitudePx": 36,
+          "scroll": "x +8% → +18%",
+          "role": "Передняя листва"
+        },
+        {
+          "id": "hanging-vine",
+          "path": "assets/vegetation/hanging-vine.png",
+          "zIndex": 51,
+          "mouseAmplitudePx": 30,
+          "scroll": "y -6%",
+          "role": "Свисающая лиана"
+        },
+        {
+          "id": "pollen-gold",
+          "path": "assets/atmosphere/pollen-gold.png",
+          "zIndex": 65,
+          "mouseAmplitudePx": 24,
+          "scroll": "drift",
+          "role": "Частицы"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Небо хищников",
+      "en": "Masters of the Sky",
+      "era": "Мел: птерозавры (летающие рептилии)",
+      "range": [
+        25,
+        36
+      ],
+      "durationVh": 155,
+      "intro": "Выходим выше крон. Грозовые облака и скалы дают глубину, птерозавр планирует между ними и приближается к камере.",
+      "wow": "Размах крыльев перекрывает часть экрана, тень пробегает по скале; горизонтальный пролёт управляется скроллом.",
+      "audio": "Ветер на высоте, далёкий гром, художественные крики птерозавров.",
+      "transition": "Крыло перекрывает кадр; из темноты появляется отражение воды.",
+      "layers": [
+        {
+          "id": "s03-storm-sky-base",
+          "path": "assets/backgrounds/s03-storm-sky-base.png",
+          "zIndex": 0,
+          "mouseAmplitudePx": 4,
+          "scroll": "scale 1 → 1.10",
+          "role": "Фон"
+        },
+        {
+          "id": "misty-mountain-panorama",
+          "path": "assets/landscape/misty-mountain-panorama.png",
+          "zIndex": 8,
+          "mouseAmplitudePx": 6,
+          "scroll": "x -5% → +5%",
+          "role": "Дальний хребет"
+        },
+        {
+          "id": "fog-deep",
+          "path": "assets/atmosphere/fog-deep.png",
+          "zIndex": 12,
+          "mouseAmplitudePx": 10,
+          "scroll": "drift",
+          "role": "Облака"
+        },
+        {
+          "id": "pterosaur-glide",
+          "path": "assets/creatures/pterosaur-glide.png",
+          "zIndex": 22,
+          "mouseAmplitudePx": 15,
+          "scroll": "x -15% → +12%; scale .32 → .70",
+          "role": "Дальний пролёт"
+        },
+        {
+          "id": "pterosaur-close",
+          "path": "assets/creatures/pterosaur-close.png",
+          "zIndex": 35,
+          "mouseAmplitudePx": 26,
+          "scroll": "x +35% → -35%; scale .65 → 1.20",
+          "role": "Крыло/передний пролёт"
+        },
+        {
+          "id": "rock-root-cliff",
+          "path": "assets/geology/rock-root-cliff.png",
+          "zIndex": 45,
+          "mouseAmplitudePx": 32,
+          "scroll": "x -8% → -20%",
+          "role": "Скала-перекрытие"
+        },
+        {
+          "id": "rain-far",
+          "path": "assets/atmosphere/rain-far.png",
+          "zIndex": 58,
+          "mouseAmplitudePx": 18,
+          "scroll": "drift",
+          "role": "Дождь"
+        },
+        {
+          "id": "lightning-branch",
+          "path": "assets/atmosphere/lightning-branch.png",
+          "zIndex": 60,
+          "mouseAmplitudePx": 0,
+          "scroll": "one soft cue",
+          "role": "Световой акцент"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Река брони",
+      "en": "River of Armor",
+      "era": "Мел: отдельные речные эпизоды, не одно место/время",
+      "range": [
+        36,
+        50
+      ],
+      "durationVh": 170,
+      "intro": "Уровень воды почти совпадает с камерой. Рогатый травоядный проходит возле берега; отдельно раскрывается древний крокодиломорф.",
+      "wow": "Рябь и брызги на переднем плане, крокодиломорф появляется за водной маской; трицератопс занимает большую часть кадра.",
+      "audio": "Река, брызги, тяжёлые шаги, короткий низкий акцент при появлении крокодиломорфа.",
+      "transition": "Брызги переходят в дымку другой эпохи; подпись указывает смену времени.",
+      "layers": [
+        {
+          "id": "s04-river-armour-base",
+          "path": "assets/backgrounds/s04-river-armour-base.png",
+          "zIndex": 0,
+          "mouseAmplitudePx": 4,
+          "scroll": "scale 1 → 1.12",
+          "role": "Фон"
+        },
+        {
+          "id": "tree-wide-canopy",
+          "path": "assets/vegetation/tree-wide-canopy.png",
+          "zIndex": 9,
+          "mouseAmplitudePx": 9,
+          "scroll": "x -4%",
+          "role": "Дерево"
+        },
+        {
+          "id": "triceratops-hero",
+          "path": "assets/creatures/triceratops-hero.png",
+          "zIndex": 20,
+          "mouseAmplitudePx": 17,
+          "scroll": "scale .68 → .95; reveal",
+          "role": "Герой"
+        },
+        {
+          "id": "ankylosaurus-side",
+          "path": "assets/creatures/ankylosaurus-side.png",
+          "zIndex": 23,
+          "mouseAmplitudePx": 11,
+          "scroll": "reveal in separate insert",
+          "role": "Дополнительный план"
+        },
+        {
+          "id": "giant-crocodilian",
+          "path": "assets/creatures/giant-crocodilian.png",
+          "zIndex": 26,
+          "mouseAmplitudePx": 15,
+          "scroll": "masked waterline reveal",
+          "role": "Отдельный речной эпизод"
+        },
+        {
+          "id": "prehistoric-turtle",
+          "path": "assets/creatures/prehistoric-turtle.png",
+          "zIndex": 28,
+          "mouseAmplitudePx": 16,
+          "scroll": "reveal in shore insert",
+          "role": "Береговая черепаха"
+        },
+        {
+          "id": "stream-rocks",
+          "path": "assets/water/stream-rocks.png",
+          "zIndex": 36,
+          "mouseAmplitudePx": 24,
+          "scroll": "x -5% → +5%",
+          "role": "Вода / камни"
+        },
+        {
+          "id": "ripple-ring",
+          "path": "assets/water/ripple-ring.png",
+          "zIndex": 41,
+          "mouseAmplitudePx": 27,
+          "scroll": "scale .6 → 1.2; opacity fade",
+          "role": "Рябь"
+        },
+        {
+          "id": "splash-crown",
+          "path": "assets/water/splash-crown.png",
+          "zIndex": 43,
+          "mouseAmplitudePx": 29,
+          "scroll": "scale .6 → 1; opacity fade",
+          "role": "Всплеск"
+        },
+        {
+          "id": "mossy-boulder",
+          "path": "assets/geology/mossy-boulder.png",
+          "zIndex": 50,
+          "mouseAmplitudePx": 33,
+          "scroll": "x -10% → -18%",
+          "role": "Ближний камень"
+        },
+        {
+          "id": "broadleaf-clump",
+          "path": "assets/vegetation/broadleaf-clump.png",
+          "zIndex": 54,
+          "mouseAmplitudePx": 37,
+          "scroll": "x +10%",
+          "role": "Листва"
+        },
+        {
+          "id": "fog-ground",
+          "path": "assets/atmosphere/fog-ground.png",
+          "zIndex": 57,
+          "mouseAmplitudePx": 15,
+          "scroll": "drift",
+          "role": "Дымка"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Мир пластин",
+      "en": "The Plated World",
+      "era": "Поздняя юра: стегозавр",
+      "range": [
+        50,
+        62
+      ],
+      "durationVh": 145,
+      "intro": "Тёплый свет после реки. Камера скользит вдоль спины стегозавра, раскрывая силуэт пластин и шипов.",
+      "wow": "Крупные пластины перекрывают заголовок; тонкие блики проходят вдоль кромок, частицы дрейфуют на разных планах.",
+      "audio": "Хвойный ветер, шорох папоротников, негромкие шаги. Спокойный музыкальный фрагмент.",
+      "transition": "Темнеющая крона заполняет кадр, атмосфера становится тревожной.",
+      "layers": [
+        {
+          "id": "s05-plates-world-base",
+          "path": "assets/backgrounds/s05-plates-world-base.png",
+          "zIndex": 0,
+          "mouseAmplitudePx": 3,
+          "scroll": "scale 1 → 1.10",
+          "role": "Фон"
+        },
+        {
+          "id": "mountain-waterfall-ridge",
+          "path": "assets/landscape/mountain-waterfall-ridge.png",
+          "zIndex": 8,
+          "mouseAmplitudePx": 6,
+          "scroll": "x -3%",
+          "role": "Дальний рельеф"
+        },
+        {
+          "id": "tree-slender",
+          "path": "assets/vegetation/tree-slender.png",
+          "zIndex": 13,
+          "mouseAmplitudePx": 9,
+          "scroll": "x +4%",
+          "role": "Средний план"
+        },
+        {
+          "id": "stegosaurus-hero",
+          "path": "assets/creatures/stegosaurus-hero.png",
+          "zIndex": 25,
+          "mouseAmplitudePx": 16,
+          "scroll": "x +8% → -9%; scale .74 → 1.1",
+          "role": "Герой"
+        },
+        {
+          "id": "sunbeams-warm",
+          "path": "assets/atmosphere/sunbeams-warm.png",
+          "zIndex": 28,
+          "mouseAmplitudePx": 9,
+          "scroll": "opacity .2 → .5",
+          "role": "Свет"
+        },
+        {
+          "id": "fern-rock-cluster",
+          "path": "assets/geology/fern-rock-cluster.png",
+          "zIndex": 41,
+          "mouseAmplitudePx": 25,
+          "scroll": "x -10%",
+          "role": "Скала"
+        },
+        {
+          "id": "cycad-rosette",
+          "path": "assets/vegetation/cycad-rosette.png",
+          "zIndex": 50,
+          "mouseAmplitudePx": 31,
+          "scroll": "x +8%",
+          "role": "Ближний куст"
+        },
+        {
+          "id": "dry-leaf",
+          "path": "assets/vegetation/dry-leaf.png",
+          "zIndex": 52,
+          "mouseAmplitudePx": 36,
+          "scroll": "drift + rotate 10deg",
+          "role": "Лист"
+        },
+        {
+          "id": "pollen-gold",
+          "path": "assets/atmosphere/pollen-gold.png",
+          "zIndex": 60,
+          "mouseAmplitudePx": 27,
+          "scroll": "drift",
+          "role": "Частицы"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Охота",
+      "en": "The Hunt",
+      "era": "Поздний мел: Tyrannosaurus rex",
+      "range": [
+        62,
+        76
+      ],
+      "durationVh": 200,
+      "intro": "Лес погружается в сумерки. На земле появляется след, начинается дождь; затем скролл раскрывает массивную фигуру хищника.",
+      "wow": "Сначала только тень за стволом. Камера приближается с низкой точки, растительность скрывает края тела. Один выразительный импульс света.",
+      "audio": "Дождь, низкий ветер, шаги и художественный рёв. Без резких громких всплесков.",
+      "transition": "Капля/тёмный экран переходит к подводному лучу.",
+      "layers": [
+        {
+          "id": "s06-the-hunt-base",
+          "path": "assets/backgrounds/s06-the-hunt-base.png",
+          "zIndex": 0,
+          "mouseAmplitudePx": 4,
+          "scroll": "scale 1 → 1.18",
+          "role": "Фон"
+        },
+        {
+          "id": "fog-deep",
+          "path": "assets/atmosphere/fog-deep.png",
+          "zIndex": 8,
+          "mouseAmplitudePx": 8,
+          "scroll": "opacity .3 → .55",
+          "role": "Дальняя дымка"
+        },
+        {
+          "id": "track-mud-large",
+          "path": "assets/detail/track-mud-large.png",
+          "zIndex": 14,
+          "mouseAmplitudePx": 17,
+          "scroll": "scale .8 → 1.3; reveal",
+          "role": "След"
+        },
+        {
+          "id": "trex-stalk-left",
+          "path": "assets/creatures/trex-stalk-left.png",
+          "zIndex": 24,
+          "mouseAmplitudePx": 18,
+          "scroll": "x +18% → -2%; scale .6 → 1.06",
+          "role": "Хищник"
+        },
+        {
+          "id": "forest-trunks",
+          "path": "assets/vegetation/forest-trunks.png",
+          "zIndex": 29,
+          "mouseAmplitudePx": 22,
+          "scroll": "x -7%",
+          "role": "Ствол-перекрытие"
+        },
+        {
+          "id": "fog-mid",
+          "path": "assets/atmosphere/fog-mid.png",
+          "zIndex": 33,
+          "mouseAmplitudePx": 24,
+          "scroll": "drift",
+          "role": "Туман между слоями"
+        },
+        {
+          "id": "tree-dead-stump",
+          "path": "assets/vegetation/tree-dead-stump.png",
+          "zIndex": 42,
+          "mouseAmplitudePx": 29,
+          "scroll": "x -12%",
+          "role": "Сухой ствол"
+        },
+        {
+          "id": "fallen-branch",
+          "path": "assets/geology/fallen-branch.png",
+          "zIndex": 45,
+          "mouseAmplitudePx": 30,
+          "scroll": "y +8%",
+          "role": "Ближняя ветвь"
+        },
+        {
+          "id": "rain-far",
+          "path": "assets/atmosphere/rain-far.png",
+          "zIndex": 48,
+          "mouseAmplitudePx": 12,
+          "scroll": "drift",
+          "role": "Дальний дождь"
+        },
+        {
+          "id": "large-leaf-plant",
+          "path": "assets/vegetation/large-leaf-plant.png",
+          "zIndex": 52,
+          "mouseAmplitudePx": 38,
+          "scroll": "x +14%",
+          "role": "Передняя листва"
+        },
+        {
+          "id": "rain-near",
+          "path": "assets/atmosphere/rain-near.png",
+          "zIndex": 64,
+          "mouseAmplitudePx": 35,
+          "scroll": "drift",
+          "role": "Ближний дождь"
+        },
+        {
+          "id": "vignette",
+          "path": "assets/atmosphere/vignette.png",
+          "zIndex": 80,
+          "mouseAmplitudePx": 0,
+          "scroll": "opacity .75",
+          "role": "Виньетка"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Глубина",
+      "en": "Into the Depths",
+      "era": "Меловое море: мозазавры (морские рептилии)",
+      "range": [
+        76,
+        89
+      ],
+      "durationVh": 180,
+      "intro": "Погружение в древнее море. Лучи становятся слабее, частицы и пузырьки дают глубину; из синей темноты появляется мозазавр.",
+      "wow": "Силуэт хищника приближается под водной дымкой; каустика и разные скорости слоёв создают ощущение массы.",
+      "audio": "Приглушённая вода, пузырьки, низкая подводная музыкальная текстура.",
+      "transition": "Световой круг превращается в луну или солнечный диск финальной сцены.",
+      "layers": [
+        {
+          "id": "s07-the-depths-base",
+          "path": "assets/backgrounds/s07-the-depths-base.png",
+          "zIndex": 0,
+          "mouseAmplitudePx": 3,
+          "scroll": "scale 1 → 1.16",
+          "role": "Фон"
+        },
+        {
+          "id": "underwater-light-rays",
+          "path": "assets/atmosphere/underwater-light-rays.png",
+          "zIndex": 8,
+          "mouseAmplitudePx": 5,
+          "scroll": "drift; opacity .3 → .6",
+          "role": "Лучи"
+        },
+        {
+          "id": "water-caustics",
+          "path": "assets/atmosphere/water-caustics.png",
+          "zIndex": 12,
+          "mouseAmplitudePx": 8,
+          "scroll": "x -3% → +3%",
+          "role": "Каустика"
+        },
+        {
+          "id": "mosasaur-swim",
+          "path": "assets/creatures/mosasaur-swim.png",
+          "zIndex": 24,
+          "mouseAmplitudePx": 16,
+          "scroll": "x +12% → -10%; scale .7 → 1.0",
+          "role": "Хищник (средний план)"
+        },
+        {
+          "id": "flat-rock-stack",
+          "path": "assets/geology/flat-rock-stack.png",
+          "zIndex": 42,
+          "mouseAmplitudePx": 28,
+          "scroll": "x -10%",
+          "role": "Подводная скала"
+        },
+        {
+          "id": "water-suspended",
+          "path": "assets/atmosphere/water-suspended.png",
+          "zIndex": 50,
+          "mouseAmplitudePx": 22,
+          "scroll": "drift",
+          "role": "Взвесь"
+        },
+        {
+          "id": "bubbles-rise",
+          "path": "assets/atmosphere/bubbles-rise.png",
+          "zIndex": 60,
+          "mouseAmplitudePx": 30,
+          "scroll": "y +10% → -10%",
+          "role": "Пузырьки"
+        },
+        {
+          "id": "vignette",
+          "path": "assets/atmosphere/vignette.png",
+          "zIndex": 80,
+          "mouseAmplitudePx": 0,
+          "scroll": "opacity .6",
+          "role": "Виньетка"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Последняя встреча",
+      "en": "The Final Encounter",
+      "era": "Поздний мел: художественная кульминация",
+      "range": [
+        89,
+        100
+      ],
+      "durationVh": 220,
+      "intro": "Вулканический свет и пепел. Тираннозавр становится центральным объектом: масштаб растёт, рёв и световой акцент раскрывают финал.",
+      "wow": "Переход от головы к макро глаза, затем из блика раскрывается закат. Камера отъезжает, появляются архив и информация о проекте.",
+      "audio": "Ветер, треск, пепел, кульминационный музыкальный акцент; затем плавное затихание.",
+      "transition": "Глаз → солнечный диск → спокойный горизонт; обычный поток страницы и архив.",
+      "layers": [
+        {
+          "id": "s08-final-encounter-base",
+          "path": "assets/backgrounds/s08-final-encounter-base.png",
+          "zIndex": 0,
+          "mouseAmplitudePx": 4,
+          "scroll": "scale 1 → 1.14",
+          "role": "Фон"
+        },
+        {
+          "id": "moon-disc",
+          "path": "assets/atmosphere/moon-disc.png",
+          "zIndex": 5,
+          "mouseAmplitudePx": 4,
+          "scroll": "opacity .4 → .7",
+          "role": "Диск"
+        },
+        {
+          "id": "volcanic-smoke",
+          "path": "assets/atmosphere/volcanic-smoke.png",
+          "zIndex": 12,
+          "mouseAmplitudePx": 10,
+          "scroll": "drift",
+          "role": "Дым"
+        },
+        {
+          "id": "trex-roar-final",
+          "path": "assets/creatures/trex-roar-final.png",
+          "zIndex": 24,
+          "mouseAmplitudePx": 19,
+          "scroll": "scale .64 → 1.22; x +10% → 0%",
+          "role": "Финальный хищник"
+        },
+        {
+          "id": "trex-eye-macro",
+          "path": "assets/detail/trex-eye-macro.png",
+          "zIndex": 27,
+          "mouseAmplitudePx": 5,
+          "scroll": "mask reveal on final beat",
+          "role": "Макро / переход"
+        },
+        {
+          "id": "sun-disc",
+          "path": "assets/atmosphere/sun-disc.png",
+          "zIndex": 29,
+          "mouseAmplitudePx": 0,
+          "scroll": "mask circle; scale .1 → 1.8",
+          "role": "Световой портал"
+        },
+        {
+          "id": "splintered-log",
+          "path": "assets/geology/splintered-log.png",
+          "zIndex": 42,
+          "mouseAmplitudePx": 26,
+          "scroll": "x -10%",
+          "role": "Ближний ствол"
+        },
+        {
+          "id": "fern-bush",
+          "path": "assets/vegetation/fern-bush.png",
+          "zIndex": 51,
+          "mouseAmplitudePx": 34,
+          "scroll": "x +8%",
+          "role": "Ближняя листва"
+        },
+        {
+          "id": "ash-cold",
+          "path": "assets/atmosphere/ash-cold.png",
+          "zIndex": 61,
+          "mouseAmplitudePx": 23,
+          "scroll": "drift",
+          "role": "Пепел"
+        },
+        {
+          "id": "embers-hot",
+          "path": "assets/atmosphere/embers-hot.png",
+          "zIndex": 65,
+          "mouseAmplitudePx": 30,
+          "scroll": "drift",
+          "role": "Искры"
+        },
+        {
+          "id": "vignette",
+          "path": "assets/atmosphere/vignette.png",
+          "zIndex": 80,
+          "mouseAmplitudePx": 0,
+          "scroll": "opacity .7 → .25",
+          "role": "Виньетка"
+        }
+      ]
+    }
+  ]
+}

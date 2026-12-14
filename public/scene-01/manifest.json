@@ -1,0 +1,92 @@
+[
+  {
+    "path": "scene-01/s01-dawn-titans-base.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "alpha": false,
+    "sha256": "39a9561db2a9c28fde1e9930863ff5a811b2cc98a6c1685cc10522966a958a90",
+    "bytes": 2428672,
+    "note": "Main opaque background; native 1672 px wide, below desired 2560–3840."
+  },
+  {
+    "path": "scene-01/mountain-waterfall-ridge.png",
+    "width": 2172,
+    "height": 724,
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "6b2feba0f2cec8d400e1a7de489ebad83e7096234a2279bc3e31aad3cd24fbed",
+    "bytes": 2697732,
+    "note": "Wide transparent relief; blend lower edge into base, avoid duplicate waterfalls."
+  },
+  {
+    "path": "scene-01/s01-midground-forest.png",
+    "width": 2172,
+    "height": 724,
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "c170eec8cb26867346b0636d07f5b1755c60dfae04dfda44cf877c12f5d6ff33",
+    "bytes": 2933355,
+    "note": "Independent midground forest; keep horizon consistent."
+  },
+  {
+    "path": "scene-01/s01-ground-riverbank.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "32d5e1cde9303dae68d1d44000c9774e32afd96bd51dea73dea8de4d8342a004",
+    "bytes": 3807303,
+    "note": "Near-stream insert or masked lower portion; not a full-screen overlay across the open valley."
+  },
+  {
+    "path": "scene-01/tree-massive.png",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "077e4d8119f8a3e756ab2466c07ccb466331ed780d12ebabe7c3524cdb3ec525",
+    "bytes": 2826174,
+    "note": "Left foreground, native 1448 px long edge, slightly below 1536 target."
+  },
+  {
+    "path": "scene-01/fern-bush.png",
+    "width": 1774,
+    "height": 887,
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "336c9271483ad1340276c04c45881e2c9b3683112d7586e78b1affc3a9bef121",
+    "bytes": 2596532,
+    "note": "Left foreground, left/bottom intentionally cropped; anchor to viewport edge."
+  },
+  {
+    "path": "scene-01/s01-foreground-right.png",
+    "width": 1774,
+    "height": 887,
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "9f83e6729bd24fb9de6b06851369c5264ef3f54134b3a1b9f0a8f105c02d4cb4",
+    "bytes": 2313457,
+    "note": "Right foreground, right/bottom intentionally cropped; anchor to viewport edge."
+  },
+  {
+    "path": "scene-01/s01-canopy-top.png",
+    "width": 2172,
+    "height": 724,
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "85bf0383c925e508eba6dbd58cb3c7fc8d6e4ac237eeb380af1e1000c49b728c",
+    "bytes": 1717860,
+    "note": "Top framing, single layer; use separate masked instances if independent left/right movement is needed."
+  },
+  {
+    "path": "scene-01/dew-leaf.png",
+    "width": 1774,
+    "height": 887,
+    "mode": "RGBA",
+    "alpha": true,
+    "sha256": "1dd1e4e3a309c0f9ac7de948bf70ef064ea2877627b08ef454679803d81fb0bf",
+    "bytes": 1975497,
+    "note": "Macro insert; right side intentionally cropped; animate camera rather than inventing leaf anatomy."
+  }
+]
