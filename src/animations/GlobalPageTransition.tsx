@@ -213,7 +213,13 @@ export function GlobalPageTransition({ children }: { children: ReactNode }) {
       return;
     const url = new URL(anchor.href, window.location.href);
     if (url.origin !== window.location.origin) return;
-    if (url.pathname === location.pathname) return;
+    const base = import.meta.env.BASE_URL;
+    if (!url.pathname.startsWith(base)) return;
+    const pathname = `/${url.pathname.slice(base.length)}`;
+    if (pathname === location.pathname) return;
+    // React Router uses paths relative to its basename, while anchors contain
+    // the full browser path (including the GitHub Pages project prefix).
+    url.pathname = pathname;
 
     event.preventDefault();
     event.stopPropagation();
@@ -222,15 +228,15 @@ export function GlobalPageTransition({ children }: { children: ReactNode }) {
       window.scrollY,
     );
     startImage(imageFor(url));
-    if (url.pathname.startsWith("/archive/"))
+    if (pathname.startsWith("/archive/"))
       startImage(
-        speciesBySlug.get(url.pathname.slice("/archive/".length))?.primaryImage,
+        speciesBySlug.get(pathname.slice("/archive/".length))?.primaryImage,
       );
     cancel();
     const id = sequence.current;
-    pending.current = `${url.pathname}${url.search}${url.hash}`;
-    setVariant(treatment(location.pathname, url.pathname));
-    setTint(tintFor(url.pathname));
+    pending.current = `${pathname}${url.search}${url.hash}`;
+    setVariant(treatment(location.pathname, pathname));
+    setTint(tintFor(pathname));
     if (reducedMotion()) {
       navigate(pending.current);
       return;

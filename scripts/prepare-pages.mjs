@@ -1,0 +1,49 @@
+import {
+  copyFile,
+  readFile,
+  readdir,
+  unlink,
+  writeFile,
+} from "node:fs/promises";
+import { join } from "node:path";
+
+const base = process.env.VITE_BASE_PATH || "/";
+if (base === "/") process.exit(0);
+if (!/^\/[A-Za-z0-9_-]+\/$/.test(base))
+  throw new Error(`Invalid VITE_BASE_PATH: ${base}`);
+
+const prefix = base.slice(0, -1);
+const publicAsset =
+  /\/(?:assets-optimized|audio|scene-01|scene-02|source-library)\//g;
+let changed = 0;
+
+async function prepare(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      await prepare(path);
+      continue;
+    }
+    if (!/\.(?:html|js|css)$/.test(entry.name)) continue;
+    const original = await readFile(path, "utf8");
+    let output = original.replace(publicAsset, (match, offset, source) => {
+      if (source.slice(offset - prefix.length, offset) === prefix) return match;
+      changed += 1;
+      return prefix + match;
+    });
+    if (entry.name === "index.html")
+      output = output.replace('href="/archive"', `href="${base}archive"`);
+    if (output !== original) {
+      // Public files may be hard-linked into dist; never edit the source asset.
+      await unlink(path);
+      await writeFile(path, output);
+    }
+  }
+}
+
+await prepare("dist");
+await copyFile("dist/index.html", "dist/404.html");
+await writeFile("dist/.nojekyll", "");
+console.log(
+  `Prepared Pages site at ${base}: ${changed} public asset references updated.`,
+);

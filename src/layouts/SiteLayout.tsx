@@ -371,7 +371,9 @@ export function SiteLayout() {
                 <NavLink to="/">Expedition</NavLink>
                 <NavLink to="/archive">Archive</NavLink>
                 <NavLink to="/about">About</NavLink>
-                <a href="/about#scientific-sources">Scientific sources</a>
+                <a href={`${import.meta.env.BASE_URL}about#scientific-sources`}>
+                  Scientific sources
+                </a>
               </nav>
               <span>Prehistoric worlds are an artistic reconstruction.</span>
             </footer>

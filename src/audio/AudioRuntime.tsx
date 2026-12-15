@@ -82,11 +82,7 @@ function EnvironmentTracker({ engine }: { engine: AudioEngine }) {
   useEffect(() => {
     if (pathname !== "/" || (activeId !== 4 && activeId !== 6)) return;
     const check = () => {
-      if (
-        window.location.pathname !== "/" ||
-        !engine.getSnapshot().unlocked ||
-        document.hidden
-      )
+      if (pathname !== "/" || !engine.getSnapshot().unlocked || document.hidden)
         return;
       const state = eventState.current;
       if (activeId === 4) {
@@ -131,11 +127,7 @@ function EnvironmentTracker({ engine }: { engine: AudioEngine }) {
     if (pathname !== "/" || activeId !== 3) return;
     let previous = Number.NaN;
     const timer = window.setInterval(() => {
-      if (
-        window.location.pathname !== "/" ||
-        !engine.getSnapshot().unlocked ||
-        document.hidden
-      )
+      if (pathname !== "/" || !engine.getSnapshot().unlocked || document.hidden)
         return;
       const canvas = document.querySelector<HTMLCanvasElement>(
         "[data-sky-far-flyers]",

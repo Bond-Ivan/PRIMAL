@@ -31,7 +31,7 @@ export function App() {
   return (
     <ErrorBoundary>
       <PreferencesProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <LocaleRuntime />
           <Routes>
             <Route element={<SiteLayout />}>

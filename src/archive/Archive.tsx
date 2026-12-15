@@ -305,7 +305,7 @@ export function ArchivePage() {
           <br />
           <em>out there.</em>
         </h2>
-        <a href="/#dawn-of-titans">
+        <a href={`${import.meta.env.BASE_URL}#dawn-of-titans`}>
           Return to the expedition <span aria-hidden="true">↗</span>
         </a>
       </section>

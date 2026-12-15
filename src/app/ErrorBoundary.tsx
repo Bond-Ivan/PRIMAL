@@ -29,7 +29,7 @@ export class ErrorBoundary extends Component<
               "The expedition could not be displayed. Please reload the page.",
             )}
           </p>
-          <a href="/" style={{ color: "#c9a96c" }}>
+          <a href={import.meta.env.BASE_URL} style={{ color: "#c9a96c" }}>
             {translate("Return home")}
           </a>
         </main>

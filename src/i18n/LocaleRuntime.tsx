@@ -141,7 +141,7 @@ export function LocaleRuntime() {
         /* private storage */
       }
       localizeTree(root);
-      pageMetadata(window.location.pathname);
+      pageMetadata(pathname);
     };
     const observer = new MutationObserver((records) => {
       for (const record of records) {
@@ -163,7 +163,6 @@ export function LocaleRuntime() {
       i18n.off("languageChanged", refresh);
       observer.disconnect();
     };
-  }, []);
-  useEffect(() => pageMetadata(pathname), [pathname]);
+  }, [pathname]);
   return null;
 }
