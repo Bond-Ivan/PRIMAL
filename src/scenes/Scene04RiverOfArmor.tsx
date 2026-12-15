@@ -23,10 +23,6 @@ import {
   sampleRiverLayer,
   type RiverPhase,
 } from "./river/riverMotion";
-import {
-  createRiverWaterRuntime,
-  type RiverWaterRuntime,
-} from "./river/riverWaterRuntime";
 import styles from "./river/River.module.scss";
 import { CrocodilianEpisode } from "./river/CrocodilianEpisode";
 import { SplitLevelEpisode } from "./river/SplitLevelEpisode";
@@ -198,7 +194,6 @@ export function Scene04RiverOfArmor() {
   );
   const [inView, setInView] = useState(false);
   const pointer = useRef({ targetX: 0, targetY: 0, x: 0, y: 0 });
-  const water = useRef<RiverWaterRuntime | null>(null);
   const natureTime = useRef(0);
 
   const discoveredCount = riverNotes.filter((note) =>
@@ -363,24 +358,6 @@ export function Scene04RiverOfArmor() {
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [ref]);
-
-  useEffect(() => {
-    if (!near || !ready) return;
-    const canvas =
-      ref.current?.querySelector<HTMLCanvasElement>("[data-river-water]");
-    const space = canvas?.parentElement;
-    if (!canvas || !space) return;
-    let cancelled = false;
-    void createRiverWaterRuntime(canvas, space).then((runtime) => {
-      if (cancelled) runtime?.dispose();
-      else water.current = runtime;
-    });
-    return () => {
-      cancelled = true;
-      water.current?.dispose();
-      water.current = null;
-    };
-  }, [ref, near, ready]);
 
   useEffect(() => {
     const section = ref.current;
@@ -569,15 +546,6 @@ export function Scene04RiverOfArmor() {
           `${value.idleY.toFixed(2)}px`,
         );
       }
-      if (running && chapter.handoff < 0.999) {
-        water.current?.draw({
-          time,
-          wind,
-          farReveal: sample.farReveal,
-          nearReveal: sample.nearReveal,
-          quality,
-        });
-      }
       if (running) frame = requestAnimationFrame(render);
     };
     const onScroll = () => {
@@ -702,11 +670,6 @@ export function Scene04RiverOfArmor() {
                         registration="triceratops-near-reflection-mask"
                       />
                     </RiverArtLayer>
-                    <canvas
-                      className={styles.waterCanvas}
-                      data-river-water
-                      aria-hidden="true"
-                    />
                     <DepthLayer id="foregroundRocks">
                       <div
                         className={styles.registeredFrame}

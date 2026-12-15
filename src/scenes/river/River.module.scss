@@ -85,21 +85,6 @@
   z-index: 1;
 }
 
-.waterCanvas {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  pointer-events: none;
-}
-.scene[data-river-running="true"] .waterCanvas[data-water-state="ready"] {
-  // A non-unit alpha avoids WebKit color spikes when compositing this moving WebGL layer.
-  opacity: 0.999;
-}
-
 .atmosphere {
   z-index: 2;
   overflow: hidden;
