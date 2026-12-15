@@ -274,7 +274,6 @@ export function Scene04RiverOfArmor() {
     let cancelled = false;
     void Promise.all(
       [
-        asset("river-base"),
         mask("river-cloudless-plate"),
         mask("sky-clouds"),
         mask("mountain-far"),
@@ -283,6 +282,8 @@ export function Scene04RiverOfArmor() {
         mask("foreground-river-rocks"),
         asset("triceratops-far-wet"),
         asset("triceratops-near-wet"),
+        mask("triceratops-far-reflection-mask"),
+        mask("triceratops-near-reflection-mask"),
         approved("a01"),
         approved("a02"),
         approved("split-fishless"),
@@ -592,7 +593,7 @@ export function Scene04RiverOfArmor() {
       aria-labelledby="river-title"
     >
       <div className={styles.viewport} data-river-viewport>
-        {near && (
+        {near && ready && (
           <div className={styles.world} data-river-world>
             <div
               className={styles.riverGroup}
@@ -603,10 +604,6 @@ export function Scene04RiverOfArmor() {
                 <div className={styles.pointer}>
                   <div className={styles.idle}>
                     <RiverArtLayer id="base">
-                      <RegisteredImage
-                        name="river-base"
-                        registration="river-surface-mask"
-                      />
                       <div
                         className={styles.registeredFrame}
                         aria-hidden="true"
