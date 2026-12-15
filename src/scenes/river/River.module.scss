@@ -123,6 +123,9 @@
 .mountainMid,
 .mountainNear {
   z-index: 3;
+  // Keep the darker trees already painted into the registered base in front
+  // of these lighter mountain cutouts as the planes move independently.
+  mix-blend-mode: darken;
 }
 .foregroundRocks {
   z-index: 21;
