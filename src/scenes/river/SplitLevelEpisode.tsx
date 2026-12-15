@@ -179,6 +179,23 @@ export function SplitLevelEpisode({
       scene.style.setProperty("--split-image-scale", framing.scale.toFixed(4));
       scene.style.setProperty("--deep-image-x", `${deepX.toFixed(2)}px`);
       scene.style.setProperty("--deep-image-y", `${deepY.toFixed(2)}px`);
+      const rockDepth = Math.max(0, Math.min(1, sampled.splitProgress));
+      scene.style.setProperty(
+        "--split-rock-far-x",
+        `${(pointer.current.x * (compact ? 0 : 1.5) + rockDepth * 1.5).toFixed(2)}px`,
+      );
+      scene.style.setProperty(
+        "--split-rock-mid-x",
+        `${(pointer.current.x * (compact ? 0 : 3) + rockDepth * 3).toFixed(2)}px`,
+      );
+      scene.style.setProperty(
+        "--split-rock-near-x",
+        `${(pointer.current.x * (compact ? 0 : 4.5) + rockDepth * 4.5).toFixed(2)}px`,
+      );
+      scene.style.setProperty(
+        "--split-rock-opacity",
+        (1 - deepBlend).toFixed(4),
+      );
       scene.style.setProperty(
         "--fish-surface-y",
         `${deepBlend >= 1 ? 0 : (framing.waterline / Math.max(1, viewport.clientHeight)) * 100}%`,
@@ -303,6 +320,26 @@ export function SplitLevelEpisode({
             reduced={reduced}
             visible={visible}
             quality={quality}
+          />
+        </div>
+        <div className={styles.rockPlanes} aria-hidden="true" data-split-rocks>
+          <img
+            className={`${styles.rockArt} ${styles.rocksFar}`}
+            src={plate("split-fishless")}
+            alt=""
+            draggable="false"
+          />
+          <img
+            className={`${styles.rockArt} ${styles.rocksMid}`}
+            src={plate("split-fishless")}
+            alt=""
+            draggable="false"
+          />
+          <img
+            className={`${styles.rockArt} ${styles.rocksNear}`}
+            src={plate("split-fishless")}
+            alt=""
+            draggable="false"
           />
         </div>
         <div className={styles.fishClip} aria-hidden="true" data-fish-school>

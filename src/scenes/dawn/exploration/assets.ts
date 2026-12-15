@@ -76,25 +76,14 @@ export const noteArtwork: Record<
     "triceratops-near-wet",
     "Artistic Triceratops at the river",
   ),
-  "s04-eyes": riverArtwork(
-    "crocodilian-surface-cutout",
-    "Artistic crocodilian eyes above water",
+  "s04-eyes": archiveCrocArtwork("Close view of the crocodilian eye"),
+  "s04-skull-jaws": archiveCrocArtwork(
+    "Close view of the crocodilian skull and jaws",
   ),
-  "s04-skull-jaws": riverArtwork(
-    "crocodilian-jaws-cutout",
-    "Artistic open crocodilian skull and jaws",
-  ),
-  "s04-teeth": riverArtwork(
-    "crocodilian-jaws-cutout",
-    "Artistic crocodilian teeth",
-  ),
-  "s04-armor": riverArtwork(
-    "crocodilian-surface-cutout",
-    "Artistic crocodilian armored skin",
-  ),
-  "s04-crocodilian-scale": riverArtwork(
-    "crocodilian-jaws-cutout",
-    "Artistic crocodilian head; body length is not measurable here",
+  "s04-teeth": archiveCrocArtwork("Close view of crocodilian teeth"),
+  "s04-armor": archiveCrocArtwork("Close view of crocodilian armored skin"),
+  "s04-crocodilian-scale": archiveCrocArtwork(
+    "Full artistic reconstruction of a crocodilian",
   ),
   "s04-ecosystem": riverArtwork(
     "split-underwater-clean",
@@ -189,6 +178,11 @@ function oceanArtwork(name: string, alt: string) {
 
 function riverArtwork(name: string, alt: string) {
   const src = `/assets-optimized/scene-04/s04-${name}.webp`;
+  return { alt, original: src, full: src, medium: src, thumbnail: src };
+}
+
+function archiveCrocArtwork(alt: string) {
+  const src = "/assets-optimized/archive/archive-crocodilian-wide.webp";
   return { alt, original: src, full: src, medium: src, thumbnail: src };
 }
 

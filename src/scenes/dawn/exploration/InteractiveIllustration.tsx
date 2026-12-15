@@ -18,11 +18,20 @@ export function InteractiveIllustration({
   const artwork = noteArtwork[noteId];
   const depthComposite =
     noteId === "s04-ancient-fish" || noteId === "s04-riverbed";
+  const anatomyDetail = [
+    "s04-horns",
+    "s04-frill",
+    "s04-beak",
+    "s04-eyes",
+    "s04-skull-jaws",
+    "s04-teeth",
+    "s04-armor",
+  ].includes(noteId);
 
   useEffect(() => {
     const frame = frameRef.current;
     const image =
-      noteId === "s04-ecosystem" || depthComposite
+      noteId === "s04-ecosystem" || depthComposite || anatomyDetail
         ? compositeRef.current
         : imageRef.current;
     if (
@@ -92,7 +101,7 @@ export function InteractiveIllustration({
       cancelAnimationFrame(frameId);
       image.style.transform = "";
     };
-  }, [depthComposite, motionDisabled, noteId]);
+  }, [anatomyDetail, depthComposite, motionDisabled, noteId]);
 
   return (
     <figure
@@ -101,7 +110,15 @@ export function InteractiveIllustration({
       data-note-artwork={noteId}
       data-reveal
     >
-      {depthComposite ? (
+      {anatomyDetail ? (
+        <div
+          ref={compositeRef}
+          className={styles.detailArtwork}
+          role="img"
+          aria-label={artwork.alt}
+          style={{ backgroundImage: `url("${artwork.full}")` }}
+        />
+      ) : depthComposite ? (
         <div ref={compositeRef} className={styles.compositeArtwork}>
           <img
             src="/assets-optimized/scene-04/underwater-depth/clean-water-base.png"

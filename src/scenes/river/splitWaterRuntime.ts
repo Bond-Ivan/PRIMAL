@@ -160,11 +160,15 @@ export async function createSplitWaterRuntime(
       if (frame.depth >= 0.795) return -32;
       const sourceX = clamp(Math.round((x - left) / scale), 0, sourceWidth - 1);
       const waveScale = Math.min(1, width / 900);
+      const openWater =
+        clamp((x / width - 0.12) / 0.12, 0, 1) *
+        clamp((0.9 - x / width) / 0.12, 0, 1);
       const wave = frame.motion
-        ? (Math.sin(x * 0.012 + t * 1.3) * 5.4 +
-            Math.sin(x * 0.041 - t * 1.9) * 2.2 +
-            Math.sin(x * 0.006 + t * 0.61) * 1.5) *
-          waveScale
+        ? (Math.sin(x * 0.012 + t * 1.3) * 7.2 +
+            Math.sin(x * 0.041 - t * 1.9) * 3.1 +
+            Math.sin(x * 0.006 + t * 0.61) * 1.8) *
+          waveScale *
+          openWater
         : 0;
       return top + registered.boundary[sourceX] * scale + wave;
     };
@@ -229,6 +233,25 @@ export async function createSplitWaterRuntime(
     context!.globalAlpha = frame.motion ? 0.38 : 0;
     context!.drawImage(surfaceLayer, 0, 0, width, height);
     context!.globalAlpha = 1;
+
+    // Trace the registered waterline with a small moving crest. The shore
+    // fades out of this pass, so rocks and vegetation keep their fixed edges.
+    if (frame.motion) {
+      const crest = new Path2D();
+      crest.moveTo(points[0][0], points[0][1]);
+      for (const [x, y] of points.slice(1)) crest.lineTo(x, y);
+      const shimmer = context!.createLinearGradient(0, 0, width, 0);
+      shimmer.addColorStop(0.12, "rgba(233, 232, 179, 0)");
+      shimmer.addColorStop(0.3, "rgba(233, 232, 179, 0.32)");
+      shimmer.addColorStop(0.62, "rgba(203, 237, 199, 0.27)");
+      shimmer.addColorStop(0.9, "rgba(203, 237, 199, 0)");
+      context!.lineWidth = 8;
+      context!.strokeStyle = "rgba(7, 52, 48, 0.24)";
+      context!.stroke(crest);
+      context!.lineWidth = 2.4;
+      context!.strokeStyle = shimmer;
+      context!.stroke(crest);
+    }
 
     // The prototype already contains the only visible waterline. Effects stay
     // inside the water and never repaint a second underwater photograph.

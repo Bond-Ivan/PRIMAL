@@ -23,19 +23,32 @@ const subjects = {
   },
 } as const;
 
-// Side-profile vector derived from the existing crocodilian reference.
-// One thousand horizontal units map to the 10 m reference length.
+// Side-profile study of the full animal shown in the archive. One thousand
+// horizontal units represent the illustrative 10 m comparison length.
 function CrocodilianSilhouette() {
   return (
     <g
       className={styles.riverCrocodilian}
-      transform={`translate(0 ${ground - 2.25}) scale(0.01)`}
+      transform={`translate(0 ${ground - 2.45}) scale(0.01)`}
       data-river-silhouette="crocodilian"
     >
-      <path d="M0 139 C58 128 136 108 224 89 C293 74 352 65 410 67 C475 50 547 54 618 68 L689 76 C736 72 766 59 816 58 L922 76 Q962 80 991 98 Q1007 113 989 125 L867 133 L985 144 Q1004 154 983 163 Q936 169 849 157 L768 150 Q724 163 690 172 L669 218 Q666 225 649 225 L615 225 L606 177 L552 177 L535 220 Q532 225 512 225 L474 225 L469 179 L408 172 L383 222 Q380 227 359 227 L320 227 L318 171 L279 166 L253 214 Q248 221 230 221 L195 221 L207 164 C142 164 71 151 0 139 Z" />
-      <path d="M693 77 L710 66 L726 78 L742 65 L760 74 L777 60 L798 67 L817 58" />
-      <path d="M863 133 Q922 139 979 144" />
-      <circle cx="820" cy="91" r="5" />
+      <path
+        className={styles.crocBody}
+        d="M3 73 Q16 47 50 43 Q74 39 92 55 L156 65 Q176 54 190 58 Q215 62 232 69 Q277 71 330 64 Q375 51 441 61 Q512 52 579 72 Q634 83 700 103 Q771 115 831 128 Q924 150 1000 168 Q944 173 850 161 Q771 152 695 151 L638 149 Q629 173 615 209 Q603 237 566 238 L531 235 Q518 228 528 215 L549 200 L552 155 Q494 165 447 162 Q440 184 429 216 Q420 242 388 243 L354 240 Q342 233 352 221 L377 199 L376 156 Q345 153 312 143 Q299 166 271 183 Q231 202 174 211 Q120 216 55 206 Q28 201 29 188 Q35 176 77 179 Q144 177 202 155 Q230 141 236 126 Q220 110 192 110 Q158 105 111 99 L46 100 Q17 99 3 91 Z"
+      />
+      <path
+        className={styles.crocJaw}
+        d="M26 179 Q95 170 155 150 Q192 137 231 127 Q232 145 211 161 Q169 188 93 204 Q46 211 24 198 Q14 190 26 179 Z"
+      />
+      <path
+        className={styles.crocDetail}
+        d="M170 68 Q189 79 207 72 M229 82 Q275 93 324 85 M357 84 Q460 76 571 96 M618 105 Q755 139 918 159"
+      />
+      <path
+        className={styles.crocDetail}
+        d="M397 160 Q414 175 416 196 M570 156 Q596 166 609 184 M35 102 L46 113 L54 101 L67 116 L76 103 L91 120 L100 105 L114 124 L123 108 L138 127 L148 110 L163 129"
+      />
+      <circle className={styles.crocEye} cx="181" cy="76" r="5" />
     </g>
   );
 }

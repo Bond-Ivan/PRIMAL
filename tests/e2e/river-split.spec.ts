@@ -71,9 +71,18 @@ async function expectSinglePlate(split: Locator, shot: "between" | "beneath") {
       .locator('[data-depth-layer="base"]')
       .evaluate((image: HTMLImageElement) => image.naturalWidth),
   ).toBeGreaterThan(0);
-  await expect(splitImage).toHaveCSS("opacity", shot === "between" ? "1" : "0");
+  if (shot === "between") {
+    await expect(splitImage).toHaveCSS("opacity", "1");
+    await expect(splitImage).toHaveCSS("display", "block");
+    await expect(split.locator("[data-split-rocks] img")).toHaveCount(3);
+  } else {
+    await expect(splitImage).toHaveCSS("display", "none");
+    await expect(split.locator("[data-split-rocks]")).toHaveCSS(
+      "display",
+      "none",
+    );
+  }
   await expect(deepScene).toHaveCSS("opacity", shot === "beneath" ? "1" : "0");
-  await expect(splitImage).toHaveCSS("display", "block");
   await expect(deepScene).toHaveCSS("display", "block");
 }
 
@@ -362,7 +371,7 @@ test("the single image remains visible when the water effects cannot initialize"
   await expect(split.locator("[data-split-water]")).toHaveCSS("opacity", "0");
 });
 
-test("both descent framings keep one image and live effects", async ({
+test("both descent framings keep their base images and live effects", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

@@ -685,6 +685,45 @@
   animation: artworkUnmask 0.55s ease-out both;
 }
 
+.detailArtwork {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-size: var(--detail-size, 220%) auto;
+  background-position: var(--detail-position, center);
+  animation: artworkUnmask 0.55s ease-out both;
+}
+.noteArtwork[data-note-artwork="s04-horns"] {
+  --detail-size: 210%;
+  --detail-position: 31% 21%;
+}
+.noteArtwork[data-note-artwork="s04-frill"] {
+  --detail-size: 215%;
+  --detail-position: 67% 10%;
+}
+.noteArtwork[data-note-artwork="s04-beak"] {
+  --detail-size: 255%;
+  --detail-position: 34% 84%;
+}
+.noteArtwork[data-note-artwork="s04-eyes"] {
+  --detail-size: 270%;
+  --detail-position: 15% 23%;
+}
+.noteArtwork[data-note-artwork="s04-skull-jaws"] {
+  --detail-size: 195%;
+  --detail-position: 0% 26%;
+}
+.noteArtwork[data-note-artwork="s04-teeth"] {
+  --detail-size: 270%;
+  --detail-position: 0% 32%;
+}
+.noteArtwork[data-note-artwork="s04-armor"] {
+  --detail-size: 260%;
+  --detail-position: 66% 33%;
+}
+
 .compositeArtwork img {
   animation: none;
   transform: none;
@@ -987,13 +1026,14 @@
   margin: 0.5rem 0;
 }
 
-.riverCrocodilian path:first-child {
+.riverCrocodilian .crocBody,
+.riverCrocodilian .crocJaw {
   fill: #d1bb89;
   stroke: #8e784e;
-  stroke-width: 5;
+  stroke-width: 4;
 }
 
-.riverCrocodilian path:not(:first-child) {
+.riverCrocodilian .crocDetail {
   fill: none;
   stroke: #604e36;
   stroke-width: 7;
@@ -1001,7 +1041,7 @@
   stroke-linejoin: round;
 }
 
-.riverCrocodilian circle {
+.riverCrocodilian .crocEye {
   fill: #293c30;
 }
 
