@@ -130,6 +130,49 @@
 .base {
   z-index: 1;
 }
+.skyClouds {
+  z-index: 2;
+  transform: translate3d(calc(-50% + var(--river-cloud-drift-x, 0px)), -50%, 0);
+}
+.mountainFar,
+.mountainMid,
+.mountainNear {
+  z-index: 3;
+}
+.mountainFar {
+  mask-image: linear-gradient(to bottom, #000 0 25%, transparent 29%);
+}
+.mountainMid {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 25%,
+    #000 29% 31%,
+    transparent 35%
+  );
+}
+.mountainNear {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 31%,
+    #000 35%,
+    transparent 39%
+  );
+}
+.mountainOccluder {
+  z-index: 4;
+  mask-image: linear-gradient(to right, transparent 48%, #000 75%);
+}
+.mountainCenterOccluder {
+  z-index: 4;
+  mask-image: radial-gradient(
+    ellipse 19% 23% at 35% 27%,
+    #000 24%,
+    transparent 82%
+  );
+}
+.foregroundRocks {
+  z-index: 21;
+}
 .far {
   z-index: 12;
   opacity: var(--river-far-opacity, 0);

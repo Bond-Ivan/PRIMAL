@@ -113,6 +113,36 @@ function DepthLayer({
   );
 }
 
+function MountainPlane({
+  id,
+}: {
+  id: Extract<
+    RiverMotionLayerId,
+    "mountainFar" | "mountainMid" | "mountainNear"
+  >;
+}) {
+  const image = {
+    mountainFar: "mountain-far",
+    mountainMid: "mountain-mid",
+    mountainNear: "mountain-near",
+  }[id];
+  return (
+    <div className={`${styles.layer} ${styles[id]}`} data-river-layer={id}>
+      <div className={styles.layout}>
+        <div className={styles.scroll} data-river-motion={id}>
+          <div className={styles.pointer}>
+            <div className={styles.idle}>
+              <div className={styles.registeredFrame} aria-hidden="true">
+                <img src={mask(image)} alt="" draggable="false" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function RegisteredImage({
   name,
   registration,
@@ -248,6 +278,12 @@ export function Scene04RiverOfArmor() {
     void Promise.all(
       [
         asset("river-base"),
+        mask("river-cloudless-plate"),
+        mask("sky-clouds"),
+        mask("mountain-far"),
+        mask("mountain-mid"),
+        mask("mountain-near"),
+        mask("foreground-river-rocks"),
         asset("triceratops-far-wet"),
         asset("triceratops-near-wet"),
         approved("a01"),
@@ -478,6 +514,10 @@ export function Scene04RiverOfArmor() {
         "--river-ray-opacity",
         (running ? 0.35 + 0.06 * Math.sin(time * 0.29 + 0.8) : 0.35).toFixed(3),
       );
+      viewport.style.setProperty(
+        "--river-cloud-drift-x",
+        `${(running ? Math.sin(time * 0.09) * 8 : 0).toFixed(2)}px`,
+      );
       const idleX =
         running && !freezeCamera
           ? Math.sin(time * 0.31) * (compact ? 1.5 : 2.8)
@@ -602,7 +642,46 @@ export function Scene04RiverOfArmor() {
                         name="river-base"
                         registration="river-surface-mask"
                       />
+                      <div
+                        className={styles.registeredFrame}
+                        aria-hidden="true"
+                      >
+                        <img
+                          src={mask("river-cloudless-plate")}
+                          alt=""
+                          draggable="false"
+                        />
+                      </div>
                     </RiverArtLayer>
+                    <div
+                      className={`${styles.registeredFrame} ${styles.skyClouds}`}
+                      aria-hidden="true"
+                    >
+                      <img src={mask("sky-clouds")} alt="" draggable="false" />
+                    </div>
+                    <MountainPlane id="mountainFar" />
+                    <MountainPlane id="mountainMid" />
+                    <MountainPlane id="mountainNear" />
+                    <div
+                      className={`${styles.registeredFrame} ${styles.mountainOccluder}`}
+                      aria-hidden="true"
+                    >
+                      <img
+                        src={mask("river-cloudless-plate")}
+                        alt=""
+                        draggable="false"
+                      />
+                    </div>
+                    <div
+                      className={`${styles.registeredFrame} ${styles.mountainCenterOccluder}`}
+                      aria-hidden="true"
+                    >
+                      <img
+                        src={mask("river-cloudless-plate")}
+                        alt=""
+                        draggable="false"
+                      />
+                    </div>
                     <div
                       className={`${styles.registeredFrame} ${styles.atmosphere}`}
                       aria-hidden="true"
@@ -631,6 +710,18 @@ export function Scene04RiverOfArmor() {
                       data-river-water
                       aria-hidden="true"
                     />
+                    <DepthLayer id="foregroundRocks">
+                      <div
+                        className={styles.registeredFrame}
+                        aria-hidden="true"
+                      >
+                        <img
+                          src={mask("foreground-river-rocks")}
+                          alt=""
+                          draggable="false"
+                        />
+                      </div>
+                    </DepthLayer>
                   </div>
                 </div>
               </div>

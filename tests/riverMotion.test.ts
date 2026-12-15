@@ -21,7 +21,7 @@ describe("Chapter 04 river approach", () => {
     expect(sampleRiver(0.56).nearReveal).toBe(1);
   });
 
-  it("keeps connected terrain on the river camera and limits free canopy depth", () => {
+  it("keeps the river stable while mountain planes and canopy move independently", () => {
     const input = {
       pointerX: 1,
       pointerY: 0.5,
@@ -37,6 +37,14 @@ describe("Chapter 04 river approach", () => {
     expect(world.scrollY).toBe(0);
     expect(world.pointerX).toBe(-11);
     expect(world.pointerY).toBe(-3.5);
+    expect(world.idleX).toBe(0);
+    const mountainFar = sampleRiverLayer("mountainFar", 0.56, input);
+    const mountainMid = sampleRiverLayer("mountainMid", 0.56, input);
+    const mountainNear = sampleRiverLayer("mountainNear", 0.56, input);
+    expect(mountainFar.scrollY).toBeLessThan(mountainMid.scrollY);
+    expect(mountainMid.scrollY).toBeLessThan(mountainNear.scrollY);
+    expect(mountainFar.pointerX).toBeGreaterThan(mountainMid.pointerX);
+    expect(mountainMid.pointerX).toBeGreaterThan(mountainNear.pointerX);
     expect(Math.abs(canopy.pointerX - world.pointerX)).toBeLessThanOrEqual(5);
     expect(Math.abs(canopy.pointerY - world.pointerY)).toBeLessThanOrEqual(1);
     expect(Math.abs(canopy.scrollX)).toBeLessThanOrEqual(3);
@@ -47,11 +55,11 @@ describe("Chapter 04 river approach", () => {
     });
     expect(Object.values(still).every((value) => value === 0)).toBe(true);
     expect(
-      sampleRiverLayer("world", 0.56, {
+      sampleRiverLayer("foregroundRocks", 0.56, {
         ...input,
         quality: "light",
       }).idleX,
-    ).toBe(0.45);
+    ).toBeCloseTo(0.6075);
     expect(sampleRiver(0.56).phase).toBe(2);
   });
 });

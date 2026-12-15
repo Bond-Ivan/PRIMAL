@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { speciesRegistry } from "../archive/species";
 import { scenes } from "../config/scenes";
+import { RiverLandscape } from "../scenes/river/RiverLandscape";
 import {
   fieldNotes,
   forestNotes,
@@ -26,7 +27,7 @@ const chapters = [
     detail: "The open Cretaceous sky",
   },
   {
-    image: "/assets-optimized/scene-04/s04-river-base.webp",
+    image: "/assets-optimized/scene-04/s04-river-cloudless-plate.png",
     detail: "At the water's edge",
   },
   {
@@ -303,7 +304,11 @@ export function AboutExperience() {
               key={scene.id}
               aria-label={`Explore chapter ${scene.id}: ${scene.title}`}
             >
-              <img src={chapters[index].image} alt="" loading="lazy" />
+              {scene.id === 4 ? (
+                <RiverLandscape />
+              ) : (
+                <img src={chapters[index].image} alt="" loading="lazy" />
+              )}
               <span className={styles.worldGradient} />
               <span className={styles.worldNumber}>
                 {String(scene.id).padStart(2, "0")}

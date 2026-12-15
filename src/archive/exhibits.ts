@@ -102,7 +102,8 @@ export const exhibitArt: Record<SpeciesEntry["id"], ExhibitArt> = {
     glow: "#767a58",
     shadow: "#18221a",
     composition: "river",
-    environmentImage: "/assets-optimized/scene-04/s04-river-base.webp",
+    environmentImage:
+      "/assets-optimized/scene-04/s04-river-cloudless-plate.png",
     environmentLabel: "At the water's edge",
     heroLine: "Three horns beside the river.",
     anatomyWidth: 1672,

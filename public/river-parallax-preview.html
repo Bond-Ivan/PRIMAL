@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PRIMAL — проверка параллакса гор и облаков</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: #0c1d18;
+      }
+      body {
+        margin: 0;
+        color: #f7f1df;
+        font-family: Arial, sans-serif;
+      }
+      .track {
+        height: 280svh;
+      }
+      .stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: hidden;
+        isolation: isolate;
+        background: #263b36;
+      }
+      .world {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 56%;
+      }
+      .layer,
+      .move,
+      .frame {
+        position: absolute;
+        pointer-events: none;
+      }
+      .layer,
+      .move {
+        inset: 0;
+      }
+      .frame {
+        left: 50%;
+        top: 50%;
+        width: max(100%, 177.68svh);
+        aspect-ratio: 1672 / 941;
+        transform: translate(-50%, -50%);
+      }
+      .frame img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .original {
+        z-index: 0;
+      }
+      .clean {
+        z-index: 1;
+      }
+      .clouds {
+        z-index: 2;
+      }
+      .far,
+      .mid,
+      .near {
+        z-index: 3;
+      }
+      .far {
+        mask-image: linear-gradient(to bottom, #000 0 25%, transparent 29%);
+      }
+      .mid {
+        mask-image: linear-gradient(
+          to bottom,
+          transparent 25%,
+          #000 29% 31%,
+          transparent 35%
+        );
+      }
+      .near {
+        mask-image: linear-gradient(
+          to bottom,
+          transparent 31%,
+          #000 35%,
+          transparent 39%
+        );
+      }
+      .right-cover,
+      .center-cover {
+        z-index: 4;
+      }
+      .right-cover {
+        mask-image: linear-gradient(to right, transparent 48%, #000 75%);
+      }
+      .center-cover {
+        mask-image: radial-gradient(
+          ellipse 19% 23% at 35% 27%,
+          #000 24%,
+          transparent 82%
+        );
+      }
+      .rocks {
+        z-index: 6;
+      }
+      .track[data-original="true"] .clean,
+      .track[data-original="true"] .clouds,
+      .track[data-original="true"] .far,
+      .track[data-original="true"] .mid,
+      .track[data-original="true"] .near,
+      .track[data-original="true"] .right-cover,
+      .track[data-original="true"] .center-cover,
+      .track[data-original="true"] .rocks {
+        display: none;
+      }
+      .copy {
+        position: absolute;
+        z-index: 10;
+        left: clamp(30px, 5.5vw, 100px);
+        top: 17svh;
+        width: min(50vw, 650px);
+        text-shadow: 0 2px 20px #142119a6;
+        pointer-events: none;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.24em;
+        color: #e9ca85;
+        font-weight: 700;
+      }
+      h1 {
+        margin: 20px 0 24px;
+        font:
+          400 clamp(54px, 7vw, 110px)/0.95 Georgia,
+          serif;
+        letter-spacing: -0.055em;
+      }
+      .copy p:last-child {
+        max-width: 550px;
+        font-size: clamp(16px, 1.5vw, 24px);
+        line-height: 1.5;
+      }
+      .toolbar {
+        position: fixed;
+        z-index: 20;
+        right: 18px;
+        top: 18px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px;
+        border: 1px solid #d6bd8877;
+        border-radius: 10px;
+        background: #0b211be8;
+        box-shadow: 0 10px 30px #0007;
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid #d6bd8877;
+        border-radius: 7px;
+        padding: 10px 14px;
+        background: #173429;
+        color: #f7f1df;
+        font: inherit;
+      }
+      button[aria-pressed="true"] {
+        background: #bb9558;
+        color: #10251c;
+      }
+      .hint {
+        position: fixed;
+        z-index: 10;
+        right: 20px;
+        bottom: 18px;
+        padding: 8px 12px;
+        background: #0b211bbd;
+        border-radius: 6px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+      }
+      @media (max-width: 700px) {
+        .copy {
+          left: 7vw;
+          top: 20svh;
+          width: 85vw;
+        }
+        h1 {
+          font-size: 13vw;
+        }
+        .toolbar {
+          left: 12px;
+          right: 12px;
+          justify-content: center;
+        }
+        .hint {
+          left: 12px;
+          right: 12px;
+          text-align: center;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hint {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="track" id="track">
+      <div class="stage" id="stage">
+        <div class="world" id="world">
+          <div class="layer original">
+            <div class="frame">
+              <img
+                src="./assets-optimized/scene-04/s04-river-base.webp"
+                alt=""
+              />
+            </div>
+          </div>
+          <div class="layer clean">
+            <div class="frame">
+              <img
+                src="./assets-optimized/scene-04/s04-river-cloudless-plate.png"
+                alt=""
+              />
+            </div>
+          </div>
+          <div class="layer clouds">
+            <div class="move" id="clouds">
+              <div class="frame">
+                <img
+                  src="./assets-optimized/scene-04/s04-sky-clouds.png"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+          <div class="layer far">
+            <div class="move" id="far">
+              <div class="frame">
+                <img
+                  src="./assets-optimized/scene-04/s04-mountain-far.png"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+          <div class="layer mid">
+            <div class="move" id="mid">
+              <div class="frame">
+                <img
+                  src="./assets-optimized/scene-04/s04-mountain-mid.png"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+          <div class="layer near">
+            <div class="move" id="near">
+              <div class="frame">
+                <img
+                  src="./assets-optimized/scene-04/s04-mountain-near.png"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+          <div class="layer right-cover">
+            <div class="frame">
+              <img
+                src="./assets-optimized/scene-04/s04-river-cloudless-plate.png"
+                alt=""
+              />
+            </div>
+          </div>
+          <div class="layer center-cover">
+            <div class="frame">
+              <img
+                src="./assets-optimized/scene-04/s04-river-cloudless-plate.png"
+                alt=""
+              />
+            </div>
+          </div>
+          <div class="layer rocks">
+            <div class="move" id="rocks">
+              <div class="frame">
+                <img
+                  src="./assets-optimized/scene-04/s04-foreground-river-rocks.png"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="copy">
+          <div class="eyebrow">МЕЛОВОЙ ПЕРИОД / ГЛАВА 04</div>
+          <h1>Река в броне</h1>
+          <p>
+            Там, где собирались древние гиганты, под речной поверхностью
+            скрывался другой мир.
+          </p>
+        </div>
+      </div>
+    </main>
+    <div class="toolbar" role="group" aria-label="Сравнить композиции">
+      <button id="proposal" aria-pressed="true">Три плана</button>
+      <button id="source" aria-pressed="false">Исходный кадр</button>
+    </div>
+    <div class="hint">
+      Прокрутите страницу и подвигайте курсор, чтобы проверить глубину
+    </div>
+    <script>
+      const track = document.getElementById("track");
+      const stage = document.getElementById("stage");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const layers = [
+        ["far", 0, 2, -9, -6],
+        ["mid", 1, 5, -7, -5],
+        ["near", 2, 8, -5, -4],
+        ["rocks", -14, -64, 13, 9],
+      ];
+      let targetX = 0,
+        targetY = 0,
+        pointerX = 0,
+        pointerY = 0,
+        last = 0,
+        cloudTime = 0;
+      stage.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || reduced.matches) return;
+        const box = stage.getBoundingClientRect();
+        targetX = ((event.clientX - box.left) / box.width) * 2 - 1;
+        targetY = ((event.clientY - box.top) / box.height) * 2 - 1;
+      });
+      stage.addEventListener("pointerleave", () => {
+        targetX = 0;
+        targetY = 0;
+      });
+      function animate(now) {
+        const elapsed = last ? Math.min(50, now - last) : 16;
+        last = now;
+        const ease = 1 - Math.exp(-elapsed / 180);
+        pointerX += (targetX - pointerX) * ease;
+        pointerY += (targetY - pointerY) * ease;
+        const progress = Math.max(
+          0,
+          Math.min(
+            1,
+            -track.getBoundingClientRect().top /
+              (track.offsetHeight - innerHeight),
+          ),
+        );
+        const active = !reduced.matches && track.dataset.original !== "true";
+        if (active) cloudTime += elapsed / 1000;
+        document.getElementById("clouds").style.transform =
+          `translate3d(${active ? Math.sin(cloudTime * 0.09) * 8 : 0}px, 0, 0)`;
+        const x = active ? pointerX : 0;
+        const y = active ? pointerY : 0;
+        document.getElementById("world").style.transform =
+          `translate3d(${-11 * x}px, ${-7 * y - (active ? 20 * progress : 0)}px, 0) scale(${1.085 + (active ? 0.025 * progress : 0)})`;
+        for (const [
+          id,
+          scrollX,
+          scrollY,
+          pointerScaleX,
+          pointerScaleY,
+        ] of layers) {
+          document.getElementById(id).style.transform =
+            `translate3d(${active ? scrollX * progress - pointerScaleX * x : 0}px, ${active ? scrollY * progress - pointerScaleY * y : 0}px, 0)`;
+        }
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+      const proposal = document.getElementById("proposal");
+      const source = document.getElementById("source");
+      function showOriginal(value) {
+        track.dataset.original = String(value);
+        proposal.setAttribute("aria-pressed", String(!value));
+        source.setAttribute("aria-pressed", String(value));
+      }
+      proposal.addEventListener("click", () => showOriginal(false));
+      source.addEventListener("click", () => showOriginal(true));
+    </script>
+  </body>
+</html>

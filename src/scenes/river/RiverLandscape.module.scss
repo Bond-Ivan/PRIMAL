@@ -1,0 +1,87 @@
+.landscape {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  pointer-events: none;
+}
+
+.frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 177.68cqh);
+  aspect-ratio: 1672 / 941;
+  transform: translate(-50%, -50%);
+}
+
+.frame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.plate {
+  z-index: 1;
+}
+.clouds {
+  z-index: 2;
+  animation: cloudDrift 70s ease-in-out infinite alternate;
+}
+.far,
+.mid,
+.near {
+  z-index: 3;
+}
+.far {
+  mask-image: linear-gradient(to bottom, #000 0 25%, transparent 29%);
+}
+.mid {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 25%,
+    #000 29% 31%,
+    transparent 35%
+  );
+}
+.near {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 31%,
+    #000 35%,
+    transparent 39%
+  );
+}
+.rightCover,
+.centerCover {
+  z-index: 4;
+}
+.rightCover {
+  mask-image: linear-gradient(to right, transparent 48%, #000 75%);
+}
+.centerCover {
+  mask-image: radial-gradient(
+    ellipse 19% 23% at 35% 27%,
+    #000 24%,
+    transparent 82%
+  );
+}
+.rocks {
+  z-index: 5;
+}
+
+@keyframes cloudDrift {
+  to {
+    transform: translateX(0.5%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clouds {
+    animation: none;
+  }
+}

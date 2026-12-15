@@ -25,6 +25,7 @@ import { useDiscoveryProgress } from "../scenes/dawn/exploration/progress";
 import { exhibitArt } from "./exhibits";
 import { SpeciesScale } from "./SpeciesScale";
 import { speciesRegistry, type SpeciesEntry } from "./species";
+import { RiverLandscape } from "../scenes/river/RiverLandscape";
 import styles from "./Species.module.scss";
 
 const allNotes = [
@@ -287,7 +288,11 @@ export function SpeciesDetails({ entry }: { entry: SpeciesEntry }) {
         aria-labelledby="species-title"
       >
         <div className={styles.heroEnvironment} aria-hidden="true">
-          <img src={art.environmentImage} alt="" fetchPriority="high" />
+          {entry.id === "triceratops" ? (
+            <RiverLandscape />
+          ) : (
+            <img src={art.environmentImage} alt="" fetchPriority="high" />
+          )}
         </div>
         <div className={styles.heroCreature} aria-hidden="true">
           <img src={entry.primaryImage} alt="" fetchPriority="high" />
@@ -505,12 +510,18 @@ export function SpeciesDetails({ entry }: { entry: SpeciesEntry }) {
 
       <section className={styles.habitat} aria-labelledby="habitat-title">
         <div className={styles.habitatImage}>
-          <img
-            src={art.environmentImage}
-            alt={`Artistic reconstruction: ${art.environmentLabel}`}
-            loading="lazy"
-            decoding="async"
-          />
+          {entry.id === "triceratops" ? (
+            <RiverLandscape
+              label={`Artistic reconstruction: ${art.environmentLabel}`}
+            />
+          ) : (
+            <img
+              src={art.environmentImage}
+              alt={`Artistic reconstruction: ${art.environmentLabel}`}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
         </div>
         <div className={styles.habitatCopy}>
           <p className={styles.kicker}>04 / Ancient habitat</p>

@@ -41,13 +41,17 @@
   opacity: 0.73;
   overflow: hidden;
 }
-.heroEnvironment img {
+.heroEnvironment > img,
+.heroEnvironment > [data-river-landscape] {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scale(1.08)
     translate(calc(var(--pointer-x) * -7px), calc(var(--pointer-y) * -5px));
   transition: transform 0.25s ease-out;
+}
+.heroEnvironment > [data-river-landscape] {
+  position: absolute;
 }
 .heroCreature {
   position: absolute;
@@ -987,7 +991,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .heroEnvironment img {
+  .heroEnvironment > img,
+  .heroEnvironment > [data-river-landscape] {
     transform: none;
     transition: none;
   }

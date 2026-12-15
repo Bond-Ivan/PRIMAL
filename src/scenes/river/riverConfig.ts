@@ -1,9 +1,41 @@
 export const RIVER_ASSET_ROOT = "/assets-optimized/scene-04";
 
-// Connected banks, rocks and the wet animals stay on the registered world plate.
-// Only the free upper leaves have an additional, very small depth response.
+// Separate registered mountain cutouts move at different depths.
+// Negative pointer values counter the world camera.
 export const riverLayers = [
-  { id: "world", pointerX: 11, pointerY: 7, scrollX: 0, scrollY: 0, idle: 1 },
+  { id: "world", pointerX: 11, pointerY: 7, scrollX: 0, scrollY: 0, idle: 0 },
+  {
+    id: "mountainFar",
+    pointerX: -9,
+    pointerY: -6,
+    scrollX: 0,
+    scrollY: 2,
+    idle: 0,
+  },
+  {
+    id: "mountainMid",
+    pointerX: -7,
+    pointerY: -5,
+    scrollX: 1,
+    scrollY: 5,
+    idle: 0,
+  },
+  {
+    id: "mountainNear",
+    pointerX: -5,
+    pointerY: -4,
+    scrollX: 2,
+    scrollY: 8,
+    idle: 0,
+  },
+  {
+    id: "foregroundRocks",
+    pointerX: 13,
+    pointerY: 9,
+    scrollX: -14,
+    scrollY: -64,
+    idle: 1.35,
+  },
   {
     id: "canopy",
     pointerX: 16,

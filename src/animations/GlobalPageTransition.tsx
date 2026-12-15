@@ -22,7 +22,7 @@ const chapterImages: Record<string, string> = {
   "the-ancient-forest":
     "/assets-optimized/scene-02/s02-forest-entrance-base-960.webp",
   "masters-of-the-sky": "/assets-optimized/scene-03/s03-sky-base.webp",
-  "river-of-armor": "/assets-optimized/scene-04/s04-river-base.webp",
+  "river-of-armor": "/assets-optimized/scene-04/s04-river-cloudless-plate.png",
   "into-the-depths": "/assets-optimized/scene-05/s05-ocean-base.webp",
   "the-king-of-the-cretaceous":
     "/assets-optimized/scene-06/s06-volcanic-base.webp",
