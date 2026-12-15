@@ -1,5 +1,6 @@
 import {
   copyFile,
+  mkdir,
   readFile,
   readdir,
   unlink,
@@ -43,6 +44,20 @@ async function prepare(directory) {
 
 await prepare("dist");
 await copyFile("dist/index.html", "dist/404.html");
+const speciesSource = await readFile("src/archive/species.ts", "utf8");
+const speciesSlugs = [
+  ...speciesSource.matchAll(/^\s*slug: "([a-z0-9-]+)",/gm),
+].map((match) => match[1]);
+if (!speciesSlugs.length) throw new Error("No archive routes found for Pages");
+for (const route of [
+  "archive",
+  "about",
+  ...speciesSlugs.map((slug) => `archive/${slug}`),
+]) {
+  const directory = join("dist", route);
+  await mkdir(directory, { recursive: true });
+  await copyFile("dist/index.html", join(directory, "index.html"));
+}
 await writeFile("dist/.nojekyll", "");
 console.log(
   `Prepared Pages site at ${base}: ${changed} public asset references updated.`,
