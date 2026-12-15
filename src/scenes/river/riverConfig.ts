@@ -29,12 +29,13 @@ export const riverLayers = [
     idle: 0,
   },
   {
+    // Keep the cutout registered to the river plate; vertical depth opens a gap at the viewport edge.
     id: "foregroundRocks",
-    pointerX: 13,
-    pointerY: 9,
-    scrollX: -14,
-    scrollY: -64,
-    idle: 1.35,
+    pointerX: 0,
+    pointerY: 0,
+    scrollX: 0,
+    scrollY: 0,
+    idle: 0,
   },
   {
     id: "canopy",

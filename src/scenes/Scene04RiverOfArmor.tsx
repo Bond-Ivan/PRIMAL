@@ -183,10 +183,12 @@ export function Scene04RiverOfArmor() {
     "triceratops" | "crocodilian"
   >("triceratops");
   const [museumAvailable, setMuseumAvailable] = useState(false);
+  const museumAvailableRef = useRef(museumAvailable);
   const focusRef = useRef<HTMLElement | null>(null);
   const scrollRef = useRef(0);
   const [phase, setPhase] = useState<RiverPhase>(1);
   const [activeCopy, setActiveCopy] = useState<ChapterCopy>("river");
+  const activeCopyRef = useRef(activeCopy);
   const [crocodilianMounted, setCrocodilianMounted] = useState(false);
   const crocodilianMountedRef = useRef(false);
   const [ready, setReady] = useState(false);
@@ -410,8 +412,14 @@ export function Scene04RiverOfArmor() {
         (progress >= 0.615 && progress < 0.66) ||
         (progress >= 0.715 && progress < 0.815) ||
         (progress >= 0.93 && progress < 0.99);
-      if (available !== museumAvailable) setMuseumAvailable(available);
-      if (chapter.copy !== activeCopy) setActiveCopy(chapter.copy);
+      if (available !== museumAvailableRef.current) {
+        museumAvailableRef.current = available;
+        setMuseumAvailable(available);
+      }
+      if (chapter.copy !== activeCopyRef.current) {
+        activeCopyRef.current = chapter.copy;
+        setActiveCopy(chapter.copy);
+      }
       if (chapter.legacyProgress > 0.3 && !crocodilianMountedRef.current) {
         crocodilianMountedRef.current = true;
         setCrocodilianMounted(true);
@@ -598,18 +606,7 @@ export function Scene04RiverOfArmor() {
       viewport.removeEventListener("pointermove", onPointerMove);
       viewport.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, [
-    ref,
-    near,
-    ready,
-    inView,
-    visible,
-    motionEnabled,
-    reduced,
-    quality,
-    activeCopy,
-    museumAvailable,
-  ]);
+  }, [ref, near, ready, inView, visible, motionEnabled, reduced, quality]);
 
   return (
     <section
