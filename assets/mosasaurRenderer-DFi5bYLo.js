@@ -1,4 +1,4 @@
-import{c as N,m as n}from"./ExpeditionPage-CQwkmfnm.js";import"./react-vendor-3vOOlg7P.js";import"./index-D9ZA7QAC.js";import"./motion-vendor-Jiz4vAvE.js";import"./KingScaleComparison-BgRSZ_5I.js";import"./progress-DMya1Gqq.js";const L="/PRIMAL/assets-optimized/scene-05",y=`
+import{c as N,m as n}from"./ExpeditionPage-7JlBUgpa.js";import"./react-vendor-3vOOlg7P.js";import"./index-DxWHV5MW.js";import"./motion-vendor-Jiz4vAvE.js";import"./KingScaleComparison-BgRSZ_5I.js";import"./progress-BLwYa4r_.js";const L="/PRIMAL/assets-optimized/scene-05",y=`
 attribute vec2 a_position;
 attribute vec2 a_uv;
 uniform vec2 u_resolution;
