@@ -133,12 +133,12 @@ export function CrocodilianEpisode({
     const pointerTarget =
       chapterRef.current?.querySelector<HTMLElement>("[data-river-viewport]") ??
       viewport;
-    const layers = riverLayers.map((layer) => ({
-      ...layer,
-      node: section.querySelector<HTMLElement>(
+    const layers = riverLayers.flatMap((layer) => {
+      const node = section.querySelector<HTMLElement>(
         `[data-croc-motion="${layer.id}"]`,
-      )!,
-    }));
+      );
+      return node ? [{ ...layer, node }] : [];
+    });
     const running = ready && inView && visible && motionEnabled && !reduced;
     let frame = 0;
     let last = 0;
