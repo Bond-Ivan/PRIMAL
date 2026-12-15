@@ -14,7 +14,13 @@
     transparent calc(var(--split-reveal-top, 105%) - 2%),
     #000 calc(var(--split-reveal-top, 105%) + 2%)
   );
-  background: #092e31;
+  background: #092e31
+    url("/assets-optimized/scene-04/underwater-depth/clean-water-base.png")
+    center / cover no-repeat;
+}
+.scene[data-split-fully-revealed="true"] {
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 .world,
@@ -44,6 +50,12 @@
 
 .deepScene {
   opacity: 0;
+}
+.scene[data-split-shot="beneath"] .splitImage {
+  display: none;
+}
+.scene[data-split-shot="beneath"] .deepScene {
+  opacity: 1;
 }
 
 .depthFallback {

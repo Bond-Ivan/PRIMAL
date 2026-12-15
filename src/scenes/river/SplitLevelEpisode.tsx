@@ -191,13 +191,14 @@ export function SplitLevelEpisode({
         ).toFixed(3),
       );
       scene.dataset.splitMotion = String(running && !freezeCamera);
-      split.style.opacity = (1 - deepBlend).toFixed(4);
-      deep.style.opacity = deepBlend.toFixed(4);
+      split.style.opacity = deepBlend >= 1 ? "" : (1 - deepBlend).toFixed(4);
+      deep.style.opacity = deepBlend >= 1 ? "" : deepBlend.toFixed(4);
       scene.style.setProperty(
         "--split-reveal-top",
         `${(105 - sampled.splitHandoff * 110).toFixed(2)}%`,
       );
       scene.dataset.splitShot = deepBlend >= 1 ? "beneath" : "between";
+      scene.dataset.splitFullyRevealed = String(sampled.splitHandoff >= 1);
       scene.dataset.splitBlend = deepBlend.toFixed(4);
       scene.dataset.splitProgress = (sampled.splitProgress * 100).toFixed(1);
       scene.dataset.splitWaterlineTarget =

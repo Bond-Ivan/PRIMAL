@@ -191,6 +191,10 @@ export function Scene04RiverOfArmor() {
   const activeCopyRef = useRef(activeCopy);
   const [crocodilianMounted, setCrocodilianMounted] = useState(false);
   const crocodilianMountedRef = useRef(false);
+  const [riverVisualActive, setRiverVisualActive] = useState(true);
+  const riverVisualActiveRef = useRef(true);
+  const [crocodilianVisualActive, setCrocodilianVisualActive] = useState(true);
+  const crocodilianVisualActiveRef = useRef(true);
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(!document.hidden);
   const [reduced, setReduced] = useState(
@@ -262,7 +266,8 @@ export function Scene04RiverOfArmor() {
   };
   useEffect(() => () => setScrollPaused(false), [setScrollPaused]);
   useEffect(() => {
-    if (!near || !ready || !motionEnabled || reduced) return;
+    if (!near || !ready || !riverVisualActive || !motionEnabled || reduced)
+      return;
     const canvas = ref.current?.querySelector<HTMLCanvasElement>(
       "[data-river-main-water]",
     );
@@ -278,7 +283,7 @@ export function Scene04RiverOfArmor() {
       water.current?.dispose();
       water.current = null;
     };
-  }, [ref, near, ready, motionEnabled, reduced]);
+  }, [ref, near, ready, riverVisualActive, motionEnabled, reduced]);
 
   useEffect(() => {
     if (near && activeCopy !== "river") exploreChapter(4);
@@ -410,6 +415,16 @@ export function Scene04RiverOfArmor() {
       if (running) natureTime.current += elapsed;
       const time = natureTime.current;
       const chapter = sampleRiverChapter(chapterScrollProgress(section));
+      const riverVisible = chapter.handoff < 1;
+      if (riverVisible !== riverVisualActiveRef.current) {
+        riverVisualActiveRef.current = riverVisible;
+        setRiverVisualActive(riverVisible);
+      }
+      const crocodilianVisible = chapter.splitHandoff < 1;
+      if (crocodilianVisible !== crocodilianVisualActiveRef.current) {
+        crocodilianVisualActiveRef.current = crocodilianVisible;
+        setCrocodilianVisualActive(crocodilianVisible);
+      }
       const progress = chapter.progress;
       const sample = sampleRiver(chapter.riverProgress);
       const available =
@@ -604,7 +619,17 @@ export function Scene04RiverOfArmor() {
       viewport.removeEventListener("pointermove", onPointerMove);
       viewport.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, [ref, near, ready, inView, visible, motionEnabled, reduced, quality]);
+  }, [
+    ref,
+    near,
+    ready,
+    riverVisualActive,
+    inView,
+    visible,
+    motionEnabled,
+    reduced,
+    quality,
+  ]);
 
   return (
     <section
@@ -622,7 +647,7 @@ export function Scene04RiverOfArmor() {
       aria-labelledby="river-title"
     >
       <div className={styles.viewport} data-river-viewport>
-        {near && ready && (
+        {near && ready && riverVisualActive && (
           <div className={styles.world} data-river-world>
             <div
               className={styles.riverGroup}
@@ -717,7 +742,7 @@ export function Scene04RiverOfArmor() {
         <CrocodilianEpisode
           chapterRef={ref}
           chapterTimeRef={natureTime}
-          near={near && crocodilianMounted}
+          near={near && crocodilianMounted && crocodilianVisualActive}
         />
         <SplitLevelEpisode
           chapterRef={ref}

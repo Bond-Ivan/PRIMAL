@@ -24,7 +24,6 @@
   height: 103.2%;
   object-fit: fill;
   max-width: none;
-  will-change: transform;
 }
 
 .base {
@@ -36,7 +35,6 @@
   -webkit-mask-image: linear-gradient(to bottom, #000 0 21%, transparent 45%);
   mask-image: linear-gradient(to bottom, #000 0 21%, transparent 45%);
   animation: surfaceFlow 6.8s ease-in-out infinite;
-  will-change: translate;
 }
 
 @keyframes surfaceFlow {
@@ -129,7 +127,6 @@
   position: absolute;
   height: auto;
   max-width: none;
-  will-change: transform;
 }
 .left {
   z-index: 9;
