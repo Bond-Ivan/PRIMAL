@@ -12,6 +12,13 @@ export const oceanAnchors = [
   { id: "s05-breathing", source: [875, 210] },
 ] as const;
 
+const mobileOffsets: Partial<Record<NoteId, [number, number]>> = {
+  "s05-jaws": [-60, -50],
+  "s05-teeth": [-80, 40],
+  "s05-flippers": [24, 70],
+  "s05-breathing": [50, -52],
+};
+
 export function oceanMuseumState(
   progress: number,
   sectionBottom: number,
@@ -116,17 +123,33 @@ export function updateOceanHotspots(
       x < bounds.width - 29 &&
       y > (mobile ? 270 : 120) &&
       y < bounds.height - (mobile ? 104 : 122);
-    const avoidDenseMobile = mobile && id === "s05-teeth";
     const blocked =
       id !== "s05-ocean" &&
       rocks.some((rock) => isOpaqueAt(rock, screenX, screenY));
-    const visible = safe && !avoidDenseMobile && !blocked;
+    const visible = safe && !blocked;
+    const offset =
+      mobile && mode === "leviathan" ? mobileOffsets[id] : undefined;
+    const buttonX = offset
+      ? Math.max(27, Math.min(bounds.width - 27, x + offset[0]))
+      : x;
+    const buttonY = offset
+      ? Math.max(275, Math.min(bounds.height - 109, y + offset[1]))
+      : y;
     button.hidden = !visible;
     button.disabled = !visible;
     button.tabIndex = visible ? 0 : -1;
     button.dataset.anchorX = x.toFixed(2);
     button.dataset.anchorY = y.toFixed(2);
-    button.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) translate(-50%,-50%)`;
+    button.dataset.oceanOffset = String(Boolean(offset));
+    button.style.setProperty(
+      "--ocean-leader-length",
+      `${Math.hypot(x - buttonX, y - buttonY).toFixed(2)}px`,
+    );
+    button.style.setProperty(
+      "--ocean-leader-angle",
+      `${Math.atan2(y - buttonY, x - buttonX)}rad`,
+    );
+    button.style.transform = `translate3d(${buttonX.toFixed(2)}px,${buttonY.toFixed(2)}px,0) translate(-50%,-50%)`;
   }
 }
 

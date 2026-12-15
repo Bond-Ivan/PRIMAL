@@ -20,6 +20,13 @@ export const skyAnchors: readonly SkyAnchor[] = [
   { id: "s03-diet", kind: "body", point: { x: 1531, y: 785 } },
 ];
 
+const compactOffsets: Record<string, [number, number]> = {
+  "s03-cranial-crest": [-58, -48],
+  "s03-wing-anatomy": [52, -44],
+  "s03-flight": [-50, 48],
+  "s03-diet": [55, 50],
+};
+
 /** The same two triangles and live vertices used by the WebGL wing renderer. */
 export function wingMeshPoint(source: Landmark, deflection: number): Landmark {
   const mapping = wings.right;
@@ -103,34 +110,44 @@ export function updateSkyHotspots(section: HTMLElement, progress: number) {
         ) > worldZ,
     ),
   );
-  layer.dataset.visible = String(active);
+  const projected = new Map<NoteId, { rect: DOMRect; x: number; y: number }>();
   for (const { id, kind, point } of skyAnchors) {
     const anchor = section.querySelector<HTMLElement>(
       `[data-sky-anchor="${id}"]`,
     );
-    const marker = layer.querySelector<HTMLButtonElement>(
-      `[data-sky-hotspot="${id}"]`,
-    );
-    if (!anchor || !marker) continue;
+    if (!anchor) continue;
     const local = kind === "wing" ? wingMeshPoint(point, deflection) : point;
     anchor.style.left = `${(local.x / RIG_WIDTH) * 100}%`;
     anchor.style.top = `${(local.y / RIG_HEIGHT) * 100}%`;
     const rect = anchor.getBoundingClientRect();
-    const x = rect.left - bounds.left,
-      y = rect.top - bounds.top;
-    // Keep the beak anchor on the animal. On narrow screens only its button
-    // moves above a nearby wing button; a short line points back to the beak.
-    const wingRect =
-      mobile && id === "s03-diet"
-        ? section
-            .querySelector<HTMLElement>('[data-sky-anchor="s03-wing-anatomy"]')
-            ?.getBoundingClientRect()
-        : undefined;
-    const offsetY =
-      wingRect &&
-      Math.hypot(rect.left - wingRect.left, rect.top - wingRect.top) < 54
-        ? -40
-        : 0;
+    projected.set(id, {
+      rect,
+      x: rect.left - bounds.left,
+      y: rect.top - bounds.top,
+    });
+  }
+  const points = [...projected.values()];
+  const crowded = points.some((a, index) =>
+    points.some(
+      (b, other) => other !== index && Math.hypot(a.x - b.x, a.y - b.y) < 54,
+    ),
+  );
+  layer.dataset.visible = String(active);
+  for (const { id } of skyAnchors) {
+    const projectedPoint = projected.get(id);
+    const marker = layer.querySelector<HTMLButtonElement>(
+      `[data-sky-hotspot="${id}"]`,
+    );
+    if (!projectedPoint || !marker) continue;
+    const { rect, x, y } = projectedPoint;
+    // The animal is much smaller on phones, so its four anatomy anchors
+    // converge. Spread only the buttons and draw leaders to the live anchors.
+    const offset = mobile || crowded;
+    const [offsetX, offsetY] = offset ? compactOffsets[id] : [0, 0];
+    const buttonX = Math.max(27, Math.min(bounds.width - 27, x + offsetX));
+    const buttonY = Math.max(110, Math.min(bounds.height - 153, y + offsetY));
+    const leaderX = x - buttonX;
+    const leaderY = y - buttonY;
     const safe =
       x > 27 && x < bounds.width - 27 && y > 105 && y < bounds.height - 148;
     const copy =
@@ -160,7 +177,15 @@ export function updateSkyHotspots(section: HTMLElement, progress: number) {
     marker.hidden = !visible;
     marker.tabIndex = visible && interactive ? 0 : -1;
     marker.disabled = !visible || !interactive;
-    marker.dataset.skyOffset = String(offsetY !== 0);
-    marker.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) translate(-50%,-50%) translateY(${offsetY}px)`;
+    marker.dataset.skyOffset = String(offset);
+    marker.style.setProperty(
+      "--sky-leader-length",
+      `${Math.hypot(leaderX, leaderY).toFixed(2)}px`,
+    );
+    marker.style.setProperty(
+      "--sky-leader-angle",
+      `${Math.atan2(leaderY, leaderX)}rad`,
+    );
+    marker.style.transform = `translate3d(${buttonX.toFixed(2)}px,${buttonY.toFixed(2)}px,0) translate(-50%,-50%)`;
   }
 }

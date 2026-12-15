@@ -42,9 +42,15 @@ test("museum notes, scale and shared journal work with the live rig", async ({
     )!;
     const a = anchor.getBoundingClientRect(),
       b = button.getBoundingClientRect();
-    return Math.hypot(
+    const distance = Math.hypot(
       a.left - (b.left + b.width / 2),
       a.top - (b.top + b.height / 2),
+    );
+    return Math.abs(
+      distance -
+        Number.parseFloat(
+          (button as HTMLElement).style.getPropertyValue("--sky-leader-length"),
+        ),
     );
   });
   expect(registered).toBeLessThan(2);
@@ -69,9 +75,16 @@ test("museum notes, scale and shared journal work with the live rig", async ({
         b = button.getBoundingClientRect();
       return {
         y: a.top,
-        error: Math.hypot(
-          a.left - (b.left + b.width / 2),
-          a.top - (b.top + b.height / 2),
+        error: Math.abs(
+          Math.hypot(
+            a.left - (b.left + b.width / 2),
+            a.top - (b.top + b.height / 2),
+          ) -
+            Number.parseFloat(
+              (button as HTMLElement).style.getPropertyValue(
+                "--sky-leader-length",
+              ),
+            ),
         ),
       };
     });

@@ -279,10 +279,12 @@
   content: "";
   position: absolute;
   left: 50%;
-  top: calc(50% + 12px);
-  width: 1px;
-  height: 28px;
+  top: 50%;
+  width: var(--sky-leader-length);
+  height: 1px;
   background: #e5cb91b8;
+  transform-origin: left center;
+  transform: rotate(var(--sky-leader-angle));
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {

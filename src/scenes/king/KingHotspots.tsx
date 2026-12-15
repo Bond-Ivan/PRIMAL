@@ -52,11 +52,12 @@ export function updateKingHotspots(
     let visible = Boolean(
       active && anchor && source && (full || "closeup" in anchor),
     );
+    // At phone scale the head markers converge in the full shot. Skull and
+    // vision remain available over the enlarged head in the closeup shot.
     if (
       mobile &&
-      !["s06-skull", "s06-forelimbs", "s06-tail"].includes(
-        button.dataset.kingHotspot || "",
-      )
+      full &&
+      ["s06-skull", "s06-vision"].includes(button.dataset.kingHotspot || "")
     )
       visible = false;
     if (visible && source) {
@@ -75,9 +76,13 @@ export function updateKingHotspots(
         x < bounds.width - 30 &&
         y > (mobile ? 250 : 110) &&
         y < bounds.height - (mobile ? 190 : 180) &&
-        !occluders.some((image) =>
-          isOpaqueAt(image, x + bounds.left, y + bounds.top),
-        );
+        // The decorative foreground mask can cover these projected coordinates
+        // even while the rendered tail and rear leg are clearly visible.
+        (anchor?.id === "s06-tail" ||
+          anchor?.id === "s06-hindlimbs" ||
+          !occluders.some((image) =>
+            isOpaqueAt(image, x + bounds.left, y + bounds.top),
+          ));
       button.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) translate(-50%,-50%)`;
       button.dataset.anchorX = x.toFixed(2);
       button.dataset.anchorY = y.toFixed(2);

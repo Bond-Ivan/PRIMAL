@@ -71,7 +71,7 @@ export function ForestHotspots({
         const rect = image.getBoundingClientRect();
         const [u, v] =
           id === "forest-jurassic-flora" &&
-          window.matchMedia("(max-width: 700px)").matches
+          window.matchMedia("(max-width: 900px)").matches
             ? [0.58, 0.38]
             : anchorForNote[id];
         const cover = imageForNote[id] === "panorama";

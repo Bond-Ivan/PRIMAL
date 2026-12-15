@@ -1,7 +1,7 @@
 .hotspotLayer {
   position: absolute;
   inset: 0;
-  z-index: 87;
+  z-index: 92;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -104,6 +104,18 @@
   top: 35px;
   transform: translateX(-50%);
   opacity: 1;
+}
+[data-ocean-hotspots] .hotspot[data-ocean-offset="true"]:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--ocean-leader-length);
+  height: 1px;
+  background: #e5cb91b8;
+  transform-origin: left center;
+  transform: rotate(var(--ocean-leader-angle));
+  pointer-events: none;
 }
 @keyframes hotspotPulse {
   50% {

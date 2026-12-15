@@ -110,7 +110,7 @@ export function RiverHotspots({
           (item) => item.id === button.dataset.riverHotspot,
         );
         const anchorPoint =
-          pose === "deep" && bounds.width <= 700 && anchor?.deepMobile
+          pose === "deep" && bounds.width <= 900 && anchor?.deepMobile
             ? anchor.deepMobile
             : pose && anchor?.[pose];
         const selector = pose

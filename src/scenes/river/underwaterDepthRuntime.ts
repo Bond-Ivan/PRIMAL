@@ -102,6 +102,14 @@ export function createUnderwaterDepthRuntime(
         const { width, height } = sizeCanvas(fishCanvas, quality);
         fishContext.clearRect(0, 0, width, height);
         const unit = width / 1400;
+        // The wide composition crops fish 2 off screen on tablets. Follow
+        // fish 3 there so the discovery marker remains on a visible fish.
+        const viewportWidth =
+          stage.closest("[data-river-viewport]")?.clientWidth ?? innerWidth;
+        const anchorFish =
+          viewportWidth > 700 && viewportWidth <= 900
+            ? "fish3.webp"
+            : "fish2.webp";
         for (const item of fish) {
           const image = images[item.name];
           const fishWidth = item.width * width;
@@ -112,7 +120,7 @@ export function createUnderwaterDepthRuntime(
           const driftY = Math.sin(time * 0.63 + item.phase) * 8 * unit * motion;
           const x = (item.x + pointerX * 0.018 * item.depth) * width + driftX;
           const y = (item.y + pointerY * 0.014 * item.depth) * height + driftY;
-          if (item.name === "fish2.webp" && fishAnchor) {
+          if (item.name === anchorFish && fishAnchor) {
             fishAnchor.style.left = `${((x + fishWidth * 0.54) / width) * 100}%`;
             fishAnchor.style.top = `${((y + fishHeight * 0.43) / height) * 100}%`;
           }
