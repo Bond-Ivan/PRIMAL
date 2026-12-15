@@ -13,7 +13,6 @@ import {
 } from "./riverWaterRuntime";
 import styles from "./Crocodilian.module.scss";
 
-const asset = (name: string) => `${RIVER_ASSET_ROOT}/s04-${name}.webp`;
 const approved = (id: string) => `${RIVER_ASSET_ROOT}/s04-${id}.png`;
 const mask = (name: string) => `${RIVER_ASSET_ROOT}/s04-${name}.png`;
 
@@ -65,7 +64,13 @@ export function CrocodilianEpisode({
     let cancelled = false;
     void Promise.all(
       [
-        asset("crocodilian-background-proxy"),
+        mask("river-cloudless-plate"),
+        mask("river-surface-mask"),
+        mask("sky-clouds"),
+        mask("mountain-far"),
+        mask("mountain-mid"),
+        mask("mountain-near"),
+        mask("foreground-river-rocks"),
         approved("a01"),
         approved("a02"),
         approved("a03"),
@@ -250,6 +255,10 @@ export function CrocodilianEpisode({
         "--croc-ray-opacity",
         `${(running ? 0.26 + Math.sin(time * 0.27) * 0.035 : 0.26).toFixed(3)}`,
       );
+      viewport.style.setProperty(
+        "--river-cloud-drift-x",
+        `${(running ? Math.sin(time * 0.09) * 8 : 0).toFixed(2)}px`,
+      );
       if (running && chapter.handoff > 0.001) {
         water.current?.draw({
           time,
@@ -377,18 +386,56 @@ export function CrocodilianEpisode({
                     <div className={styles.base} data-river-layer="base">
                       <div className={styles.baseFrame}>
                         <img
-                          src={asset("crocodilian-background-proxy")}
+                          src={mask("river-cloudless-plate")}
                           alt=""
                           draggable="false"
                         />
                         <img
                           className={styles.registration}
-                          src={mask("crocodilian-proxy-water-mask")}
+                          src={mask("river-surface-mask")}
                           alt=""
-                          data-river-mask="crocodilian-proxy-water-mask"
+                          data-river-mask="river-surface-mask"
                         />
                       </div>
                     </div>
+                    <div
+                      className={`${styles.baseFrame} ${styles.skyClouds}`}
+                      aria-hidden="true"
+                    >
+                      <img src={mask("sky-clouds")} alt="" draggable="false" />
+                    </div>
+                    {(
+                      ["mountainFar", "mountainMid", "mountainNear"] as const
+                    ).map((id) => (
+                      <div
+                        key={id}
+                        className={`${styles.mountain} ${styles[id]}`}
+                        data-croc-motion={id}
+                      >
+                        <div className={styles.scroll}>
+                          <div className={styles.pointer}>
+                            <div className={styles.idle}>
+                              <div
+                                className={styles.baseFrame}
+                                aria-hidden="true"
+                              >
+                                <img
+                                  src={mask(
+                                    id === "mountainFar"
+                                      ? "mountain-far"
+                                      : id === "mountainMid"
+                                        ? "mountain-mid"
+                                        : "mountain-near",
+                                  )}
+                                  alt=""
+                                  draggable="false"
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                     <div className={styles.atmosphere} aria-hidden="true">
                       <img
                         className={styles.mistPlate}
@@ -429,6 +476,25 @@ export function CrocodilianEpisode({
                       data-river-water
                       aria-hidden="true"
                     />
+                    <div
+                      className={styles.foregroundRocks}
+                      data-croc-motion="foregroundRocks"
+                      aria-hidden="true"
+                    >
+                      <div className={styles.scroll}>
+                        <div className={styles.pointer}>
+                          <div className={styles.idle}>
+                            <div className={styles.baseFrame}>
+                              <img
+                                src={mask("foreground-river-rocks")}
+                                alt=""
+                                draggable="false"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                     <div className={styles.droplets} aria-hidden="true">
                       {Array.from({ length: 12 }, (_, index) => (
                         <span

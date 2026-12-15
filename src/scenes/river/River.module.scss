@@ -130,6 +130,19 @@
 .foregroundRocks {
   z-index: 21;
 }
+.waterCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.scene[data-river-running="true"] .waterCanvas[data-water-state="ready"] {
+  opacity: 0.999;
+}
 .far {
   z-index: 12;
   opacity: var(--river-far-opacity, 0);

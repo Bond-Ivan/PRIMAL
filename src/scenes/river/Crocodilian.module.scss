@@ -21,7 +21,9 @@
   height: 100%;
   overflow: hidden;
   isolation: isolate;
-  background: #26382d;
+  background: #34443b
+    url("/assets-optimized/scene-04/s04-river-cloudless-plate.png") center /
+    cover no-repeat;
 }
 .world {
   position: absolute;
@@ -65,6 +67,8 @@
   z-index: 1;
 }
 .base,
+.mountain,
+.foregroundRocks,
 .surface,
 .jaws,
 .atmosphere,
@@ -76,6 +80,17 @@
 }
 .base {
   z-index: 1;
+}
+.skyClouds {
+  z-index: 2;
+  transform: translate3d(calc(-50% + var(--river-cloud-drift-x, 0px)), -50%, 0);
+}
+.mountain {
+  z-index: 3;
+  mix-blend-mode: darken;
+}
+.foregroundRocks {
+  z-index: 22;
 }
 .atmosphere {
   z-index: 2;
@@ -192,7 +207,7 @@
   opacity: 0.999;
 }
 .droplets {
-  z-index: 21;
+  z-index: 23;
 }
 .droplet {
   position: absolute;

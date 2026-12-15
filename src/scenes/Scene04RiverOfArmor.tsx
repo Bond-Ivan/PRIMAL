@@ -27,6 +27,10 @@ import styles from "./river/River.module.scss";
 import { CrocodilianEpisode } from "./river/CrocodilianEpisode";
 import { SplitLevelEpisode } from "./river/SplitLevelEpisode";
 import {
+  createRiverWaterRuntime,
+  type RiverWaterRuntime,
+} from "./river/riverWaterRuntime";
+import {
   chapterScrollProgress,
   chapterTimeline,
   sampleRiverChapter,
@@ -195,6 +199,7 @@ export function Scene04RiverOfArmor() {
   const [inView, setInView] = useState(false);
   const pointer = useRef({ targetX: 0, targetY: 0, x: 0, y: 0 });
   const natureTime = useRef(0);
+  const water = useRef<RiverWaterRuntime | null>(null);
 
   const discoveredCount = riverNotes.filter((note) =>
     discovery.discoveredNoteIds.includes(note.id),
@@ -256,6 +261,25 @@ export function Scene04RiverOfArmor() {
     });
   };
   useEffect(() => () => setScrollPaused(false), [setScrollPaused]);
+  useEffect(() => {
+    if (!near || !ready || !motionEnabled || reduced) return;
+    const canvas = ref.current?.querySelector<HTMLCanvasElement>(
+      "[data-river-main-water]",
+    );
+    const space = canvas?.parentElement;
+    if (!canvas || !space) return;
+    let cancelled = false;
+    void createRiverWaterRuntime(canvas, space).then((runtime) => {
+      if (cancelled) runtime?.dispose();
+      else water.current = runtime;
+    });
+    return () => {
+      cancelled = true;
+      water.current?.dispose();
+      water.current = null;
+    };
+  }, [ref, near, ready, motionEnabled, reduced]);
+
   useEffect(() => {
     if (near && activeCopy !== "river") exploreChapter(4);
   }, [near, activeCopy, exploreChapter]);
@@ -500,6 +524,15 @@ export function Scene04RiverOfArmor() {
         "--river-cloud-drift-x",
         `${(running ? Math.sin(time * 0.09) * 8 : 0).toFixed(2)}px`,
       );
+      if (running && chapter.handoff < 0.999) {
+        water.current?.draw({
+          time,
+          wind,
+          farReveal: sample.farReveal,
+          nearReveal: sample.nearReveal,
+          quality,
+        });
+      }
       const idleX =
         running && !freezeCamera
           ? Math.sin(time * 0.31) * (compact ? 1.5 : 2.8)
@@ -609,6 +642,12 @@ export function Scene04RiverOfArmor() {
                           alt=""
                           draggable="false"
                         />
+                        <img
+                          className={styles.registration}
+                          src={mask("river-surface-mask")}
+                          alt=""
+                          data-river-mask="river-surface-mask"
+                        />
                       </div>
                     </RiverArtLayer>
                     <div
@@ -643,6 +682,11 @@ export function Scene04RiverOfArmor() {
                         registration="triceratops-near-reflection-mask"
                       />
                     </RiverArtLayer>
+                    <canvas
+                      className={styles.waterCanvas}
+                      data-river-main-water
+                      aria-hidden="true"
+                    />
                     <DepthLayer id="foregroundRocks">
                       <div
                         className={styles.registeredFrame}
