@@ -18,8 +18,6 @@ export function sampleRiver(progress: number) {
     approach,
     farReveal,
     nearReveal,
-    cameraScale: 1.085 + 0.025 * approach,
-    cameraY: -20 * approach,
   };
 }
 

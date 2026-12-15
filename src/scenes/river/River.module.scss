@@ -10,18 +10,18 @@
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
-  background: #34443b;
+  // Keep the landscape visible if the browser temporarily drops a moving
+  // compositing layer while scrolling through the masked river artwork.
+  background: #34443b url("/assets-optimized/scene-04/s04-river-base.webp")
+    center / cover no-repeat;
 }
 
 .world {
   position: absolute;
   inset: 0;
-  transform: translate3d(
-      var(--river-handoff-pan, 0px),
-      var(--river-camera-y, 0px),
-      0
-    )
-    scale(var(--river-camera-scale, 1.085));
+  // A fixed overscan avoids repainting the entire layered landscape on every
+  // scroll tick. The child planes still carry independent parallax motion.
+  transform: translate3d(var(--river-handoff-pan, 0px), 0, 0) scale(1.085);
   transform-origin: 50% 56%;
   pointer-events: none;
 }
@@ -123,37 +123,6 @@
 .mountainMid,
 .mountainNear {
   z-index: 3;
-}
-.mountainFar {
-  mask-image: linear-gradient(to bottom, #000 0 25%, transparent 29%);
-}
-.mountainMid {
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 25%,
-    #000 29% 31%,
-    transparent 35%
-  );
-}
-.mountainNear {
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 31%,
-    #000 35%,
-    transparent 39%
-  );
-}
-.mountainOccluder {
-  z-index: 4;
-  mask-image: linear-gradient(to right, transparent 48%, #000 75%);
-}
-.mountainCenterOccluder {
-  z-index: 4;
-  mask-image: radial-gradient(
-    ellipse 19% 23% at 35% 27%,
-    #000 24%,
-    transparent 82%
-  );
 }
 .foregroundRocks {
   z-index: 21;

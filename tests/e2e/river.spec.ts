@@ -95,13 +95,45 @@ test("River Approach reveals two independent wet animals and reverses", async ({
   ).toHaveCSS("opacity", "0");
 });
 
-test("registered masks share the base and animal transforms", async ({
+test("River Approach keeps a painted background while its cutout planes move", async ({
+  page,
+}) => {
+  const scene = await enter(page);
+  const viewport = scene.locator("[data-river-viewport]");
+  await expect(viewport).toHaveCSS("background-image", /s04-river-base\.webp/);
+  const fallbackWidth = await viewport.evaluate(async (node) => {
+    const url =
+      getComputedStyle(node).backgroundImage.match(/url\("?([^"\)]+)"?\)/)?.[1];
+    if (!url) return 0;
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return image.naturalWidth;
+  });
+  expect(fallbackWidth).toBe(1672);
+
+  const world = scene.locator("[data-river-world]");
+  await seek(page, 0);
+  const initialTransform = await world.evaluate(
+    (node) => getComputedStyle(node).transform,
+  );
+  await seek(page, 0.3);
+  await expect
+    .poll(() => world.evaluate((node) => getComputedStyle(node).transform))
+    .toBe(initialTransform);
+  for (const id of ["mountainFar", "mountainMid", "mountainNear"])
+    await expect(scene.locator(`[data-river-layer="${id}"]`)).toHaveCSS(
+      "mask-image",
+      "none",
+    );
+});
+
+test("registered animal masks share their artwork transforms", async ({
   page,
 }) => {
   const scene = await enter(page);
   await seek(page, 0.56);
   for (const [id, name] of [
-    ["base", "river-surface-mask"],
     ["near", "triceratops-near-reflection-mask"],
     ["far", "triceratops-far-reflection-mask"],
   ] as const) {
@@ -130,6 +162,9 @@ test("registered masks share the base and animal transforms", async ({
     expect(result.same).toBe(true);
     expect(result.loaded).toBe(true);
   }
+  await expect(
+    scene.locator('[data-river-world] [data-river-layer="base"] img'),
+  ).toHaveCount(1);
 });
 
 test("shared river camera keeps anatomical and water contacts registered at every pointer extreme", async ({
@@ -185,11 +220,6 @@ test("shared river camera keeps anatomical and water contacts registered at ever
         worldX: value("world", "pointer-x"),
         worldY: value("world", "pointer-y"),
         canopyX: value("canopy", "pointer-x"),
-        scale: Number(
-          node
-            .querySelector<HTMLElement>("[data-river-viewport]")!
-            .style.getPropertyValue("--river-camera-scale"),
-        ),
       };
     });
   const contacts = ["muzzleNear", "forelegNear", "muzzleFar"] as const;
@@ -242,23 +272,9 @@ test("shared river camera keeps anatomical and water contacts registered at ever
 
   await seek(page, 0);
   const wideCamera = await measure();
-  await seek(page, 0.56);
+  await seek(page, 0.2);
   const closeCamera = await measure();
-  expect(closeCamera.scale).toBeGreaterThan(wideCamera.scale);
-  for (const id of contacts) {
-    expect(
-      Math.abs(
-        closeCamera[id].x / closeCamera.scale -
-          wideCamera[id].x / wideCamera.scale,
-      ),
-    ).toBeLessThan(1.5);
-    expect(
-      Math.abs(
-        closeCamera[id].y / closeCamera.scale -
-          wideCamera[id].y / wideCamera.scale,
-      ),
-    ).toBeLessThan(1.5);
-  }
+  sameContact(closeCamera, wideCamera);
 });
 
 test("desktop, tablet and phone views retain river, animals and controls without overflow", async ({

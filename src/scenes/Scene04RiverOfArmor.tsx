@@ -274,6 +274,7 @@ export function Scene04RiverOfArmor() {
     let cancelled = false;
     void Promise.all(
       [
+        asset("river-base"),
         mask("river-cloudless-plate"),
         mask("sky-clouds"),
         mask("mountain-far"),
@@ -377,6 +378,9 @@ export function Scene04RiverOfArmor() {
     let last = 0;
     let lastPhase: RiverPhase = 1;
     const render = (now = 0) => {
+      // Read layout before writing any CSS variables to avoid a forced layout
+      // on every animation frame.
+      const viewportWidth = viewport.clientWidth;
       const elapsed = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
       if (running) natureTime.current += elapsed;
@@ -412,11 +416,11 @@ export function Scene04RiverOfArmor() {
       );
       viewport.style.setProperty(
         "--river-handoff-pan",
-        `${(-chapter.handoff * viewport.clientWidth * 0.04).toFixed(2)}px`,
+        `${(-chapter.handoff * viewportWidth * 0.04).toFixed(2)}px`,
       );
       viewport.style.setProperty(
         "--croc-handoff-pan",
-        `${((1 - chapter.handoff) * viewport.clientWidth * 0.04).toFixed(2)}px`,
+        `${((1 - chapter.handoff) * viewportWidth * 0.04).toFixed(2)}px`,
       );
       viewport.style.setProperty(
         "--chapter-copy-opacity",
@@ -427,15 +431,7 @@ export function Scene04RiverOfArmor() {
         setPhase(sample.phase);
       }
       const compact =
-        viewport.clientWidth <= 700 || matchMedia("(pointer: coarse)").matches;
-      viewport.style.setProperty(
-        "--river-camera-scale",
-        (running ? sample.cameraScale : 1.085).toFixed(4),
-      );
-      viewport.style.setProperty(
-        "--river-camera-y",
-        `${(running ? sample.cameraY : 0).toFixed(2)}px`,
-      );
+        viewportWidth <= 700 || matchMedia("(pointer: coarse)").matches;
       section.style.setProperty(
         "--river-far-opacity",
         sample.farReveal.toFixed(3),
@@ -624,26 +620,6 @@ export function Scene04RiverOfArmor() {
                     <MountainPlane id="mountainFar" />
                     <MountainPlane id="mountainMid" />
                     <MountainPlane id="mountainNear" />
-                    <div
-                      className={`${styles.registeredFrame} ${styles.mountainOccluder}`}
-                      aria-hidden="true"
-                    >
-                      <img
-                        src={mask("river-cloudless-plate")}
-                        alt=""
-                        draggable="false"
-                      />
-                    </div>
-                    <div
-                      className={`${styles.registeredFrame} ${styles.mountainCenterOccluder}`}
-                      aria-hidden="true"
-                    >
-                      <img
-                        src={mask("river-cloudless-plate")}
-                        alt=""
-                        draggable="false"
-                      />
-                    </div>
                     <div
                       className={`${styles.registeredFrame} ${styles.atmosphere}`}
                       aria-hidden="true"
