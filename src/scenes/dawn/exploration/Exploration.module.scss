@@ -262,17 +262,21 @@
 .actionButton span {
   display: grid;
   gap: 0.2rem;
+  min-width: 0;
 }
 .actionButton strong {
   font-size: 0.68rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   font-weight: 600;
-  white-space: nowrap;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .actionButton small {
   color: #d7c9a9;
   font-size: 0.72rem;
   letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
 }
 .mobileLabel {
   display: none;
@@ -762,6 +766,7 @@
   max-width: 43rem;
   font-size: clamp(1rem, 1.6vw, 1.12rem);
   line-height: 1.6;
+  white-space: pre-line;
 }
 
 .noteSources {

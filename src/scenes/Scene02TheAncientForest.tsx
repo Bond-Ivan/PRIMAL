@@ -505,7 +505,7 @@ export function Scene02TheAncientForest() {
           </span>
           <span>{active.title.toUpperCase()}</span>
           <button type="button" onClick={() => goTo(phase + 1)}>
-            SCROLL TO EXPLORE ↓
+            SCROLL TO EXPLORE <span aria-hidden="true">↓</span>
           </button>
         </div>
       </div>
