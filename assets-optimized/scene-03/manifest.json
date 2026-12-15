@@ -1,0 +1,212 @@
+{
+  "source": "assets/scene-03/manifest.json",
+  "active": [
+    {
+      "name": "s03-sky-base.webp",
+      "from_clean": "s03-sky-base.png",
+      "dimensions": [1672, 941],
+      "bytes": 104374,
+      "sha256": "883be0dc7065300f305ac1b7908ae09f2bb69dfc388aac3161ddbf4b47471690",
+      "original_sha256": "fb9a244deb0d588c601fd657313668a3ae48384a280dad279a40deca5f3943ab",
+      "clean_sha256": "fb9a244deb0d588c601fd657313668a3ae48384a280dad279a40deca5f3943ab"
+    },
+    {
+      "name": "s03-clouds-far.webp",
+      "from_clean": "s03-clouds-far.png",
+      "dimensions": [2172, 724],
+      "bytes": 348232,
+      "sha256": "44583f9fc6ab8426b24a2d060016fc9c959aface92c5471a3f8a7709d56eda3b",
+      "original_sha256": "ec8704d4eb7b351990a247202a4b7d1c7299f4d8b6a070afafb6cd5710c6a078",
+      "clean_sha256": "fc4e25ecc4a481cda69ecc25884158a1a6b929f43811437d998c8f78709ce5b2"
+    },
+    {
+      "name": "s03-clouds-mid.webp",
+      "from_clean": "s03-clouds-mid.png",
+      "dimensions": [1774, 887],
+      "bytes": 294966,
+      "sha256": "8bf573306739bcf8212a84a2a2e260c1a840bda3964c3b9c86728ecd537e01d6",
+      "original_sha256": "c51a75b526a7bd87f13352ca0e0e964c8f5e2eb8ea58076f5bf3c1528df611db",
+      "clean_sha256": "f42b305f4bb0c33354b2f10f813fea3f028a1c7d01bae91a6439f52b57619c18"
+    },
+    {
+      "name": "s03-clouds-near.webp",
+      "from_clean": "s03-clouds-near.png",
+      "dimensions": [2172, 724],
+      "bytes": 354188,
+      "sha256": "c4806e14d9b14e40e9a5d978f5d2e5ec00db5919f62160781bb95215eb89c850",
+      "original_sha256": "d8869a42d537d77a8086b01c096e5095a8d00ccc26f67da3fe0a6ea455342822",
+      "clean_sha256": "81a138dce40197f111a1493ddce5a2d7d66ea241820203e38a04ba53e9eb1fd9"
+    },
+    {
+      "name": "s03-mountains-far.webp",
+      "from_clean": "s03-mountains-far.png",
+      "dimensions": [2172, 724],
+      "bytes": 224882,
+      "sha256": "400cd3e0ea25bc85c8f7720606bbe571b081a90f24cadc25509fee257eb54183",
+      "original_sha256": "75f94323275a69c560cb7d3263e492867e52a979d6c43cf39f7104bafefc435a",
+      "clean_sha256": "22345aed929128124f97372a415e26b7e1ceedd1d73787f834705d8762a53977"
+    },
+    {
+      "name": "s03-cliffs-midground.webp",
+      "from_clean": "s03-cliffs-midground.png",
+      "dimensions": [2172, 724],
+      "bytes": 434866,
+      "sha256": "7d9c7b906646d650f029b9d254112924d9f11dafc5260d5efd4437a2df721d5e",
+      "original_sha256": "cba2668a7d959929058fb194f008e437789ab1b57157995f4cdefe0c34af767c",
+      "clean_sha256": "9592ed8f903ecb8e6546438e8d98162fe40aaa087048416fb8be0de08709d8a9"
+    },
+    {
+      "name": "s03-rock-left.webp",
+      "from_clean": "s03-rock-left.png",
+      "dimensions": [1536, 1024],
+      "bytes": 407590,
+      "sha256": "f27d8fae9ebc5fa1c0fa7760d4cfa3e700fa80c32088660900cc61f356065b44",
+      "original_sha256": "a1b1ac484005de221bc7c4bd11530a39919e5e471b982fa0319c6277e84efd42",
+      "clean_sha256": "042be58b472b7f8928899266bb6912918a6398889e4b7763738e9b98b13da1b2"
+    },
+    {
+      "name": "s03-rock-right.webp",
+      "from_clean": "s03-rock-right.png",
+      "dimensions": [1536, 1024],
+      "bytes": 415054,
+      "sha256": "a7d48e4b676afe2307e81a12d2fba9b179f609955e7982a82b3f2f0923f00958",
+      "original_sha256": "1da475536f219798dcdc8ff87d926f0c8dae15ce6b40b8e87f6cf8d4f625d73d",
+      "clean_sha256": "db7c5139796c66eda9219e4e9b94d5b9772626de8264530b7766faa26fb7f5d0"
+    }
+  ],
+  "waterfall_masks": [
+    {
+      "name": "waterfall-01.png",
+      "dimensions": [2172, 724],
+      "bytes": 3958,
+      "sha256": "cb4a875a0e07da64766ec3edffad2856ae42959bc7af23db42ad15dbfdb81eed",
+      "source": "assets/scene-03/masks/waterfall-01.png"
+    },
+    {
+      "name": "waterfall-02.png",
+      "dimensions": [2172, 724],
+      "bytes": 6227,
+      "sha256": "7d9078b26227b8af2d1cfbe97dfd750ec5d0a24ca8ba41bf8cc2eca02b99942c",
+      "source": "assets/scene-03/masks/waterfall-02.png"
+    },
+    {
+      "name": "waterfall-03.png",
+      "dimensions": [2172, 724],
+      "bytes": 6982,
+      "sha256": "c959119ed3e9a1e27c9ffcc24dbc3513d465fe32fabaebbb59769d7877647702",
+      "source": "assets/scene-03/masks/waterfall-03.png"
+    },
+    {
+      "name": "waterfall-04.png",
+      "dimensions": [2172, 724],
+      "bytes": 4401,
+      "sha256": "b1413556f95b15679c8b638a86d1a7edab382b560dd95a6f3047736e863a3433",
+      "source": "assets/scene-03/masks/waterfall-04.png"
+    },
+    {
+      "name": "waterfall-05.png",
+      "dimensions": [2172, 724],
+      "bytes": 8730,
+      "sha256": "7e8f2d62bc2899d6437dbc0fcb411dd601adab125414fbb49fad9d60bd362a76",
+      "source": "assets/scene-03/masks/waterfall-05.png"
+    },
+    {
+      "name": "waterfall-06.png",
+      "dimensions": [2172, 724],
+      "bytes": 19700,
+      "sha256": "cd87b218dc0b8953b106ca66e61fd2d50c9847493dcae84f9ae0db618ab82de6",
+      "source": "assets/scene-03/masks/waterfall-06.png"
+    },
+    {
+      "name": "waterfall-07.png",
+      "dimensions": [2172, 724],
+      "bytes": 4248,
+      "sha256": "b2e8938398f8eecfda35f6a4701735022fe51663d6b1613576b5492619fbf072",
+      "source": "assets/scene-03/masks/waterfall-07.png"
+    },
+    {
+      "name": "waterfall-08.png",
+      "dimensions": [2172, 724],
+      "bytes": 3668,
+      "sha256": "65d86e55f14ede5669de9bdf0b7b16dc3f1978990429924fd04f546d1e7ecf4d",
+      "source": "assets/scene-03/masks/waterfall-08.png"
+    },
+    {
+      "name": "waterfall-09.png",
+      "dimensions": [2172, 724],
+      "bytes": 3314,
+      "sha256": "5061f57b4d03d829486d2395bc76822605eabaf430fdda82c093732a0f459dd9",
+      "source": "assets/scene-03/masks/waterfall-09.png"
+    },
+    {
+      "name": "waterfall-10.png",
+      "dimensions": [2172, 724],
+      "bytes": 3000,
+      "sha256": "4ff83022746cf3da3e6a6906b9b275a608eb24cdec8b4b1dd5257df9609d1995",
+      "source": "assets/scene-03/masks/waterfall-10.png"
+    },
+    {
+      "name": "waterfalls-combined.png",
+      "dimensions": [2172, 724],
+      "bytes": 41354,
+      "sha256": "a4dc33b69ea01e6359da1506699ec3c703497c493f8f564cdce519b3d19ea49c",
+      "source": "assets/scene-03/masks/waterfalls-combined.png"
+    }
+  ],
+  "pterosaur_rig": [
+    {
+      "name": "s03-pterosaur-master.png",
+      "from_clean": "s03-pterosaur-master.png",
+      "dimensions": [2172, 724],
+      "bytes": 1223779,
+      "sha256": "7212a48a890dfa299b6d4fbcd6294e1c66dedda96097f0a533ed7524ccc26e30",
+      "clean_sha256": "7212a48a890dfa299b6d4fbcd6294e1c66dedda96097f0a533ed7524ccc26e30",
+      "usage": "diagnostic reference"
+    },
+    {
+      "name": "s03-pterosaur-body.png",
+      "from_clean": "s03-pterosaur-body.png",
+      "dimensions": [2172, 724],
+      "bytes": 367923,
+      "sha256": "bea217d282dcf27fa119c50f4956cb3af596a69549fdd5ee0d7c4f5f64dd87ef",
+      "clean_sha256": "bea217d282dcf27fa119c50f4956cb3af596a69549fdd5ee0d7c4f5f64dd87ef",
+      "usage": "runtime rig"
+    },
+    {
+      "name": "s03-wing-left-glide.png",
+      "from_clean": "s03-wing-left-glide.png",
+      "dimensions": [2172, 724],
+      "bytes": 563651,
+      "sha256": "9b3be24e4d23d2a8e357b8fe2d6e68671338983f5bc66f333a730e9dfe1f7d66",
+      "clean_sha256": "9b3be24e4d23d2a8e357b8fe2d6e68671338983f5bc66f333a730e9dfe1f7d66",
+      "usage": "runtime rig"
+    },
+    {
+      "name": "s03-wing-right-glide.png",
+      "from_clean": "s03-wing-right-glide.png",
+      "dimensions": [2172, 724],
+      "bytes": 418973,
+      "sha256": "7f2d0e578a9f820a7c4314cee07bbdbb23153e131741efd83b565db0fa0440e3",
+      "clean_sha256": "7f2d0e578a9f820a7c4314cee07bbdbb23153e131741efd83b565db0fa0440e3",
+      "usage": "runtime rig"
+    },
+    {
+      "name": "s03-pterosaur-shadow.png",
+      "from_clean": "s03-pterosaur-shadow.png",
+      "dimensions": [2172, 1764],
+      "bytes": 176917,
+      "sha256": "b5b16d4d20d74e30d6b729c62f158af268a64be82597bee437bd6cd8a434a8ed",
+      "clean_sha256": "b5b16d4d20d74e30d6b729c62f158af268a64be82597bee437bd6cd8a434a8ed",
+      "usage": "silhouette fallback"
+    },
+    {
+      "name": "s03-pterosaur-wing-close.png",
+      "from_clean": "s03-pterosaur-wing-close.png",
+      "dimensions": [1672, 941],
+      "bytes": 2099562,
+      "sha256": "741830fcb65324af749a2f8aa444ab2821229c11cd906d781afb94586e125dd0",
+      "clean_sha256": "741830fcb65324af749a2f8aa444ab2821229c11cd906d781afb94586e125dd0",
+      "usage": "Stage 4.4 close flyby"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "taxon": "Tyrannosaurus rex",
+    "name": "Тираннозавр",
+    "description": "Крупный наземный хищник конца мелового периода. Массивная голова и мощные задние конечности — ключевые признаки его облика.",
+    "asset": "assets/creatures/trex-stalk-left.png"
+  },
+  {
+    "taxon": "Triceratops",
+    "name": "Трицератопс",
+    "description": "Рогатый травоядный динозавр конца мелового периода. Три рога и широкий костный воротник делали его силуэт узнаваемым.",
+    "asset": "assets/creatures/triceratops-hero.png"
+  },
+  {
+    "taxon": "Sauropoda",
+    "name": "Зауроподы",
+    "description": "Группа длинношеих травоядных динозавров, включавшая одних из крупнейших наземных животных. Точный вид нашего художественного образа требует проверки.",
+    "asset": "assets/creatures/sauropod-hero.png"
+  },
+  {
+    "taxon": "Stegosaurus",
+    "name": "Стегозавр",
+    "description": "Травоядный динозавр поздней юры с рядами костных пластин вдоль спины и шипами на хвосте.",
+    "asset": "assets/creatures/stegosaurus-hero.png"
+  },
+  {
+    "taxon": "Ankylosauria",
+    "name": "Анкилозавры",
+    "description": "Группа бронированных травоядных динозавров. Их тело было защищено костными образованиями в коже.",
+    "asset": "assets/creatures/ankylosaurus-side.png"
+  },
+  {
+    "taxon": "Pterosauria",
+    "name": "Птерозавры",
+    "description": "Летающие рептилии мезозоя, не динозавры. Среди них были как небольшие формы, так и гиганты.",
+    "asset": "assets/creatures/pterosaur-glide.png"
+  },
+  {
+    "taxon": "Theropoda",
+    "name": "Мелкие тероподы",
+    "description": "Небольшие двуногие динозавры. В некоторых линиях теропод были перья; облик конкретного вида зависит от ископаемых данных.",
+    "asset": "assets/creatures/feathered-theropod.png"
+  },
+  {
+    "taxon": "Crocodylomorpha",
+    "name": "Древние крокодиломорфы",
+    "description": "Родственники современных крокодилов и аллигаторов. Среди древних форм встречались крупные хищники речных экосистем.",
+    "asset": "assets/creatures/giant-crocodilian.png"
+  },
+  {
+    "taxon": "Mosasauridae",
+    "name": "Мозазавры",
+    "description": "Морские рептилии мелового периода, не динозавры. Ластообразные конечности и мощный хвост помогали им перемещаться в воде.",
+    "asset": "assets/creatures/mosasaur-swim.png"
+  },
+  {
+    "taxon": "Testudines",
+    "name": "Древние черепахи",
+    "description": "Черепахи жили рядом с динозаврами. Наш береговой образ не является реконструкцией морского архелона.",
+    "asset": "assets/creatures/prehistoric-turtle.png"
+  },
+  {
+    "taxon": "Spinosaurus",
+    "name": "Спинозавр",
+    "description": "Крупный теропод мелового периода с характерным высоким парусом на спине. Отдельная справочная карточка, не совместная сцена с тираннозавром.",
+    "asset": "assets/creatures/spinosaurus-side.png"
+  },
+  {
+    "taxon": "Giant prehistoric snake",
+    "name": "Гигантские змеи",
+    "description": "Гигантские змеи известны в том числе из эпох после вымирания нептичьих динозавров. Образ не помещать в одну сцену с тираннозавром и не присваивать точное видовое имя.",
+    "asset": "assets/creatures/giant-snake.png"
+  }
+]
