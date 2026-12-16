@@ -300,7 +300,7 @@ export function AboutExperience() {
           {scenes.map((scene, index) => (
             <a
               className={styles.world}
-              href={`/#${scene.slug}`}
+              href={`${import.meta.env.BASE_URL}#${scene.slug}`}
               key={scene.id}
               aria-label={`Explore chapter ${scene.id}: ${scene.title}`}
             >

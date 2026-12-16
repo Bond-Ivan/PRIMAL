@@ -534,7 +534,7 @@ export function SpeciesDetails({ entry }: { entry: SpeciesEntry }) {
             <strong>Reconstruction note</strong>
             {entry.reconstructionNotes}
           </p>
-          <a href={`/#${chapter.slug}`}>
+          <a href={`${import.meta.env.BASE_URL}#${chapter.slug}`}>
             Enter Chapter {pad(chapter.id)} · {chapter.title} ↗
           </a>
         </div>
@@ -601,7 +601,9 @@ export function SpeciesDetails({ entry }: { entry: SpeciesEntry }) {
         </h2>
         <div className={styles.continueLinks}>
           <Link to={archiveHref}>← All exhibits</Link>
-          <a href={`/#${chapter.slug}`}>Explore Chapter {pad(chapter.id)} ↗</a>
+          <a href={`${import.meta.env.BASE_URL}#${chapter.slug}`}>
+            Explore Chapter {pad(chapter.id)} ↗
+          </a>
         </div>
         <div className={styles.neighbours}>
           <Link to={`/archive/${previous.slug}${location.search}`}>

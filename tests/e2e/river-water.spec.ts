@@ -73,7 +73,7 @@ test("masked river texture moves at rest while anatomy and dry ground stay stabl
     node.setAttribute("data-river-freeze-camera", ""),
   );
   await page.waitForTimeout(250);
-  const canvas = scene.locator("[data-river-world] [data-river-water]");
+  const canvas = scene.locator("[data-river-world] [data-river-main-water]");
   await expect(canvas).toHaveAttribute("data-water-state", "ready");
   await expect(canvas).toHaveAttribute("data-water-renderer", "webgl");
   await expect(canvas).toHaveAttribute("data-water-texture-count", "6");
@@ -121,7 +121,7 @@ test("the farther water patch never paints over the near animal on mobile", asyn
   await scene.evaluate((node) =>
     node.setAttribute("data-river-freeze-camera", ""),
   );
-  const canvas = scene.locator("[data-river-world] [data-river-water]");
+  const canvas = scene.locator("[data-river-world] [data-river-main-water]");
   await expect(canvas).toHaveAttribute("data-water-state", "ready");
   await page.waitForTimeout(250);
   const face = { x: 200, y: 460, width: 100, height: 60 };
@@ -144,7 +144,7 @@ test("mobile water compositor does not introduce bright cyan pixels", async ({
   );
   await seek(page, 0.56);
   await expect(
-    scene.locator("[data-river-world] [data-river-water]"),
+    scene.locator("[data-river-world] [data-river-main-water]"),
   ).toHaveAttribute("data-water-state", "ready");
   for (let sample = 0; sample < 3; sample++) {
     const screenshot = await page.screenshot();
@@ -179,12 +179,12 @@ test("muzzle ripple sources stay on both wet cutouts across pointer and responsi
   await page.setViewportSize({ width: 1440, height: 900 });
   const scene = await enter(page);
   await seek(page, 0.56);
-  const canvas = scene.locator("[data-river-world] [data-river-water]");
+  const canvas = scene.locator("[data-river-world] [data-river-main-water]");
   await expect(canvas).toHaveAttribute("data-water-state", "ready");
   const registration = () =>
     scene.evaluate((node) => {
       const canvas = node.querySelector<HTMLCanvasElement>(
-        "[data-river-world] [data-river-water]",
+        "[data-river-world] [data-river-main-water]",
       )!;
       const canvasRect = canvas.getBoundingClientRect();
       const read = (id: "near" | "far", coords: [number, number]) => {
@@ -280,7 +280,7 @@ test("Motion off, reduced motion, Light quality and WebGL fallback retain the co
     const page = await context.newPage();
     const scene = await enter(page);
     await seek(page, 0.56);
-    const canvas = scene.locator("[data-river-world] [data-river-water]");
+    const canvas = scene.locator("[data-river-world] [data-river-main-water]");
     await expect(
       scene.locator('[data-river-world] [data-river-layer="near"] img').first(),
     ).toHaveJSProperty("naturalWidth", 1672);
@@ -319,21 +319,21 @@ test("water runtime pauses off scene and reinitializes on return", async ({
   await seek(page, 0.56);
   await expect(
     scene.locator(
-      '[data-river-world] [data-river-water][data-water-state="ready"]',
+      '[data-river-world] [data-river-main-water][data-water-state="ready"]',
     ),
   ).toHaveCount(1);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(scene).toHaveAttribute("data-river-running", "false");
   await expect(
-    scene.locator("[data-river-world] [data-river-water]"),
+    scene.locator("[data-river-world] [data-river-main-water]"),
   ).toHaveCount(0);
   await seek(page, 0.56);
   await expect(
     scene.locator(
-      '[data-river-world] [data-river-water][data-water-state="ready"]',
+      '[data-river-world] [data-river-main-water][data-water-state="ready"]',
     ),
   ).toHaveCount(1);
-  const canvas = scene.locator("[data-river-world] [data-river-water]");
+  const canvas = scene.locator("[data-river-world] [data-river-main-water]");
   const first = Number(await canvas.getAttribute("data-water-frame"));
   await expect
     .poll(async () => Number(await canvas.getAttribute("data-water-frame")))

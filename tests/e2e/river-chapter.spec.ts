@@ -169,7 +169,9 @@ test("legacy crocodilian hash lands inside Chapter 04 and responsive views have 
         };
       });
       expect(Math.abs(state.top)).toBeLessThan(2);
-      expect(state.riverWorlds).toBe(1);
+      expect(state.riverWorlds).toBe(
+        progress < chapterTimeline.handoffEnd ? 1 : 0,
+      );
       expect(state.height).toBe(height);
       expect(state.overflow).toBeLessThanOrEqual(1);
       expect(state.headings).toBe(1);

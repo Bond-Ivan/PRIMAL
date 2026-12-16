@@ -55,7 +55,10 @@ describe("Chapter 04 river approach", () => {
     });
     expect(Object.values(still).every((value) => value === 0)).toBe(true);
     const rocks = sampleRiverLayer("foregroundRocks", 0.56, input);
-    expect(Object.values(rocks).every((value) => value === 0)).toBe(true);
+    expect(rocks.scrollX).toBeLessThan(0);
+    expect(rocks.scrollY).toBeGreaterThan(0);
+    expect(rocks.idleX).toBe(0);
+    expect(rocks.idleY).toBe(0);
     expect(sampleRiver(0.56).phase).toBe(2);
   });
 });

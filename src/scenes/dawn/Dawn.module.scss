@@ -492,8 +492,8 @@
 .static .chapterCopy {
   opacity: 1;
   visibility: visible;
-  top: auto;
-  bottom: 6rem;
+  top: 61%;
+  bottom: auto;
   max-width: 25rem;
 }
 .static .chapterCopy h2 {
@@ -654,7 +654,7 @@
     top: 16%;
   }
   .static .chapterCopy {
-    bottom: 5rem;
+    top: 56%;
   }
 }
 @media (max-width: 360px) {
@@ -667,6 +667,18 @@
   .begin {
     padding: 0.8rem;
     gap: 1rem;
+  }
+}
+@media (max-width: 680px) and (max-height: 650px) {
+  .static .chapterCopy {
+    top: 65%;
+  }
+  .static .chapterCopy .overline {
+    font-size: 0.6rem;
+    margin-bottom: 0.25rem;
+  }
+  .static .chapterCopy h2 {
+    font-size: 1.5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

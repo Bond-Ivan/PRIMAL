@@ -196,7 +196,7 @@ test("motion, quality, reduced motion and tab visibility gate all active effects
       .getAttribute("data-particle-capacity"),
   );
   await page.getByRole("button", { name: "Open settings" }).click();
-  await page.getByRole("button", { name: "Full", exact: true }).click();
+  await page.getByRole("button", { name: "Light", exact: true }).click();
   await page.getByRole("button", { name: "Close" }).click();
   await expect
     .poll(async () =>

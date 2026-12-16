@@ -83,7 +83,7 @@ test("Chapter 03 keeps navigation to adjacent chapters and existing preferences"
   await expect(sky).toHaveAttribute("data-ready", "true");
   await page.getByRole("button", { name: "Open settings" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await page.getByRole("button", { name: "Full", exact: true }).click();
+  await page.getByRole("button", { name: "Light", exact: true }).click();
   await expect(page.locator('[data-quality="light"]')).toHaveCount(1);
   await expect(sky.locator('[data-sky-layer="sky"] img')).toHaveCSS(
     "filter",

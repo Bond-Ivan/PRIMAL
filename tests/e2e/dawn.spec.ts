@@ -387,6 +387,38 @@ test("Quality light and reduced motion keep the static scene usable", async ({
   await expect(page.getByRole("button", { name: /field note/i })).toBeVisible();
 });
 
+test("static first screen separates its introduction, chapter title and controls", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+    [320, 568],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#dawn-of-titans")).toHaveAttribute(
+      "data-motion",
+      "off",
+    );
+    const positions = await page.evaluate(() => {
+      const rect = (selector: string) =>
+        document.querySelector(selector)!.getBoundingClientRect();
+      return {
+        beginBottom: rect("[data-hero-copy] button").bottom,
+        chapterTop: rect("[data-chapter-copy]").top,
+        chapterBottom: rect("[data-chapter-copy]").bottom,
+        actionsTop: rect("[data-exploration-actions]").top,
+      };
+    });
+    expect(positions.chapterTop).toBeGreaterThanOrEqual(positions.beginBottom);
+    expect(positions.actionsTop).toBeGreaterThanOrEqual(
+      positions.chapterBottom,
+    );
+  }
+});
+
 test("living water and foliage run at rest and stop with the scene", async ({
   page,
 }) => {

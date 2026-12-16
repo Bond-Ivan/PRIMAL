@@ -164,7 +164,7 @@ test("registered animal masks share their artwork transforms", async ({
   }
   await expect(
     scene.locator('[data-river-world] [data-river-layer="base"] img'),
-  ).toHaveCount(1);
+  ).toHaveCount(2);
 });
 
 test("shared river camera keeps anatomical and water contacts registered at every pointer extreme", async ({
@@ -379,7 +379,7 @@ test("covered sky exit hands off to the river and reverses", async ({
     });
   });
   await expect(sky).toHaveAttribute("data-wing-active", "true");
-  await scene.scrollIntoViewIfNeeded();
+  await seek(page, 0);
   await expect(scene).toBeInViewport();
   await expect(
     scene.locator('[data-river-world] [data-river-layer="base"] img').first(),

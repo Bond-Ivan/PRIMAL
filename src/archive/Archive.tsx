@@ -110,7 +110,7 @@ function Exhibit({
               Explore exhibit <span aria-hidden="true">→</span>
             </Link>
             <a
-              href={`/#${chapter.slug}`}
+              href={`${import.meta.env.BASE_URL}#${chapter.slug}`}
               aria-label={`Explore ${entry.displayName} in Chapter ${String(chapter.id).padStart(2, "0")}: ${chapter.title}`}
             >
               Explore chapter <span aria-hidden="true">↗</span>

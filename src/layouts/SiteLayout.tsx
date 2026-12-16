@@ -238,7 +238,7 @@ export function MobileMenu({
               {scenes.map((scene) => (
                 <a
                   key={scene.id}
-                  href={`/#${scene.slug}`}
+                  href={`${import.meta.env.BASE_URL}#${scene.slug}`}
                   aria-current={activeId === scene.id ? "location" : undefined}
                   onClick={navigateFromMenu}
                 >

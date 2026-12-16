@@ -52,7 +52,7 @@ test("eyes emerge before the head and the jaws arrive as a distinct reversible s
   ).toHaveCSS("mask-image", /radial-gradient/);
   await expect(canvas).toHaveAttribute("data-water-state", "ready");
   const proxyMask = scene.locator(
-    '[data-river-layer="base"] img[data-river-mask="crocodilian-proxy-water-mask"]',
+    '[data-river-layer="base"] img[data-river-mask="river-surface-mask"]',
   );
   await expect(proxyMask).toHaveJSProperty("naturalWidth", 1672);
   const maskCoverage = await proxyMask.evaluate((image) => {
@@ -68,8 +68,8 @@ test("eyes emerge before the head and the jaws arrive as a distinct reversible s
     ];
   });
   expect(maskCoverage[0]).toBeGreaterThan(245); // Open water.
-  expect(maskCoverage[1]).toBe(0); // Dry foreground rock.
-  expect(maskCoverage[2]).toBe(0); // Left bank.
+  expect(maskCoverage[1]).toBeLessThan(16); // Dry foreground rock.
+  expect(maskCoverage[2]).toBeLessThan(16); // Left bank.
   await seek(page, 0.22);
   await expect(scene).toHaveAttribute("data-croc-beat", "eyes");
   const early = await scene.evaluate((node) => {
