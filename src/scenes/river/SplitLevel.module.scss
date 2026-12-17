@@ -4,23 +4,23 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent calc(var(--split-reveal-top, 105%) - 2%),
-    #000 calc(var(--split-reveal-top, 105%) + 2%)
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent calc(var(--split-reveal-top, 105%) - 2%),
-    #000 calc(var(--split-reveal-top, 105%) + 2%)
-  );
+  // A moving full-viewport alpha mask can drop the entire incoming scene
+  // for a frame on Retina Chrome. Keep the reveal a simple rectangular clip.
+  clip-path: inset(clamp(0%, var(--split-reveal-top, 105%), 100%) 0 0);
   background: #092e31
     url("/assets-optimized/scene-04/underwater-depth/clean-water-base.png")
     center / cover no-repeat;
 }
-.scene[data-split-fully-revealed="true"] {
-  -webkit-mask-image: none;
-  mask-image: none;
+
+.scene[data-split-motion="true"] {
+  .splitImage,
+  .rockArt {
+    will-change: transform;
+  }
+  .deepScene,
+  .rockPlanes {
+    will-change: opacity;
+  }
 }
 
 .world,

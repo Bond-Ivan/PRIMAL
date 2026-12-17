@@ -26,6 +26,12 @@
   max-width: none;
 }
 
+// Keep the scale animation on the compositor. Re-rasterizing the rock
+// cutouts at every zoom step can leave one of them empty for a frame.
+.stage[data-depth-motion="true"] [data-depth-layer] {
+  will-change: transform;
+}
+
 .base {
   z-index: 0;
 }
@@ -65,7 +71,6 @@
   background:
     radial-gradient(ellipse at 56% 57%, #0e62522b, transparent 42%),
     linear-gradient(180deg, transparent 38%, #052c2c26 88%);
-  mix-blend-mode: multiply;
 }
 .far {
   z-index: 3;
@@ -88,7 +93,6 @@
     linear-gradient(110deg, transparent 27%, #ffe7a414 35%, transparent 43%),
     linear-gradient(106deg, transparent 37%, #e7dfad0c 42%, transparent 48%);
   clip-path: polygon(0 0, 80% 0, 100% 80%, 0 89%);
-  mix-blend-mode: screen;
   opacity: 0.65;
   transform-origin: 28% 0;
 }

@@ -1,7 +1,14 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { chapterScrollProgress } from "./riverChapterTimeline";
 import { createUnderwaterDepthRuntime } from "./underwaterDepthRuntime";
+import { SceneryCanvas } from "../SceneryCanvas";
 import styles from "./UnderwaterDepth.module.scss";
+
+const foreground = [
+  ['[data-depth-layer="left"]'],
+  ['[data-depth-layer="right"]'],
+  ['[data-depth-layer="stones"]', "source-over", "bottom"],
+] as const;
 
 const root = "/assets-optimized/scene-04/underwater-depth";
 const art = (name: string) => `${root}/${name}`;
@@ -259,6 +266,9 @@ export function UnderwaterDepthEpisode({
           alt=""
           draggable="false"
         />
+        {active && near && (
+          <SceneryCanvas planes={foreground} moving={visible} zIndex={11} />
+        )}
         <div className={styles.vignette} />
       </div>
     </div>

@@ -56,6 +56,14 @@
   inset: 0;
 }
 
+.scene[data-ocean-running="true"] .layer {
+  .scroll,
+  .pointer,
+  .idle {
+    will-change: transform;
+  }
+}
+
 .scroll {
   transform: translate3d(
       var(--ocean-scroll-x, 0px),
@@ -101,6 +109,8 @@
   object-fit: cover;
 }
 
+// Keep the moving light local to its plate. Screen blending across masked
+// layers makes Chrome recompose the background and both rock faces on scroll.
 .sunRays {
   background:
     linear-gradient(
@@ -118,7 +128,6 @@
   mask-image: linear-gradient(#000 0%, transparent 64%);
   opacity: var(--ocean-sun-opacity, 0);
   transform: translateX(var(--ocean-sun-x, 0px));
-  mix-blend-mode: screen;
 }
 
 .caustics {
@@ -158,7 +167,6 @@
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   opacity: var(--ocean-caustic-opacity, 0);
-  mix-blend-mode: screen;
 }
 
 .atmosphereCanvas {

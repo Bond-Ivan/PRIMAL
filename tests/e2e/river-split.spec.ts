@@ -325,15 +325,7 @@ test("Motion off rebuilds the static split frame after leaving and returning to 
     )
     .toBeGreaterThan(0);
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-  await expect
-    .poll(async () =>
-      split.evaluate((node) =>
-        Number.parseFloat(
-          getComputedStyle(node).getPropertyValue("--split-reveal-top"),
-        ),
-      ),
-    )
-    .toBeGreaterThan(100);
+  await expect(split).toHaveCount(0);
   await seek(page, 0.75);
   await expect(split).toHaveAttribute("data-split-render", "ready");
   await expectSinglePlate(split, "between");
@@ -588,6 +580,8 @@ test("the crocodilian yields once to the surface as the chapter scrolls forward 
   const samples: { progress: number; revealTop: number; copy: string }[] = [];
 
   await seek(page, 0.35);
+  await expect(split).toHaveCount(0);
+  await seek(page, 0.55);
   await expect(
     split.locator("[data-split-image], [data-deep-image]"),
   ).toHaveCount(2);

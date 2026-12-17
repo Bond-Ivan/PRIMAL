@@ -1,6 +1,10 @@
 import { useLayoutEffect, useRef } from "react";
 
-type Plane = readonly [selector: string, blend?: GlobalCompositeOperation];
+type Plane = readonly [
+  selector: string,
+  blend?: GlobalCompositeOperation,
+  crop?: "bottom",
+];
 
 // Keep each plane's camera, pointer and scroll transforms as the source of
 // geometry. Present their pixels together, bounded by the visible frame even
@@ -8,9 +12,11 @@ type Plane = readonly [selector: string, blend?: GlobalCompositeOperation];
 export function SceneryCanvas({
   planes,
   moving,
+  zIndex = 1,
 }: {
   planes: readonly Plane[];
   moving: boolean;
+  zIndex?: number;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
@@ -18,9 +24,10 @@ export function SceneryCanvas({
     const parent = canvas.parentElement!;
     const context = canvas.getContext("2d");
     if (!context) return;
-    const sources = planes.map(([selector, blend = "source-over"]) => ({
+    const sources = planes.map(([selector, blend = "source-over", crop]) => ({
       image: parent.querySelector<HTMLImageElement>(selector)!,
       blend,
+      crop,
     }));
     if (sources.some(({ image }) => !image)) return;
     let frame = 0;
@@ -60,10 +67,34 @@ export function SceneryCanvas({
       if (canvas.height !== h) canvas.height = h;
       context.setTransform(w / box.width, 0, 0, h / box.height, 0, 0);
       context.clearRect(0, 0, box.width, box.height);
-      sources.forEach(({ image, blend }, i) => {
+      sources.forEach(({ image, blend, crop }, i) => {
         context.globalCompositeOperation = blend;
         const [x, y, width, height] = positions[i];
-        context.drawImage(image, x, y, width, height);
+        // Mobile riverbed artwork is cropped to the bottom center.
+        if (
+          crop === "bottom" &&
+          getComputedStyle(image).objectFit === "cover"
+        ) {
+          const scale = Math.max(
+            width / image.naturalWidth,
+            height / image.naturalHeight,
+          );
+          const sw = width / scale;
+          const sh = height / scale;
+          context.drawImage(
+            image,
+            (image.naturalWidth - sw) / 2,
+            image.naturalHeight - sh,
+            sw,
+            sh,
+            x,
+            y,
+            width,
+            height,
+          );
+        } else {
+          context.drawImage(image, x, y, width, height);
+        }
       });
       if (!previous) {
         for (const { image } of sources) image.style.visibility = "hidden";
@@ -104,7 +135,7 @@ export function SceneryCanvas({
         width: "100%",
         height: "100%",
         pointerEvents: "none",
-        zIndex: 1,
+        zIndex,
         visibility: "hidden",
       }}
     />

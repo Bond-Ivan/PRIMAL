@@ -117,7 +117,8 @@ test("one mesh, registered masks and nature continue at a fixed Leviathan camera
       ).transform,
       caustics: getComputedStyle(
         node.querySelector('[data-ocean-caustics="midground"]')!,
-      ).backgroundPosition,
+        "::before",
+      ).transform,
     }));
   const before = await values();
   await page.waitForTimeout(1500);
