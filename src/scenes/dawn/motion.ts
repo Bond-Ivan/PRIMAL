@@ -70,6 +70,7 @@ export function createDawnTimeline(
       x: pose.x * width,
       y: pose.y * height,
       scale: pose.zoom,
+      force3D: false,
     });
     for (const name of dawnDepthNames) {
       const depth = dawnDepth[name].scrollDepth;
@@ -85,6 +86,7 @@ export function createDawnTimeline(
               ? 0.07 * reveal * height
               : 0),
         scale: 1 + (pose.zoom - 1) * depth,
+        force3D: false,
       });
     }
     section.dataset.cameraZoom = pose.zoom.toFixed(3);
@@ -296,7 +298,7 @@ export function startPointerMotion(
         factor;
       const y =
         (corner ? (current.y + 1) / 2 : current.y) * motion.pointerY * factor;
-      node.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+      node.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
     }
     frame = requestAnimationFrame(tick);
   };

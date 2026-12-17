@@ -56,7 +56,11 @@ export function useIdleCamera(
         ? 1.01 + 0.004 * Math.sin(t * 0.22 + 0.5)
         : 1.018 + 0.009 * Math.sin(t * 0.22 + 0.5);
       const scale = 1 + (baseScale - 1) * clearance;
-      node.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      const translate =
+        scene === "dawn"
+          ? `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`
+          : `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+      node.style.transform = `${translate} scale(${scale.toFixed(4)})`;
       node.dataset.idleTime = String(elapsed);
       node.dataset.idleFrame = String(++count);
       frame = requestAnimationFrame(tick);

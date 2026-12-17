@@ -174,23 +174,17 @@ function GroundedWorld({
                 <SceneImage layer={baseLayer} onBaseReady={onBaseReady} />
               </div>
               <div
-                className={`${styles.terrainSurface} ${depthReady ? styles.depthReady : ""}`}
+                className={styles.terrainSurface}
                 data-layer="terrain-surface"
                 data-terrain="river ridge jungle cliff bank"
               >
-                <picture>
-                  <source
-                    srcSet="/assets-optimized/scene-01/s01-terrain-v2.webp"
-                    type="image/webp"
-                  />
-                  <img
-                    src="/scene-01/s01-terrain-v2.png"
-                    alt=""
-                    decoding="async"
-                    loading="eager"
-                    onLoad={() => onDepthLoaded("terrain")}
-                  />
-                </picture>
+                <img
+                  className={styles.terrainPreload}
+                  src="/assets-optimized/scene-01/s01-terrain-v2.webp"
+                  alt=""
+                  decoding="async"
+                  onLoad={() => onDepthLoaded("terrain")}
+                />
                 <LivingWaterV2 active={ambientActive && depthReady} />
               </div>
               <div

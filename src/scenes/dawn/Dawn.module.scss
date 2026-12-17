@@ -15,13 +15,11 @@
 .stage {
   position: absolute;
   inset: 0;
-  perspective: 1100px;
   overflow: hidden;
 }
 .position {
   position: absolute;
   pointer-events: none;
-  transform-style: preserve-3d;
 }
 .scrollTransform,
 .pointerTransform,
@@ -41,14 +39,10 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transform-style: preserve-3d;
 }
 .worldCamera {
   z-index: 0;
   transform-origin: 59% 84%;
-}
-.worldIdle {
-  will-change: transform;
 }
 .valleyBase {
   position: absolute;
@@ -710,7 +704,7 @@
 // Stage 11.4.1: every supplied image retains its 1672 × 941 registration.
 .registeredFrame {
   position: absolute;
-  width: max(100vw, 177.683svh);
+  width: max(104vw, 184.79svh);
   aspect-ratio: 1672 / 941;
   height: auto;
   left: 50%;
@@ -781,16 +775,23 @@
 }
 .fallbackHidden {
   visibility: hidden;
-  transition: visibility 0s linear 0.36s;
 }
-.terrainSurface,
 .valleyMist {
   opacity: 0;
   transition: opacity 0.35s ease;
 }
-.terrainSurface.depthReady,
 .valleyMist.depthReady {
   opacity: 1;
+}
+.terrainSurface {
+  // Keep the terrain on the camera with the animals, but paint it as a
+  // background rather than an independently composited, oversized <img>.
+  background-image: url("/assets-optimized/scene-01/s01-terrain-v2.webp");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.terrainPreload {
+  display: none;
 }
 .valleyMist {
   z-index: 1;
