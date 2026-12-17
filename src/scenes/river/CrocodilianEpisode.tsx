@@ -1,3 +1,5 @@
+import { SceneryCanvas } from "../SceneryCanvas";
+import { riverPlanes } from "./riverConfig";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { usePreferences } from "../../features/preferences";
 import { RIVER_ASSET_ROOT, riverLayers } from "./riverConfig";
@@ -192,7 +194,7 @@ export function CrocodilianEpisode({
           (pointer.current.targetX - pointer.current.x) * ease;
         pointer.current.y +=
           (pointer.current.targetY - pointer.current.y) * ease;
-      } else pointer.current.x = pointer.current.y = 0;
+      } else if (!running) pointer.current.x = pointer.current.y = 0;
       const idleX =
         running && !freezeCamera
           ? Math.sin(time * 0.31) * (compact ? 1.3 : 2.5)
@@ -383,6 +385,10 @@ export function CrocodilianEpisode({
               <div className={styles.scroll}>
                 <div className={styles.pointer}>
                   <div className={styles.idle} data-croc-space>
+                    <SceneryCanvas
+                      planes={riverPlanes}
+                      moving={inView && visible && motionEnabled && !reduced}
+                    />
                     <div className={styles.base} data-river-layer="base">
                       <div className={styles.baseFrame}>
                         <img
@@ -400,6 +406,7 @@ export function CrocodilianEpisode({
                     </div>
                     <div
                       className={`${styles.baseFrame} ${styles.skyClouds}`}
+                      data-clouds
                       aria-hidden="true"
                     >
                       <img src={mask("sky-clouds")} alt="" draggable="false" />

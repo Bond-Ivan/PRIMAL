@@ -7,6 +7,7 @@ import {
   type RefObject,
 } from "react";
 import { chapterCount, getScene } from "../config/scenes";
+import { useNearViewport } from "../hooks/useNearViewport";
 import { useIdleCamera } from "../animations/useIdleCamera";
 import { usePreferences } from "../features/preferences";
 import {
@@ -27,6 +28,13 @@ import { fieldNotes, type NoteId } from "./dawn/exploration/content";
 import { useDiscoveryProgress } from "./dawn/exploration/progress";
 import styles from "./dawn/Dawn.module.scss";
 
+import { SceneryCanvas } from "./SceneryCanvas";
+const dawnPlanes = [
+  ['[data-scroll-layer="v2-sky"] img'],
+  ['[data-scroll-layer="v2-distant"] img'],
+  ['[data-scroll-layer="v2-right"] img'],
+  ['[data-layer="terrain-surface"] img'],
+] as const;
 const scene = getScene(1);
 const critical = new Set([
   "valley-base",
@@ -157,6 +165,9 @@ function GroundedWorld({
 }) {
   return (
     <>
+      {depthReady && (
+        <SceneryCanvas planes={dawnPlanes} moving={ambientActive} />
+      )}
       <DepthPlane name="sky" ready={depthReady} onLoaded={onDepthLoaded} />
       <DepthPlane name="distant" ready={depthReady} onLoaded={onDepthLoaded} />
       <DepthPlane name="right" ready={depthReady} onLoaded={onDepthLoaded} />
@@ -174,12 +185,12 @@ function GroundedWorld({
                 <SceneImage layer={baseLayer} onBaseReady={onBaseReady} />
               </div>
               <div
-                className={styles.terrainSurface}
+                className={`${styles.terrainSurface} ${depthReady ? styles.depthReady : ""}`}
                 data-layer="terrain-surface"
                 data-terrain="river ridge jungle cliff bank"
               >
                 <img
-                  className={styles.terrainPreload}
+                  className={styles.terrainImage}
                   src="/assets-optimized/scene-01/s01-terrain-v2.webp"
                   alt=""
                   decoding="async"
@@ -263,7 +274,8 @@ function useReducedMotion() {
 
 export function Scene01DawnOfTitans() {
   const idleRef = useRef<HTMLDivElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
+  const { ref: sectionRef, near: resident } =
+    useNearViewport<HTMLElement>(true);
   const viewportRef = useRef<HTMLDivElement>(null);
   const panelScrollRef = useRef(0);
   const focusReturnRef = useRef<HTMLElement | null>(null);
@@ -352,7 +364,7 @@ export function Scene01DawnOfTitans() {
       setPhase("Awakening");
     });
     return () => cancelAnimationFrame(frame);
-  }, [animate]);
+  }, [sectionRef, animate]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -363,7 +375,7 @@ export function Scene01DawnOfTitans() {
     );
     observer.observe(section);
     return () => observer.disconnect();
-  }, []);
+  }, [sectionRef]);
   useEffect(() => {
     const update = () => setTabVisible(!document.hidden);
     document.addEventListener("visibilitychange", update);
@@ -387,7 +399,7 @@ export function Scene01DawnOfTitans() {
     )
       return;
     return startPointerMotion(sectionRef.current, scene.layers);
-  }, [animate, near, tabVisible, panel, baseReady]);
+  }, [sectionRef, animate, near, tabVisible, panel, baseReady]);
   useEffect(() => {
     if (animate) return;
     sectionRef.current
@@ -395,7 +407,7 @@ export function Scene01DawnOfTitans() {
       .forEach((node) => {
         node.style.transform = "";
       });
-  }, [animate]);
+  }, [sectionRef, animate]);
 
   useEffect(() => {
     if (animate) return;
@@ -407,7 +419,7 @@ export function Scene01DawnOfTitans() {
     window.addEventListener("scroll", update, { passive: true });
     update();
     return () => window.removeEventListener("scroll", update);
-  }, [animate, exploreChapter]);
+  }, [sectionRef, animate, exploreChapter]);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -440,7 +452,7 @@ export function Scene01DawnOfTitans() {
       delete section.dataset.timelineReady;
       cleanup();
     };
-  }, [animate, baseReady, exploreChapter]);
+  }, [sectionRef, animate, baseReady, exploreChapter]);
 
   const begin = () => {
     const section = sectionRef.current;
@@ -459,7 +471,7 @@ export function Scene01DawnOfTitans() {
       aria-label="Dawn of Titans"
     >
       <div id="dawn-viewport" ref={viewportRef} className={styles.viewport}>
-        <div className={styles.stage}>
+        <div className={styles.stage} hidden={!resident}>
           <GroundedWorld
             baseReady={baseReady}
             onBaseReady={() => setBaseReady(true)}

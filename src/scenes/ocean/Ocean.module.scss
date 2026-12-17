@@ -122,26 +122,35 @@
 }
 
 .caustics {
-  background-image:
-    repeating-linear-gradient(
-      108deg,
-      transparent 0 36px,
-      rgba(214, 245, 224, 0.26) 38px 39px,
-      transparent 42px 74px
-    ),
-    repeating-linear-gradient(
-      16deg,
-      transparent 0 28px,
-      rgba(183, 230, 218, 0.13) 30px,
-      transparent 32px 65px
-    );
-  background-size:
-    150px 160px,
-    190px 180px;
-  background-position:
-    var(--ocean-caustic-x, 0px) var(--ocean-caustic-y, 0px),
-    calc(0px - var(--ocean-caustic-x, 0px))
-      calc(var(--ocean-caustic-y, 0px) * 0.7);
+  overflow: hidden;
+}
+.caustics::before,
+.caustics::after {
+  content: "";
+  position: absolute;
+  inset: -190px;
+}
+.caustics::before {
+  transform: translate(var(--ocean-caustic-x), var(--ocean-caustic-y));
+  background-image: repeating-linear-gradient(
+    108deg,
+    transparent 0 36px,
+    rgba(214, 245, 224, 0.26) 38px 39px,
+    transparent 42px 74px
+  );
+  background-size: 150px 160px;
+}
+.caustics::after {
+  transform: translate(var(--ocean-caustic-x2), var(--ocean-caustic-y2));
+  background-image: repeating-linear-gradient(
+    16deg,
+    transparent 0 28px,
+    rgba(183, 230, 218, 0.13) 30px,
+    transparent 32px 65px
+  );
+  background-size: 190px 180px;
+}
+.caustics {
   -webkit-mask-image: var(--ocean-caustic-mask);
   mask-image: var(--ocean-caustic-mask);
   -webkit-mask-size: 100% 100%;

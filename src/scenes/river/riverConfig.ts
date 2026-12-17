@@ -49,3 +49,20 @@ export const riverLayers = [
 
 export type RiverMotionLayerId = (typeof riverLayers)[number]["id"];
 export type RiverArtLayerId = "base" | "far" | "near" | "canopy";
+
+export const riverPlanes = [
+  ['[data-river-layer="base"] img'],
+  ["[data-clouds] img"],
+  [
+    '[data-river-motion="mountainFar"] img, [data-croc-motion="mountainFar"] img',
+    "darken",
+  ],
+  [
+    '[data-river-motion="mountainMid"] img, [data-croc-motion="mountainMid"] img',
+    "darken",
+  ],
+  [
+    '[data-river-motion="mountainNear"] img, [data-croc-motion="mountainNear"] img',
+    "darken",
+  ],
+] as const;

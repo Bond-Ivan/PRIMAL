@@ -112,8 +112,9 @@ export function Scene02TheAncientForest() {
   const animate = motionEnabled && quality === "full" && !reduced;
   const ambient = animate && near && visible && panel === null;
   useIdleCamera(idleRef, animate, ambient, "forest");
-  const active = forestPhases[phase - 1];
-  const waterPhase = waterPhases[phase - 1];
+  const displayedPhase = readyPhase > 0 ? readyPhase : phase;
+  const active = forestPhases[displayedPhase - 1];
+  const waterPhase = waterPhases[displayedPhase - 1];
   const discoveries = forestNotes.filter((note) =>
     progress.discoveredNoteIds.includes(note.id),
   ).length;
@@ -342,7 +343,7 @@ export function Scene02TheAncientForest() {
       ref={sectionRef}
       className={`${styles.scene} ${ambient ? styles.playing : ""}`}
       data-scene="02"
-      data-phase-index={phase}
+      data-phase-index={displayedPhase}
       data-phase={active.title}
       data-progress="0"
       data-motion={animate ? "enabled" : "off"}
@@ -375,7 +376,7 @@ export function Scene02TheAncientForest() {
               {waterPhase && (
                 <ForestWater phase={waterPhase} active={ambient} />
               )}
-              {phase === 2 && (
+              {displayedPhase === 2 && (
                 <>
                   <Figure
                     name="s02-ornitholestes"
@@ -389,7 +390,7 @@ export function Scene02TheAncientForest() {
                   />
                 </>
               )}
-              {phase === 3 && (
+              {displayedPhase === 3 && (
                 <>
                   <div className={styles.streamGlints} aria-hidden="true" />
                   <div className={styles.streamMist} aria-hidden="true" />
@@ -430,12 +431,12 @@ export function Scene02TheAncientForest() {
         <div className={styles.forestHaze} aria-hidden="true" />
         <div
           className={styles.transitionCurtain}
-          data-phase-ready={readyPhase === phase}
+          data-phase-ready={readyPhase > 0}
           aria-hidden="true"
         />
         <ForestHotspots
           viewportRef={viewportRef}
-          phase={phase}
+          phase={displayedPhase}
           active={near && visible && panel === null}
           discovered={progress.discoveredNoteIds}
           onSelect={openNote}
@@ -446,38 +447,40 @@ export function Scene02TheAncientForest() {
           enabled={lens}
           onToggle={toggleLens}
         />
-        <div className={styles.copy} key={phase}>
+        <div className={styles.copy} key={displayedPhase}>
           <p className={styles.overline}>THE JURASSIC / CHAPTER 02</p>
           <h2>{active.title}</h2>
           <p>{active.description}</p>
-          {phase === 1 && (
+          {displayedPhase === 1 && (
             <p className={styles.detail}>
               Footprints can reveal clues about movement, foot shape and
               behaviour. Identifying the exact animal that made a fossil track
               is often difficult.
             </p>
           )}
-          {phase === 3 && (
+          {displayedPhase === 3 && (
             <p className={styles.detail}>
               A local streamside habitat, shown as an artistic reconstruction.
             </p>
           )}
         </div>
-        {phase > 0 && phase < 4 && (
+        {displayedPhase > 0 && displayedPhase < 4 && (
           <div className={styles.actions}>
-            {phase >= 2 && (
+            {displayedPhase >= 2 && (
               <button
                 type="button"
                 onClick={() =>
                   openNote(
-                    phase === 3 ? "forest-glyptops" : "forest-dryosaurus-speed",
+                    displayedPhase === 3
+                      ? "forest-glyptops"
+                      : "forest-dryosaurus-speed",
                   )
                 }
               >
                 FIELD NOTES <small>{discoveries} / 5 discoveries</small>
               </button>
             )}
-            {(phase === 1 || phase === 3) && (
+            {(displayedPhase === 1 || displayedPhase === 3) && (
               <button type="button" aria-pressed={lens} onClick={toggleLens}>
                 {lens ? "CLOSE LENS" : "DISCOVERY LENS"}{" "}
                 <small>
@@ -487,12 +490,12 @@ export function Scene02TheAncientForest() {
                 </small>
               </button>
             )}
-            {phase >= 2 && (
+            {displayedPhase >= 2 && (
               <button type="button" onClick={() => openPanel("compare")}>
                 COMPARE SCALE
               </button>
             )}
-            {phase >= 2 && (
+            {displayedPhase >= 2 && (
               <button type="button" onClick={() => openPanel("journal")}>
                 EXPEDITION JOURNAL
               </button>
@@ -504,12 +507,12 @@ export function Scene02TheAncientForest() {
             02 <b /> {String(chapterCount).padStart(2, "0")}
           </span>
           <span>{active.title.toUpperCase()}</span>
-          <button type="button" onClick={() => goTo(phase + 1)}>
+          <button type="button" onClick={() => goTo(displayedPhase + 1)}>
             SCROLL TO EXPLORE <span aria-hidden="true">↓</span>
           </button>
         </div>
       </div>
-      {(phase === 1 || phase === 3) && (
+      {(displayedPhase === 1 || displayedPhase === 3) && (
         <div className={styles.dew} aria-hidden="true">
           <i />
           <i />

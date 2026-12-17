@@ -1,3 +1,5 @@
+import { SceneryCanvas } from "./SceneryCanvas";
+import { riverPlanes } from "./river/riverConfig";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useNearViewport } from "../hooks/useNearViewport";
 import { chapterCount } from "../config/scenes";
@@ -189,12 +191,12 @@ export function Scene04RiverOfArmor() {
   const [phase, setPhase] = useState<RiverPhase>(1);
   const [activeCopy, setActiveCopy] = useState<ChapterCopy>("river");
   const activeCopyRef = useRef(activeCopy);
-  const [crocodilianMounted, setCrocodilianMounted] = useState(false);
-  const crocodilianMountedRef = useRef(false);
+  const [splitMounted, setSplitMounted] = useState(false);
+  const splitMountedRef = useRef(false);
   const [riverVisualActive, setRiverVisualActive] = useState(true);
   const riverVisualActiveRef = useRef(true);
-  const [crocodilianVisualActive, setCrocodilianVisualActive] = useState(true);
-  const crocodilianVisualActiveRef = useRef(true);
+  const [crocodilianVisualActive, setCrocodilianVisualActive] = useState(false);
+  const crocodilianVisualActiveRef = useRef(false);
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(!document.hidden);
   const [reduced, setReduced] = useState(
@@ -296,7 +298,7 @@ export function Scene04RiverOfArmor() {
     section
       .querySelector<HTMLElement>('[data-scene="04-crocodilian"]')
       ?.toggleAttribute("data-croc-freeze-camera", freeze);
-  }, [ref, panel, hovered, crocodilianMounted]);
+  }, [ref, panel, hovered, crocodilianVisualActive]);
 
   useEffect(() => {
     if (!near || ready) return;
@@ -316,8 +318,6 @@ export function Scene04RiverOfArmor() {
         mask("triceratops-near-reflection-mask"),
         approved("a01"),
         approved("a02"),
-        approved("split-fishless"),
-        approved("underwater-fishless"),
       ].map((src) => {
         const image = new Image();
         image.src = src;
@@ -415,12 +415,19 @@ export function Scene04RiverOfArmor() {
       if (running) natureTime.current += elapsed;
       const time = natureTime.current;
       const chapter = sampleRiverChapter(chapterScrollProgress(section));
-      const riverVisible = chapter.handoff < 1;
+      // Keep a short buffer beyond each wipe for reverse scrolling.
+      const riverVisible = chapter.progress < 0.45;
+      const splitNear = chapter.progress > 0.48;
+      if (splitNear !== splitMountedRef.current) {
+        splitMountedRef.current = splitNear;
+        setSplitMounted(splitNear);
+      }
       if (riverVisible !== riverVisualActiveRef.current) {
         riverVisualActiveRef.current = riverVisible;
         setRiverVisualActive(riverVisible);
       }
-      const crocodilianVisible = chapter.splitHandoff < 1;
+      const crocodilianVisible =
+        chapter.progress > 0.14 && chapter.progress < 0.79;
       if (crocodilianVisible !== crocodilianVisualActiveRef.current) {
         crocodilianVisualActiveRef.current = crocodilianVisible;
         setCrocodilianVisualActive(crocodilianVisible);
@@ -440,10 +447,6 @@ export function Scene04RiverOfArmor() {
       if (chapter.copy !== activeCopyRef.current) {
         activeCopyRef.current = chapter.copy;
         setActiveCopy(chapter.copy);
-      }
-      if (chapter.legacyProgress > 0.3 && !crocodilianMountedRef.current) {
-        crocodilianMountedRef.current = true;
-        setCrocodilianMounted(true);
       }
       viewport.style.setProperty(
         "--chapter-handoff",
@@ -500,7 +503,7 @@ export function Scene04RiverOfArmor() {
           (pointer.current.targetX - pointer.current.x) * ease;
         pointer.current.y +=
           (pointer.current.targetY - pointer.current.y) * ease;
-      } else {
+      } else if (!running) {
         pointer.current.x = pointer.current.y = 0;
       }
       const wind = running
@@ -646,7 +649,7 @@ export function Scene04RiverOfArmor() {
       data-progress="0"
       aria-labelledby="river-title"
     >
-      <div className={styles.viewport} data-river-viewport>
+      <div className={styles.viewport} data-river-viewport data-resident={near}>
         {near && ready && riverVisualActive && (
           <div className={styles.world} data-river-world>
             <div
@@ -657,6 +660,10 @@ export function Scene04RiverOfArmor() {
               <div className={styles.scroll}>
                 <div className={styles.pointer}>
                   <div className={styles.idle}>
+                    <SceneryCanvas
+                      planes={riverPlanes}
+                      moving={inView && visible && motionEnabled && !reduced}
+                    />
                     <RiverArtLayer id="base">
                       <div
                         className={styles.registeredFrame}
@@ -677,6 +684,7 @@ export function Scene04RiverOfArmor() {
                     </RiverArtLayer>
                     <div
                       className={`${styles.registeredFrame} ${styles.skyClouds}`}
+                      data-clouds
                       aria-hidden="true"
                     >
                       <img src={mask("sky-clouds")} alt="" draggable="false" />
@@ -739,17 +747,21 @@ export function Scene04RiverOfArmor() {
             </DepthLayer>
           </div>
         )}
-        <CrocodilianEpisode
-          chapterRef={ref}
-          chapterTimeRef={natureTime}
-          near={near && crocodilianMounted && crocodilianVisualActive}
-        />
-        <SplitLevelEpisode
-          chapterRef={ref}
-          chapterTimeRef={natureTime}
-          near={near}
-          inspection={panel !== null || hovered}
-        />
+        {near && crocodilianVisualActive && (
+          <CrocodilianEpisode
+            chapterRef={ref}
+            chapterTimeRef={natureTime}
+            near={near}
+          />
+        )}
+        {near && splitMounted && (
+          <SplitLevelEpisode
+            chapterRef={ref}
+            chapterTimeRef={natureTime}
+            near={near}
+            inspection={panel !== null || hovered}
+          />
+        )}
         <RiverHotspots
           chapterRef={ref}
           active={museumVisible}

@@ -3,17 +3,9 @@
   z-index: 5;
   inset: 0;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    100deg,
-    transparent calc(var(--chapter-wipe-x, 120%) - 18%),
-    #000 calc(var(--chapter-wipe-x, 120%) + 18%)
-  );
-  mask-image: linear-gradient(
-    100deg,
-    transparent calc(var(--chapter-wipe-x, 120%) - 18%),
-    #000 calc(var(--chapter-wipe-x, 120%) + 18%)
-  );
   pointer-events: none;
+  opacity: var(--croc-opacity, 1);
+  mask-image: var(--croc-mask, none);
 }
 .viewport {
   position: absolute;

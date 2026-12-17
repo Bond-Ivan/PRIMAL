@@ -53,7 +53,7 @@ export function Scene03MastersOfTheSky() {
   const { motionEnabled } = usePreferences();
   const { progress, discover, exploreChapter } = useDiscoveryProgress();
   const { running, phase, inspectionAvailable, inspectionInteractive } =
-    useSkyAnimation(ref, ready, near, panel !== null || hovered);
+    useSkyAnimation(ref, ready && near, near, panel !== null || hovered);
   const discoveries = skyNotes.filter((note) =>
     progress.discoveredNoteIds.includes(note.id),
   ).length;
@@ -97,10 +97,8 @@ export function Scene03MastersOfTheSky() {
     if (window.location.hash !== "#masters-of-the-sky") return;
     const jump = () => ref.current?.scrollIntoView({ behavior: "instant" });
     const frame = window.requestAnimationFrame(jump);
-    const settle = window.setTimeout(jump, 400);
     return () => {
       window.cancelAnimationFrame(frame);
-      window.clearTimeout(settle);
     };
   }, [ref]);
 
@@ -137,7 +135,7 @@ export function Scene03MastersOfTheSky() {
       aria-labelledby="sky-title"
     >
       <div className={styles.viewport} data-sky-viewport>
-        <SkyEnvironment ready={ready} />
+        <SkyEnvironment ready={ready && near} />
         <div className={styles.copy} data-sky-copy-phase={phase}>
           <p className={styles.overline}>THE CRETACEOUS / CHAPTER 03</p>
           <div className={styles.copyBeat} key={phase}>

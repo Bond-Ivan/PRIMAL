@@ -178,3 +178,24 @@ test("legacy crocodilian hash lands inside Chapter 04 and responsive views have 
     }
   }
 });
+
+test("River loads episodes on approach and restores the moving landscape on return", async ({
+  page,
+}) => {
+  const chapter = await enter(page);
+  const scenery = chapter.locator("[data-river-world] canvas[data-scenery]");
+  await expect(scenery).toBeVisible();
+  await expect(
+    chapter.locator("[data-croc-world], [data-split-level]"),
+  ).toHaveCount(0);
+  await seek(page, 0.8);
+  await expect(
+    chapter.locator("[data-croc-world] canvas[data-scenery]"),
+  ).toBeVisible();
+  await expect(chapter.locator("[data-split-level]")).toHaveCount(1);
+  await seek(page, 0.1);
+  await expect(scenery).toBeVisible();
+  await expect(
+    chapter.locator("[data-croc-world], [data-split-level]"),
+  ).toHaveCount(0);
+});

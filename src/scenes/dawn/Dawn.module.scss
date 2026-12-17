@@ -704,7 +704,7 @@
 // Stage 11.4.1: every supplied image retains its 1672 × 941 registration.
 .registeredFrame {
   position: absolute;
-  width: max(104vw, 184.79svh);
+  width: max(107vw + 36px, 185svh);
   aspect-ratio: 1672 / 941;
   height: auto;
   left: 50%;
@@ -783,15 +783,15 @@
 .valleyMist.depthReady {
   opacity: 1;
 }
-.terrainSurface {
-  // Keep the terrain on the camera with the animals, but paint it as a
-  // background rather than an independently composited, oversized <img>.
-  background-image: url("/assets-optimized/scene-01/s01-terrain-v2.webp");
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+.terrainImage {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-.terrainPreload {
-  display: none;
+.depth_sky,
+.depth_distant,
+.depth_right {
+  transition: none;
 }
 .valleyMist {
   z-index: 1;
@@ -873,7 +873,7 @@
 }
 @media (max-width: 700px) {
   .registeredFrame {
-    left: calc(50% - 12svh);
+    left: calc(50% - min(12svh, max(0px, 88svh - 50vw)));
   }
   .heroFigure {
     width: 37%;

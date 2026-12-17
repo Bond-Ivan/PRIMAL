@@ -377,11 +377,19 @@ export function Scene05IntoTheDepths() {
       section.dataset.oceanEffectTime = seconds.toFixed(2);
       section.style.setProperty(
         "--ocean-caustic-x",
-        `${natureMotion ? seconds * 7 : 0}px`,
+        `${natureMotion ? (seconds * 7) % 150 : 0}px`,
       );
       section.style.setProperty(
         "--ocean-caustic-y",
-        `${natureMotion ? seconds * 3.2 : 0}px`,
+        `${natureMotion ? (seconds * 3.2) % 160 : 0}px`,
+      );
+      section.style.setProperty(
+        "--ocean-caustic-x2",
+        `${natureMotion ? -((seconds * 7) % 190) : 0}px`,
+      );
+      section.style.setProperty(
+        "--ocean-caustic-y2",
+        `${natureMotion ? (seconds * 2.24) % 180 : 0}px`,
       );
       section.style.setProperty(
         "--ocean-caustic-opacity",

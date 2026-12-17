@@ -10,6 +10,8 @@
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
+}
+.viewport[data-resident="true"] {
   // Keep the landscape visible if the browser temporarily drops a moving
   // compositing layer while scrolling through the masked river artwork.
   background: #34443b url("/assets-optimized/scene-04/s04-river-base.webp")
@@ -413,4 +415,24 @@
   .scene[data-chapter-copy="beneath"] .copy h2 {
     font-size: clamp(2.35rem, 9vw, 3.6rem);
   }
+}
+
+// Allocate the full-screen wipe only during the actual overlap.
+.scene[data-chapter-handoff="0.000"] {
+  --croc-opacity: 0;
+}
+.scene:not([data-chapter-handoff="0.000"]):not([data-chapter-handoff="1.000"])
+  .viewport {
+  --croc-mask: linear-gradient(
+    100deg,
+    transparent calc(var(--chapter-wipe-x) - 18%),
+    #000 calc(var(--chapter-wipe-x) + 18%)
+  );
+}
+
+.scene[data-chapter-handoff="1.000"] .world {
+  opacity: 0;
+}
+.scene[data-chapter-split-handoff="1.000"] {
+  --croc-opacity: 0;
 }

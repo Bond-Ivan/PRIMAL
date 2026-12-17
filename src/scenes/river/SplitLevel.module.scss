@@ -324,3 +324,7 @@
     animation: none;
   }
 }
+
+.scene[data-split-fully-revealed="false"][data-split-progress="0.0"] {
+  visibility: hidden;
+}
