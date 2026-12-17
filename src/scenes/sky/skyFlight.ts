@@ -11,7 +11,7 @@ interface FlightKey {
 const desktop: readonly FlightKey[] = [
   { progress: 0, x: 0.72, y: 0.37, distance: 8.5 },
   { progress: 0.18, x: 0.67, y: 0.34, distance: 5.3 },
-  { progress: 0.38, x: 0.55, y: 0.43, distance: 3.4 },
+  { progress: 0.38, x: 0.55, y: 0.36, distance: 3.4 },
   { progress: 0.5, x: 0.64, y: 0.46, distance: 2.6 },
   { progress: 0.6, x: 0.54, y: 0.47, distance: 1.9 },
   { progress: 0.73, x: 0.55, y: 0.43, distance: 1.3 },
@@ -135,8 +135,10 @@ export function sampleSkyFlight(
     approach,
     approachScale,
     depth,
-    // The two crossings happen while the body passes through cloud masses.
-    zIndex: p < 0.34 ? 21 : p < 0.47 ? 35 : p < 0.66 ? 45 : p < 0.88 ? 55 : 75,
+    // The ridge can intersect a wing at any scroll position as aspect ratio,
+    // wind and pointer change. Keep the hero on its near side throughout.
+    // The smaller flock still flies behind it.
+    zIndex: p < 0.47 ? 35 : p < 0.66 ? 45 : p < 0.88 ? 55 : 75,
     pointerX: 17 + 114 * depth,
     pointerY: 11 + 54 * depth,
     idleFactor: 0.32 + 0.9 * depth,

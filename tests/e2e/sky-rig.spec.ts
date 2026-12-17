@@ -43,7 +43,7 @@ test("the registered body and two textured mesh wings fit every target viewport"
       .toBeLessThan(1);
     await expect
       .poll(() => rig.evaluate((node) => Number(node.dataset.flightZ)))
-      .toBe(21);
+      .toBe(35);
     await expect
       .poll(() =>
         page.evaluate(
@@ -117,7 +117,7 @@ test("the registered body and two textured mesh wings fit every target viewport"
     expect(state.sharedTransforms).toBe(true);
     expect(state.depthScale).toBeGreaterThan(0);
     expect(state.mountainZ).toBeLessThan(state.worldZ);
-    expect(state.worldZ).toBeLessThan(state.cliffZ);
+    expect(state.worldZ).toBeGreaterThan(state.cliffZ);
     expect(state.bodyTop).toBeCloseTo(state.expectedTop, 1);
     expect(state.canvasWidth).toBeGreaterThan(0);
     expect(state.leftArea).toBeGreaterThan(0);

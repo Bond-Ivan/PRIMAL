@@ -344,7 +344,26 @@
   margin: 0 8px 3px;
   background: #d6bd88;
 }
-@media (max-width: 1000px) {
+@media (min-width: 1001px) {
+  // Register the muzzle against the same waterline as the ripple shader.
+  // Feather the still water baked into the sides of the surface cutout.
+  .surfaceFrame {
+    width: min(48%, 83dvh);
+    mask-image:
+      linear-gradient(to right, transparent, #000 15% 85%, transparent),
+      linear-gradient(to bottom, #000 74%, transparent 79%);
+    mask-composite: intersect;
+  }
+  // The back is cut off at the left of the source. Keep that edge offscreen.
+  .jawsFrame {
+    width: min(78%, 136dvh);
+    left: -1%;
+    transform: translateY(-84%);
+    mask-image:
+      linear-gradient(to right, #000 91%, transparent),
+      linear-gradient(to bottom, #000 80%, transparent 85%);
+    mask-composite: intersect;
+  }
 }
 @media (min-width: 701px) and (max-width: 1000px) {
   .surfaceFrame {

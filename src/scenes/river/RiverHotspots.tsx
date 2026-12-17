@@ -26,18 +26,18 @@ export const riverAnchors: readonly Anchor[] = [
   {
     id: "s04-eyes",
     surface: { x: 0.326, y: 0.385 },
-    jaws: { x: 0.69, y: 0.23 },
+    jaws: { x: 0.475, y: 0.185 },
   },
   {
     id: "s04-skull-jaws",
     surface: { x: 0.52, y: 0.42 },
-    jaws: { x: 0.59, y: 0.43 },
+    jaws: { x: 0.605, y: 0.245 },
   },
-  { id: "s04-teeth", jaws: { x: 0.49, y: 0.31 } },
+  { id: "s04-teeth", jaws: { x: 0.75, y: 0.27 } },
   {
     id: "s04-armor",
     surface: { x: 0.75, y: 0.36 },
-    jaws: { x: 0.82, y: 0.39 },
+    jaws: { x: 0.39, y: 0.32 },
   },
   { id: "s04-water-air", split: { x: 0.51, y: 0.55 } },
   { id: "s04-ecosystem", split: { x: 0.54, y: 0.75 } },

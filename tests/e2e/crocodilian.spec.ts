@@ -117,6 +117,7 @@ test("waterline and ripples follow the same camera at pointer extremes and sizes
   const scene = await enter(page);
   for (const [width, height] of [
     [1440, 900],
+    [1721, 961],
     [768, 1024],
     [390, 844],
     [320, 568],
@@ -166,6 +167,36 @@ test("waterline and ripples follow the same camera at pointer extremes and sizes
     "data-water-state",
     "ready",
   );
+});
+
+test("wide shots keep the snout clear of the header and title", async ({
+  page,
+}) => {
+  const scene = await enter(page);
+  for (const [width, height] of [
+    [1024, 768],
+    [1721, 961],
+    [2560, 1080],
+  ]) {
+    await page.setViewportSize({ width, height });
+    for (const progress of [0.55, 0.79]) {
+      await seek(page, progress);
+      const surface = await scene
+        .locator('[class*="surfaceFrame"]')
+        .evaluate((node) => node.getBoundingClientRect().width);
+      expect(surface).toBeLessThan(width * 0.58);
+      expect(surface).toBeLessThan(height);
+    }
+    await seek(page, 0.93);
+    const jaws = await scene
+      .locator('[class*="jawsFrame"]')
+      .evaluate((node) => node.getBoundingClientRect().toJSON());
+    const header = await page.locator("header").first().boundingBox();
+    const title = await page.locator('[data-scene="04"] h2').boundingBox();
+    expect(jaws.top).toBeGreaterThan(header!.y + header!.height);
+    expect(jaws.left + jaws.width * 0.9).toBeLessThan(title!.x);
+    expect(jaws.left).toBeLessThanOrEqual(0);
+  }
 });
 
 test("the transition splash happens once per forward crossing and never loops at rest", async ({
@@ -218,11 +249,11 @@ test("static, Light and no-WebGL paths retain the animal and chapter route", asy
     await seek(page, 0.55);
     await expect(
       scene.locator("[data-river-layer='near'] img").first(),
-    ).toHaveJSProperty("naturalWidth", 1916);
+    ).toHaveJSProperty("naturalWidth", 1152);
     await seek(page, 0.95);
     await expect(
       scene.locator("[data-river-layer='far'] img").first(),
-    ).toHaveJSProperty("naturalWidth", 1774);
+    ).toHaveJSProperty("naturalWidth", 1152);
     await expect(scene).toHaveAttribute("data-croc-shot", "jaws");
     const canvas = scene.locator("[data-river-water]");
     if (mode === "light") {

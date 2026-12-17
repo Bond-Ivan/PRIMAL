@@ -104,14 +104,11 @@ test("Chapter 04 is one shorter sticky story and reverses every internal beat", 
   await expect(
     chapter.getByRole("heading", { name: "The Ancient Predator" }),
   ).toBeVisible();
-  const headRatio = await chapter
+  const surfaceWidth = await chapter
     .locator('[class*="surfaceFrame"]')
-    .evaluate(
-      (node) =>
-        (node.getBoundingClientRect().width * (1533 - 299)) / 1672 / innerWidth,
-    );
-  expect(headRatio).toBeGreaterThan(0.45);
-  expect(headRatio).toBeLessThan(0.65);
+    .evaluate((node) => node.getBoundingClientRect().width / innerWidth);
+  expect(surfaceWidth).toBeGreaterThan(0.44);
+  expect(surfaceWidth).toBeLessThan(0.53);
   await seek(page, 0.93);
   await expect(
     chapter.locator('[data-scene="04-crocodilian"]'),
@@ -165,12 +162,13 @@ test("legacy crocodilian hash lands inside Chapter 04 and responsive views have 
           height: rect.height,
           overflow: document.documentElement.scrollWidth - innerWidth,
           headings: node.querySelectorAll("h2").length,
-          riverWorlds: node.querySelectorAll("[data-river-world]").length,
         };
       });
       expect(Math.abs(state.top)).toBeLessThan(2);
-      expect(state.riverWorlds).toBe(
-        progress < chapterTimeline.handoffEnd ? 1 : 0,
+      // The landscape stays mounted through the reverse-scroll buffer,
+      // which ends at 45% of the full chapter (not the legacy timeline).
+      await expect(chapter.locator("[data-river-world]")).toHaveCount(
+        progress * chapterTimeline.legacyEnd < 0.45 ? 1 : 0,
       );
       expect(state.height).toBe(height);
       expect(state.overflow).toBeLessThanOrEqual(1);

@@ -86,13 +86,30 @@ test("five reversible beats change distance, scale, cloud plane and copy", async
   expect(sampled.map((item) => item.distance)).toEqual(
     [...sampled.map((item) => item.distance)].sort((a, b) => b - a),
   );
-  expect(sampled.map((item) => item.z)).toEqual([21, 21, 45, 55, 75]);
+  expect(sampled.map((item) => item.z)).toEqual([35, 35, 45, 55, 75]);
   await seek(page, 0.5);
   await expect(scene).toHaveAttribute("data-sky-phase", "3");
   await expect(scene.locator("[data-ptero-rig]")).toHaveAttribute(
     "data-flight-approach",
     "0.000",
   );
+});
+
+test("the leading flyer stays in front of the ridge in both directions", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1721, height: 961 });
+  const scene = await enter(page);
+  const cliff = await scene
+    .locator('[data-sky-layer="cliffs"]')
+    .evaluate((node) => Number(getComputedStyle(node).zIndex));
+  for (const progress of [0.338, 0.342, 0.338]) {
+    await seek(page, progress);
+    const layer = await scene
+      .locator("[data-ptero-world]")
+      .evaluate((node) => Number(getComputedStyle(node).zIndex));
+    expect(layer).toBeGreaterThan(cliff);
+  }
 });
 
 test("camera response grows with flight depth while autonomous flight continues", async ({
