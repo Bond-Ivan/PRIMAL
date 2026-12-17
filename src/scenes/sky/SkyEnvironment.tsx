@@ -1,5 +1,6 @@
+import { sceneArt } from "../mobileArt";
 import type { CSSProperties } from "react";
-import { skyLayers, type SkyLayerConfig } from "./skyConfig";
+import { closeWing, skyLayers, type SkyLayerConfig } from "./skyConfig";
 import { PterosaurRig } from "./PterosaurRig";
 import styles from "./SkyEnvironment.module.scss";
 
@@ -26,7 +27,7 @@ function SkyLayer({ layer }: { layer: SkyLayerConfig }) {
               {layer.id === "cliffs" ? (
                 <div className={styles.cliffPlate} data-sky-cliff-plate>
                   <img
-                    src={layer.src}
+                    src={sceneArt(layer.src)}
                     alt=""
                     draggable="false"
                     decoding="async"
@@ -37,7 +38,7 @@ function SkyLayer({ layer }: { layer: SkyLayerConfig }) {
               ) : (
                 <>
                   <img
-                    src={layer.src}
+                    src={sceneArt(layer.src)}
                     alt=""
                     draggable="false"
                     decoding="async"
@@ -46,7 +47,7 @@ function SkyLayer({ layer }: { layer: SkyLayerConfig }) {
                   />
                   {cloud && (
                     <img
-                      src={layer.src}
+                      src={sceneArt(layer.src)}
                       alt=""
                       draggable="false"
                       decoding="async"
@@ -76,11 +77,7 @@ export function SkyEnvironment({ ready }: { ready: boolean }) {
           <canvas className={styles.farFlyers} data-sky-far-flyers />
           <PterosaurRig />
           <div className={styles.wingDetail} data-sky-wing-detail>
-            <img
-              src="/assets-optimized/scene-03/s03-pterosaur-wing-close.png"
-              alt=""
-              draggable="false"
-            />
+            <img src={closeWing} alt="" draggable="false" />
           </div>
           <div className={styles.hazeFar} data-sky-haze="far" />
           <div className={styles.hazeNear} data-sky-haze="near" />

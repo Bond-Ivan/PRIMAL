@@ -1,3 +1,4 @@
+import { sceneArt } from "../mobileArt";
 import { SceneryCanvas } from "../SceneryCanvas";
 import { riverPlanes } from "./riverConfig";
 import { useEffect, useRef, useState, type RefObject } from "react";
@@ -15,8 +16,8 @@ import {
 } from "./riverWaterRuntime";
 import styles from "./Crocodilian.module.scss";
 
-const approved = (id: string) => `${RIVER_ASSET_ROOT}/s04-${id}.png`;
-const mask = (name: string) => `${RIVER_ASSET_ROOT}/s04-${name}.png`;
+const approved = (id: string) => sceneArt(`${RIVER_ASSET_ROOT}/s04-${id}.png`);
+const mask = (name: string) => sceneArt(`${RIVER_ASSET_ROOT}/s04-${name}.png`);
 
 function Canopy() {
   return (

@@ -24,6 +24,7 @@ export function SceneryCanvas({
     const parent = canvas.parentElement!;
     const context = canvas.getContext("2d");
     if (!context) return;
+    const touch = matchMedia("(pointer: coarse)").matches;
     const sources = planes.map(([selector, blend = "source-over", crop]) => ({
       image: parent.querySelector<HTMLImageElement>(selector)!,
       blend,
@@ -52,7 +53,7 @@ export function SceneryCanvas({
       )
         return;
       const ratio = Math.min(
-        devicePixelRatio,
+        touch ? Math.min(devicePixelRatio, 1.5) : devicePixelRatio,
         2048 / Math.max(box.width, box.height),
       );
       const w = Math.round(box.width * ratio),

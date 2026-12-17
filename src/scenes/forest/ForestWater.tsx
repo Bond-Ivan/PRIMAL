@@ -287,14 +287,25 @@ export function ForestWater({
         effectContext.clearRect(0, 0, W, H);
         const flowing = phase === "stream" || phase === "entrance";
         effectContext.globalAlpha = flowing ? 0.78 : 0.82;
-        for (let y = 0; y < H; y++) {
+        const stripHeight = window.innerWidth <= 700 ? 3 : 1;
+        for (let y = 0; y < H; y += stripHeight) {
           const shift =
             (flowing ? 4.6 : 4.2) *
               Math.sin(y * 0.075 + t * (flowing ? 2.2 : 1.7)) +
             (flowing ? 1.8 : 1.5) *
               Math.sin(y * 0.19 - t * (flowing ? 1.6 : 1.3));
           const rise = Math.sin(y * 0.045 + t * (flowing ? 1.8 : 1.35)) * 1.5;
-          effectContext.drawImage(source, 0, y + rise, W, 1, shift, y, W, 1);
+          effectContext.drawImage(
+            source,
+            0,
+            y + rise,
+            W,
+            stripHeight,
+            shift,
+            y,
+            W,
+            stripHeight,
+          );
         }
         effectContext.globalAlpha = 1;
         const motion = surfaceMotion[phase];

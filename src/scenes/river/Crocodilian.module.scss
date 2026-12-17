@@ -106,7 +106,7 @@
 .jawsFrame {
   position: absolute;
   left: 50%;
-  width: max(100%, 177.68svh);
+  width: max(100%, 177.68dvh);
   aspect-ratio: 1672 / 941;
 }
 .baseFrame {
@@ -114,7 +114,7 @@
   transform: translate(-50%, -50%);
 }
 .surfaceFrame {
-  width: min(100%, 112svh);
+  width: min(100%, 112dvh);
   aspect-ratio: 1916 / 821;
   top: 62.1%;
   transform: translate(-50%, -78%);
@@ -249,7 +249,7 @@
 .canopy img {
   position: absolute;
   display: block;
-  width: max(100%, 177.68svh);
+  width: max(100%, 177.68dvh);
   left: 50%;
   top: -8%;
   max-width: none;
@@ -385,7 +385,7 @@
   .canopy img {
     left: 38%;
     top: -3%;
-    width: 122svh;
+    width: 122dvh;
   }
   .copy {
     left: 7vw;
@@ -426,5 +426,11 @@
   }
   .rail b {
     width: 34px;
+  }
+}
+
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) {
+  .viewport {
+    background-image: url("/assets-optimized/mobile/scene-04/s04-river-cloudless-plate.webp");
   }
 }

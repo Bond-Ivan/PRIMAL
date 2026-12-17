@@ -50,12 +50,18 @@ export function createDawnTimeline(
   section: HTMLElement,
   onProgress: (value: number) => void,
 ) {
-  const layer = (id: string) =>
-    section.querySelector<HTMLElement>(`[data-scroll-layer="${id}"]`);
+  const layers = new Map(
+    Array.from(
+      section.querySelectorAll<HTMLElement>("[data-scroll-layer]"),
+      (node) => [node.dataset.scrollLayer!, node] as const,
+    ),
+  );
+  const layer = (id: string) => layers.get(id) ?? null;
   const world = layer("world-camera");
   const hero = section.querySelector<HTMLElement>("[data-hero-copy]");
   const chapter = section.querySelector<HTMLElement>("[data-chapter-copy]");
   const veil = section.querySelector<HTMLElement>("[data-transition]");
+  const touch = window.matchMedia("(pointer: coarse)").matches;
   const driver = { progress: 0 };
 
   const render = (progress: number) => {
@@ -133,6 +139,38 @@ export function createDawnTimeline(
     gsap.set(veil, { opacity: 0.24 * exit });
     onProgress(progress);
   };
+
+  if (touch) {
+    // Safari can resize its chrome without refreshing ScrollTrigger. Use the
+    // CSS sticky frame itself as the camera's end point on every touch scroll.
+    const viewport = section.querySelector<HTMLElement>("#dawn-viewport")!;
+    let last = -1;
+    const sync = () => {
+      const rect = section.getBoundingClientRect();
+      if (last === 1 && rect.bottom < 0) return;
+      const distance = Math.max(1, rect.height - viewport.clientHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / distance));
+      if (progress === last) return;
+      last = progress;
+      render(progress);
+    };
+    const resize = () => {
+      last = -1;
+      sync();
+    };
+    const context = gsap.context(sync, section);
+    const observer = new ResizeObserver(resize);
+    observer.observe(viewport);
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("pageshow", resize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("pageshow", resize);
+      delete section.dataset.cameraZoom;
+      context.revert();
+    };
+  }
 
   const context = gsap.context(() => {
     render(0);

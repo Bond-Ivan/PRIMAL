@@ -8,7 +8,6 @@ import {
   type ReactNode,
 } from "react";
 import { useLocation } from "react-router-dom";
-import { useScrollState } from "../animations/ScrollRuntime";
 import { usePreferences } from "../features/preferences";
 import { useActiveSceneId } from "../scenes/ScenePrimitives";
 import { AudioEngine } from "./AudioEngine";
@@ -45,7 +44,6 @@ function riverAudioPhase(engine: AudioEngine): "1" | "2" {
 function EnvironmentTracker({ engine }: { engine: AudioEngine }) {
   const { pathname } = useLocation();
   const activeId = useActiveSceneId();
-  const { scrollY } = useScrollState();
   const eventState = useRef({
     crocodilianArmed: true,
     breathArmed: true,
@@ -56,7 +54,7 @@ function EnvironmentTracker({ engine }: { engine: AudioEngine }) {
     const environment = resolveAudioEnvironment(pathname, activeId, riverPhase);
     engine.setEnvironment(environment);
     document.documentElement.dataset.audioEnvironment = environment.id;
-  }, [engine, pathname, activeId, scrollY]);
+  }, [engine, pathname, activeId]);
 
   // The visual river phase can update after the scroll state. Follow its
   // settled value while in Chapter 04, including when scrolling stops.

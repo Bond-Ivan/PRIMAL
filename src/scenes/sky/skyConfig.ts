@@ -1,3 +1,4 @@
+import { sceneArt } from "../mobileArt";
 export interface SkyLayerConfig {
   id: string;
   src: string;
@@ -76,3 +77,7 @@ export const skyLayers: readonly SkyLayerConfig[] = [
     maxTravelY: 35,
   },
 ] as const;
+
+export const closeWing = sceneArt(
+  "/assets-optimized/scene-03/s03-pterosaur-wing-close.png",
+);

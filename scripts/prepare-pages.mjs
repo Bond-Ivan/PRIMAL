@@ -28,6 +28,10 @@ async function prepare(directory) {
     if (!/\.(?:html|js|css)$/.test(entry.name)) continue;
     const original = await readFile(path, "utf8");
     let output = original.replace(publicAsset, (match, offset, source) => {
+      // A mobile texture path can also contain a scene-01/ or scene-02/
+      // directory. Only rewrite the public root, never the nested directory.
+      if (source.slice(0, offset).endsWith("/assets-optimized/mobile"))
+        return match;
       if (source.slice(offset - prefix.length, offset) === prefix) return match;
       changed += 1;
       return prefix + match;

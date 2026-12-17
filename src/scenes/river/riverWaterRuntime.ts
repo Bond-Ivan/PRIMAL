@@ -410,6 +410,7 @@ export async function createRiverWaterRuntime(
       gl.uniform4f(location, rect.x, rect.y, rect.w, rect.h);
     const contacts = new Float32Array(16);
     let previousTime = -1;
+    const touch = matchMedia("(pointer: coarse)").matches;
     let previousQuality: RiverWaterInput["quality"] | null = null;
     let lost = false;
     const onLost = (event: Event) => {
@@ -429,7 +430,8 @@ export async function createRiverWaterRuntime(
         previousTime = input.time;
         const width = Math.max(1, space.clientWidth);
         const height = Math.max(1, space.clientHeight);
-        const maxPixels = input.quality === "light" ? 900_000 : 2_200_000;
+        const maxPixels =
+          input.quality === "light" ? 900_000 : touch ? 1_100_000 : 2_200_000;
         const maxDpr = input.quality === "light" ? 0.9 : 1.35;
         const ratio = Math.min(
           window.devicePixelRatio || 1,

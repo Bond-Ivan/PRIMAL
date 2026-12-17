@@ -1,3 +1,4 @@
+import { sceneArt } from "./mobileArt";
 import {
   useCallback,
   useEffect,
@@ -57,7 +58,7 @@ function SceneImage({
   if (broken) return null;
   const img = (
     <img
-      src={layer.src}
+      src={fallback || !layer.webSrc ? layer.src : sceneArt(layer.webSrc)}
       alt=""
       decoding="async"
       loading={critical.has(layer.id) ? "eager" : "lazy"}
@@ -70,14 +71,7 @@ function SceneImage({
       }}
     />
   );
-  return fallback || !layer.webSrc ? (
-    img
-  ) : (
-    <picture>
-      <source srcSet={layer.webSrc} type="image/webp" />
-      {img}
-    </picture>
-  );
+  return <picture>{img}</picture>;
 }
 
 function Layer({
@@ -121,6 +115,7 @@ function DepthPlane({
   onLoaded?: (name: string) => void;
 }) {
   const asset = dawnDepth[name].asset;
+  const src = sceneArt(`/assets-optimized/scene-01/${asset}.webp`);
   return (
     <div
       className={`${styles.depthPlane} ${styles[`depth_${name}`]} ${ready ? styles.depthReady : ""}`}
@@ -130,12 +125,8 @@ function DepthPlane({
       <div className={styles.depthPointer} data-pointer-layer={`v2-${name}`}>
         <div className={styles.registeredFrame}>
           <picture>
-            <source
-              srcSet={`/assets-optimized/scene-01/${asset}.webp`}
-              type="image/webp"
-            />
             <img
-              src={`/scene-01/${asset}.png`}
+              src={src}
               alt=""
               decoding="async"
               loading={onLoaded ? "eager" : "lazy"}
@@ -191,7 +182,9 @@ function GroundedWorld({
               >
                 <img
                   className={styles.terrainImage}
-                  src="/assets-optimized/scene-01/s01-terrain-v2.webp"
+                  src={sceneArt(
+                    "/assets-optimized/scene-01/s01-terrain-v2.webp",
+                  )}
                   alt=""
                   decoding="async"
                   onLoad={() => onDepthLoaded("terrain")}
@@ -203,12 +196,10 @@ function GroundedWorld({
                 data-layer="s01-valley-mist"
               >
                 <picture>
-                  <source
-                    srcSet="/assets-optimized/scene-01/s01-valley-mist.webp"
-                    type="image/webp"
-                  />
                   <img
-                    src="/scene-01/s01-valley-mist.png"
+                    src={sceneArt(
+                      "/assets-optimized/scene-01/s01-valley-mist.webp",
+                    )}
                     alt=""
                     decoding="async"
                     loading="eager"

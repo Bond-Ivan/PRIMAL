@@ -3,6 +3,7 @@ import {
   useScrollController,
   useScrollPause,
 } from "../animations/ScrollRuntime";
+import { useNearViewport } from "../hooks/useNearViewport";
 import { usePreferences } from "../features/preferences";
 import { chapterCount } from "../config/scenes";
 import { useIdleCamera } from "../animations/useIdleCamera";
@@ -18,7 +19,6 @@ import { ForestScaleComparison } from "./forest/ForestScaleComparison";
 import { ForestWater, type ForestWaterPhase } from "./forest/ForestWater";
 import {
   forestAsset,
-  forestOriginal,
   forestPhaseAt,
   forestPhases,
   forestBoundaries,
@@ -38,9 +38,8 @@ const waterPhases: readonly ForestWaterPhase[] = [
 function ForestImage({ name, near }: { name: string; near: boolean }) {
   return (
     <picture>
-      <source srcSet={near ? forestAsset(name) : undefined} type="image/webp" />
       <img
-        src={near ? forestOriginal(name) : undefined}
+        src={near ? forestAsset(name) : undefined}
         alt=""
         decoding="async"
         loading="eager"
@@ -70,12 +69,8 @@ function Figure({
         </>
       )}
       <picture data-forest-object={kind}>
-        <source
-          srcSet={near ? forestAsset(name) : undefined}
-          type="image/webp"
-        />
         <img
-          src={near ? forestOriginal(name) : undefined}
+          src={near ? forestAsset(name) : undefined}
           alt=""
           decoding="async"
           loading="eager"
@@ -86,7 +81,7 @@ function Figure({
 }
 
 export function Scene02TheAncientForest() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const { ref: sectionRef, near } = useNearViewport<HTMLElement>();
   const viewportRef = useRef<HTMLDivElement>(null);
   const idleRef = useRef<HTMLDivElement>(null);
   const focusRef = useRef<HTMLElement | null>(null);
@@ -94,7 +89,7 @@ export function Scene02TheAncientForest() {
   const [storedPhase, setPhase] = useState(1);
   const phase = Math.max(1, Math.min(forestPhases.length, storedPhase));
   const [readyPhase, setReadyPhase] = useState(-1);
-  const [near, setNear] = useState(false);
+  const [inView, setInView] = useState(false);
   const [visible, setVisible] = useState(!document.hidden);
   const [panel, setPanel] = useState<ActivePanel>(null);
   const [closing, setClosing] = useState(false);
@@ -110,7 +105,7 @@ export function Scene02TheAncientForest() {
   const scrollTo = useScrollController();
   const setScrollPaused = useScrollPause();
   const animate = motionEnabled && quality === "full" && !reduced;
-  const ambient = animate && near && visible && panel === null;
+  const ambient = animate && inView && visible && panel === null;
   useIdleCamera(idleRef, animate, ambient, "forest");
   const displayedPhase = readyPhase > 0 ? readyPhase : phase;
   const active = forestPhases[displayedPhase - 1];
@@ -129,16 +124,15 @@ export function Scene02TheAncientForest() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section || !("IntersectionObserver" in window)) {
-      setNear(true);
+      setInView(true);
       return;
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => setNear(entry.isIntersecting),
-      { rootMargin: "100% 0px" },
+    const observer = new IntersectionObserver(([entry]) =>
+      setInView(entry.isIntersecting),
     );
     observer.observe(section);
     return () => observer.disconnect();
-  }, []);
+  }, [sectionRef]);
   useEffect(() => {
     const update = () => setVisible(!document.hidden);
     document.addEventListener("visibilitychange", update);
@@ -187,10 +181,13 @@ export function Scene02TheAncientForest() {
     const section = sectionRef.current;
     if (!section) return;
     let frame = 0;
+    let lastProgress = -1;
     const render = () => {
       frame = 0;
       const distance = Math.max(1, section.offsetHeight - window.innerHeight);
       const p = clamp(-section.getBoundingClientRect().top / distance);
+      if (p === lastProgress && (p === 0 || p === 1)) return;
+      lastProgress = p;
       const index = forestPhaseAt(p);
       const current = forestPhases[index - 1];
       const local = clamp((p - current.from) / (current.to - current.from));
@@ -237,7 +234,7 @@ export function Scene02TheAncientForest() {
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
     };
-  }, [animate, exploreChapter]);
+  }, [animate, exploreChapter, sectionRef]);
   useEffect(() => {
     const viewport = viewportRef.current,
       section = sectionRef.current;
@@ -277,7 +274,7 @@ export function Scene02TheAncientForest() {
       viewport.removeEventListener("pointermove", move);
       viewport.removeEventListener("pointerleave", leave);
     };
-  }, [ambient]);
+  }, [ambient, sectionRef]);
   useEffect(() => {
     if (animate) return;
     const section = sectionRef.current;
@@ -289,7 +286,7 @@ export function Scene02TheAncientForest() {
       "--pointer-near-y",
     ])
       section.style.removeProperty(name);
-  }, [animate]);
+  }, [animate, sectionRef]);
   const openPanel = (next: Exclude<ActivePanel, null>) => {
     if (panel === null) {
       scrollRef.current = window.scrollY;
@@ -362,12 +359,8 @@ export function Scene02TheAncientForest() {
                 data-forest-panorama
                 data-forest-object="panorama"
               >
-                <source
-                  srcSet={near ? forestAsset(active.panorama) : undefined}
-                  type="image/webp"
-                />
                 <img
-                  src={near ? forestOriginal(active.panorama) : undefined}
+                  src={near ? forestAsset(active.panorama) : undefined}
                   alt=""
                   loading="eager"
                   decoding="async"
@@ -437,13 +430,13 @@ export function Scene02TheAncientForest() {
         <ForestHotspots
           viewportRef={viewportRef}
           phase={displayedPhase}
-          active={near && visible && panel === null}
+          active={inView && visible && panel === null}
           discovered={progress.discoveredNoteIds}
           onSelect={openNote}
         />
         <DiscoveryLens
           viewportRef={viewportRef}
-          active={near && visible && panel === null}
+          active={inView && visible && panel === null}
           enabled={lens}
           onToggle={toggleLens}
         />

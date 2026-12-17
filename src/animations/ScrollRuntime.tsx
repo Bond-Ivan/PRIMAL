@@ -7,6 +7,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { scenes } from "../config/scenes";
+import type { SceneId } from "../types/scene";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,13 +16,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 interface ScrollState {
-  scrollY: number;
-  progress: number;
+  scrolled: boolean;
+  activeId: SceneId;
   reducedMotion: boolean;
 }
 const ScrollContext = createContext<ScrollState>({
-  scrollY: 0,
-  progress: 0,
+  scrolled: false,
+  activeId: 1,
   reducedMotion: false,
 });
 const ScrollControllerContext = createContext<
@@ -80,8 +82,8 @@ export function ScrollRuntime({
     ScrollTrigger.update();
   }, []);
   const [scroll, setScroll] = useState<ScrollState>({
-    scrollY: 0,
-    progress: 0,
+    scrolled: false,
+    activeId: 1,
     reducedMotion: false,
   });
 
@@ -102,16 +104,26 @@ export function ScrollRuntime({
       : null;
     lenisRef.current = lenis;
     const update = (y: number) => {
-      const max = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight,
+      const scrolled = y > 70;
+      const midpoint = y + window.innerHeight / 2;
+      const activeId = scenes.reduce(
+        (current, scene) =>
+          (document.getElementById(scene.slug)?.offsetTop ?? Infinity) <=
+          midpoint
+            ? scene.id
+            : current,
+        scenes[0].id,
       );
-      setScroll({
-        scrollY: y,
-        progress: Math.min(1, Math.max(0, y / max)),
-        reducedMotion: !motionAllowed,
-      });
-      ScrollTrigger.update();
+      // Only publish chapter and header changes. Per-pixel progress belongs
+      // to the progress bar and should not render every context consumer.
+      setScroll((previous) =>
+        previous.activeId === activeId &&
+        previous.scrolled === scrolled &&
+        previous.reducedMotion === !motionAllowed
+          ? previous
+          : { scrolled, activeId, reducedMotion: !motionAllowed },
+      );
+      if (lenis) ScrollTrigger.update();
     };
     const nativeUpdate = () => update(window.scrollY);
     if (lenis) {
@@ -128,9 +140,11 @@ export function ScrollRuntime({
       };
     }
     window.addEventListener("scroll", nativeUpdate, { passive: true });
+    window.addEventListener("resize", nativeUpdate);
     nativeUpdate();
     return () => {
       window.removeEventListener("scroll", nativeUpdate);
+      window.removeEventListener("resize", nativeUpdate);
       ScrollTrigger.getAll().forEach((t) => t.kill());
     };
   }, [motionEnabled, reducedMotion, scrollTo]);

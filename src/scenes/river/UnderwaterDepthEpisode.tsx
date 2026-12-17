@@ -1,3 +1,4 @@
+import { sceneArt } from "../mobileArt";
 import { useEffect, useRef, type RefObject } from "react";
 import { chapterScrollProgress } from "./riverChapterTimeline";
 import { createUnderwaterDepthRuntime } from "./underwaterDepthRuntime";
@@ -11,7 +12,7 @@ const foreground = [
 ] as const;
 
 const root = "/assets-optimized/scene-04/underwater-depth";
-const art = (name: string) => `${root}/${name}`;
+const art = (name: string) => sceneArt(`${root}/${name}`);
 
 type Props = {
   chapterRef: RefObject<HTMLElement | null>;

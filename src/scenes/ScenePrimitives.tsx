@@ -1,4 +1,10 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { chapterCount, getSceneBackground, scenes } from "../config/scenes";
 import { useNearViewport } from "../hooks/useNearViewport";
 import { useScrollState } from "../animations/ScrollRuntime";
@@ -45,29 +51,33 @@ export function SceneTitle({ scene }: { scene: SceneConfig }) {
 }
 
 export function SceneProgress() {
-  const { progress } = useScrollState();
+  const bar = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const update = () => {
+      const max = Math.max(
+        1,
+        document.documentElement.scrollHeight - innerHeight,
+      );
+      if (bar.current)
+        bar.current.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / max))})`;
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   return (
     <div className={styles.progress} aria-label="Expedition progress">
-      <span style={{ transform: `scaleX(${progress})` }} />
+      <span ref={bar} />
     </div>
   );
 }
 
 export function useActiveSceneId(): SceneId {
-  const { scrollY } = useScrollState();
-  const [activeId, setActiveId] = useState<SceneId>(1);
-  useEffect(() => {
-    const midpoint = scrollY + window.innerHeight / 2;
-    const active = scenes.reduce(
-      (current, scene) =>
-        (document.getElementById(scene.slug)?.offsetTop ?? Infinity) <= midpoint
-          ? scene
-          : current,
-      scenes[0],
-    );
-    setActiveId(active.id);
-  }, [scrollY]);
-  return activeId;
+  return useScrollState().activeId;
 }
 
 export function ChapterNavigation() {

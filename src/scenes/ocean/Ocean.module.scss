@@ -25,7 +25,8 @@
 .viewport {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   isolation: isolate;
   background: radial-gradient(
@@ -295,8 +296,8 @@
   z-index: 5;
   .layout {
     top: -7svh;
-    width: 80svh;
-    height: 120svh;
+    width: 80dvh;
+    height: 120dvh;
   }
 }
 
@@ -309,7 +310,7 @@
 }
 
 .rockLeft .layout {
-  left: calc(23vw - 80svh);
+  left: calc(23vw - 80dvh);
 }
 
 .rockRight .layout {
@@ -440,12 +441,12 @@
   .rockRight {
     .layout {
       top: -5svh;
-      width: 74.667svh;
-      height: 112svh;
+      width: 74.667dvh;
+      height: 112dvh;
     }
   }
   .rockLeft .layout {
-    left: calc(28vw - 74.667svh);
+    left: calc(28vw - 74.667dvh);
   }
   .rockRight .layout {
     left: 72vw;
@@ -467,7 +468,10 @@
   }
   .copy {
     left: 7vw;
-    top: clamp(105px, 15svh, 145px);
+    text-shadow:
+      0 1px 5px #00131f,
+      0 2px 14px #00131fcc;
+    top: clamp(85px, 12svh, 130px);
     width: 86vw;
   }
   .copy h2 {
@@ -476,7 +480,7 @@
   .copy h2 + p {
     max-width: 18rem;
     margin-top: 0.9rem;
-    font-size: 0.88rem;
+    font-size: 0.95rem;
   }
   .rail {
     left: 7vw;
@@ -549,4 +553,15 @@
   margin: 0.65rem 0 1rem;
   font-size: 0.88rem;
   line-height: 1.4;
+}
+
+@media (max-width: 700px) {
+  .ancientCopy,
+  .leviathanCopy {
+    transition: opacity 0.2s ease;
+  }
+  .overline {
+    opacity: max(var(--ocean-intro-opacity, 1), var(--ocean-finale-opacity, 0));
+    transition: opacity 0.2s ease;
+  }
 }

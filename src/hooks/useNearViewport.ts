@@ -18,7 +18,7 @@ export function useNearViewport<T extends HTMLElement>(eager = false) {
       const rect = node.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return eager;
       const margin = window.innerHeight;
-      return rect.bottom > -margin && rect.top < margin * 2;
+      return rect.bottom >= -margin - 1 && rect.top <= margin * 2 + 1;
     };
     let lastNear = eager;
     let exitTimer: ReturnType<typeof setTimeout> | null = null;
@@ -51,18 +51,31 @@ export function useNearViewport<T extends HTMLElement>(eager = false) {
         measure();
       });
     };
-    const observer =
-      "IntersectionObserver" in window
-        ? new IntersectionObserver(schedule, { rootMargin: "100% 0px" })
-        : null;
-    observer?.observe(node);
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    // On touch, crossing the preload boundary is enough. A percentage
+    // rootMargin is relative to width, so specify a viewport height in px.
+    const observeTouch =
+      "IntersectionObserver" in window &&
+      matchMedia("(pointer: coarse)").matches;
+    let observer: IntersectionObserver | undefined;
+    const resize = () => {
+      if (observeTouch) {
+        observer?.disconnect();
+        observer = new IntersectionObserver(schedule, {
+          rootMargin: `${innerHeight}px 0px`,
+        });
+        observer.observe(node);
+      }
+      schedule();
+    };
+    if (!observeTouch)
+      window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", resize);
+    resize();
     measure();
     return () => {
       observer?.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", resize);
       cancelAnimationFrame(frame);
       if (exitTimer !== null) clearTimeout(exitTimer);
     };

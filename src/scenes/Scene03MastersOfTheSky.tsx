@@ -1,3 +1,4 @@
+import { sceneArt } from "./mobileArt";
 import { useEffect, useRef, useState } from "react";
 import { useScrollPause } from "../animations/ScrollRuntime";
 import { usePreferences } from "../features/preferences";
@@ -14,7 +15,7 @@ import { SkyHotspots } from "./sky/SkyHotspots";
 import { useNearViewport } from "../hooks/useNearViewport";
 import { SkyEnvironment } from "./sky/SkyEnvironment";
 import { useSkyAnimation } from "./sky/useSkyAnimation";
-import { skyLayers } from "./sky/skyConfig";
+import { closeWing, skyLayers } from "./sky/skyConfig";
 import styles from "./sky/SkyEnvironment.module.scss";
 
 const chapterCopy = [
@@ -106,14 +107,13 @@ export function Scene03MastersOfTheSky() {
     if (!near || ready) return;
     let cancelled = false;
     void Promise.all(
-      [
-        ...skyLayers.map((layer) => layer.src),
-        "/assets-optimized/scene-03/s03-pterosaur-wing-close.png",
-      ].map((src) => {
-        const image = new Image();
-        image.src = src;
-        return image.decode().catch(() => undefined);
-      }),
+      [...skyLayers.map((layer) => sceneArt(layer.src)), closeWing].map(
+        (src) => {
+          const image = new Image();
+          image.src = src;
+          return image.decode().catch(() => undefined);
+        },
+      ),
     ).then(() => {
       if (!cancelled) setReady(true);
     });

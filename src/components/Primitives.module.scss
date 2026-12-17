@@ -159,3 +159,14 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
+
+@media (max-width: 600px) {
+  .logo {
+    justify-self: start;
+    font-size: clamp(1rem, 5vw, 1.4rem);
+    letter-spacing: 0.1em;
+  }
+  .logo span {
+    display: none;
+  }
+}

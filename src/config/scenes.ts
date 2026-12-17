@@ -104,7 +104,9 @@ function normalizeLayer(layer: SourceLayer, sceneId: number): SceneLayerConfig {
   const scene01 = layer.path.startsWith("scene-01/");
   return {
     id: layer.id,
-    src: scene01 ? `/${layer.path}` : `/source-library/${layer.path}`,
+    src: scene01
+      ? `${import.meta.env.BASE_URL}${layer.path}`
+      : `/source-library/${layer.path}`,
     webSrc:
       sceneId === 1
         ? `/assets-optimized/scene-01/${layer.path.split("/").at(-1)?.replace(".png", "")}.webp`

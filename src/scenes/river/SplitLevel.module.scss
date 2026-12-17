@@ -328,3 +328,9 @@
 .scene[data-split-fully-revealed="false"][data-split-progress="0.0"] {
   visibility: hidden;
 }
+
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1024px) {
+  .scene {
+    background-image: url("/assets-optimized/mobile/scene-04/underwater-depth/clean-water-base.webp");
+  }
+}

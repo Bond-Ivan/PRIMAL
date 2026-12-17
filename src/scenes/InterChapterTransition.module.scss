@@ -126,11 +126,11 @@ main:has([data-museum-dialog]) .bridge {
 
 @media (max-width: 700px) {
   .bridge {
-    --bridge-height: 22svh !important;
+    --bridge-height: 12svh !important;
   }
   .bridge[data-kind="canopy-cloud"],
   .bridge[data-kind="ash-montage"] {
-    --bridge-height: 26svh !important;
+    --bridge-height: 16svh !important;
   }
   .texture {
     background-size: auto 180%;

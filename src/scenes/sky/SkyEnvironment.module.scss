@@ -7,7 +7,8 @@
 .viewport {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   isolation: isolate;
   background: #182d36;
@@ -364,7 +365,7 @@
 .wingDetail img {
   position: absolute;
   display: block;
-  width: max(340vw, 400svh);
+  width: max(340vw, 400dvh);
   max-width: none;
   height: auto;
   left: 50%;

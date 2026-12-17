@@ -1,3 +1,4 @@
+import { sceneArt } from "./mobileArt";
 import { useEffect, useRef, useState } from "react";
 import { chapterCount } from "../config/scenes";
 import { useScrollPause } from "../animations/ScrollRuntime";
@@ -29,7 +30,7 @@ import { OceanScaleComparison } from "./ocean/OceanScaleComparison";
 import styles from "./ocean/Ocean.module.scss";
 
 const assetRoot = "/assets-optimized/scene-05";
-const image = (name: string) => `${assetRoot}/s05-${name}.webp`;
+const image = (name: string) => sceneArt(`${assetRoot}/s05-${name}.webp`);
 
 const layers = [
   { id: "base", src: image("ocean-base") },
@@ -328,11 +329,11 @@ export function Scene05IntoTheDepths() {
       section.dataset.oceanNatureRunning = String(natureMotion);
       section.style.setProperty(
         "--ocean-intro-opacity",
-        String(sample.introOpacity),
+        String(innerWidth <= 700 ? (p < 0.39 ? 1 : 0) : sample.introOpacity),
       );
       section.style.setProperty(
         "--ocean-finale-opacity",
-        String(sample.finaleOpacity),
+        String(innerWidth <= 700 ? (p >= 0.76 ? 1 : 0) : sample.finaleOpacity),
       );
       section.style.setProperty(
         "--ocean-entrance-opacity",

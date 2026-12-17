@@ -293,6 +293,9 @@
     no-repeat;
 }
 @media (max-width: 600px) {
+  .control {
+    height: 2.75rem;
+  }
   .toggle {
     min-width: 2.55rem;
     padding-inline: 0.65rem;
@@ -305,7 +308,7 @@
   }
   .panel {
     position: fixed;
-    top: 6.9rem;
+    top: 3.75rem;
     right: 0.75rem;
     width: min(22rem, calc(100vw - 1.5rem));
   }

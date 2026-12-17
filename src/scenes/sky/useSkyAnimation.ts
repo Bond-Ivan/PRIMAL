@@ -220,10 +220,18 @@ export function useSkyAnimation(
     if (!section) return;
     const viewport = section.querySelector<HTMLElement>("[data-sky-viewport]");
     if (!viewport) return;
+    let lastEdge: number | undefined;
     const update = () => {
       const rect = section.getBoundingClientRect();
       const range = Math.max(1, rect.height - window.innerHeight);
       progressRef.current = clamp(-rect.top / range);
+      // Avoid drawing the static rig, shadow and flock on every scroll in other chapters.
+      if (
+        lastEdge === progressRef.current &&
+        (rect.bottom <= 0 || rect.top >= innerHeight)
+      )
+        return;
+      lastEdge = progressRef.current;
       section.dataset.progress = (progressRef.current * 100).toFixed(1);
       const nextPhase = skyPhase(progressRef.current);
       setPhase((previous) => (previous === nextPhase ? previous : nextPhase));
@@ -373,7 +381,11 @@ export function useSkyAnimation(
     )!;
     let water: Awaited<ReturnType<typeof createWaterRenderer>> | null = null;
     let disposed = false;
-    void createWaterRenderer(waterCanvas, cliffImage, quality)
+    void createWaterRenderer(
+      waterCanvas,
+      cliffImage,
+      matchMedia("(pointer: coarse)").matches ? "light" : quality,
+    )
       .then((renderer) => {
         if (!disposed) water = renderer;
       })

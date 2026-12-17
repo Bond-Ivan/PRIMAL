@@ -1,3 +1,4 @@
+import { sceneArt } from "./mobileArt";
 import type { CSSProperties } from "react";
 import { useNearViewport } from "../hooks/useNearViewport";
 import styles from "./InterChapterTransition.module.scss";
@@ -82,7 +83,7 @@ export function InterChapterTransition({
     "--bridge-middle": transition.middle,
     "--bridge-lower": transition.lower,
     "--bridge-light": transition.light,
-    "--bridge-texture": `url("${transition.texture}")`,
+    "--bridge-texture": `url("${sceneArt(transition.texture)}")`,
   } as CSSProperties;
   return (
     <div

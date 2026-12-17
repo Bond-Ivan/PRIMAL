@@ -7,7 +7,8 @@
 .viewport {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   isolation: isolate;
 }
@@ -64,7 +65,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: max(100%, 177.68svh);
+  width: max(100%, 177.68dvh);
   aspect-ratio: 1672 / 941;
   transform: translate(-50%, -50%);
 }
@@ -161,7 +162,7 @@
 .canopyArt {
   position: absolute;
   display: block;
-  width: max(100%, 177.68svh);
+  width: max(100%, 177.68dvh);
   left: 50%;
   top: -8%;
   max-width: none;
@@ -292,7 +293,7 @@
   .canopyArt {
     left: 38%;
     top: -3%;
-    width: 122svh;
+    width: 122dvh;
   }
   .copy {
     left: 7vw;
@@ -317,7 +318,7 @@
   .scene[data-river-phase="2"] .copy p:last-child {
     max-width: 19rem;
     margin-top: 10px;
-    font-size: 0.8rem;
+    font-size: 0.94rem;
     line-height: 1.4;
   }
   .rail {
@@ -343,7 +344,7 @@
   }
   .scene[data-river-phase="2"] .copy p:last-child {
     max-width: 17rem;
-    font-size: 0.76rem;
+    font-size: 0.91rem;
   }
 }
 
@@ -435,4 +436,25 @@
 }
 .scene[data-chapter-split-handoff="1.000"] {
   --croc-opacity: 0;
+}
+
+@media (max-width: 700px) {
+  .copy {
+    text-shadow:
+      0 1px 5px #04140f,
+      0 2px 15px #04140faa;
+  }
+  .copy:before {
+    content: "";
+    position: absolute;
+    inset: -8rem -18vw -6rem -12vw;
+    z-index: -1;
+    background: radial-gradient(ellipse at 30% 52%, #031811b8, transparent 73%);
+  }
+  .scene[data-chapter-copy="beneath"] .copy {
+    top: max(4.5rem, 9svh);
+  }
+  .copyBeat {
+    animation-duration: 0.25s;
+  }
 }

@@ -1,3 +1,4 @@
+import { sceneArt } from "../mobileArt";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { usePreferences } from "../../features/preferences";
 import { RIVER_ASSET_ROOT } from "./riverConfig";
@@ -13,9 +14,9 @@ import {
 import { UnderwaterDepthEpisode } from "./UnderwaterDepthEpisode";
 import styles from "./SplitLevel.module.scss";
 
-const plate = (name: string) => `${RIVER_ASSET_ROOT}/s04-${name}.png`;
+const plate = (name: string) => sceneArt(`${RIVER_ASSET_ROOT}/s04-${name}.png`);
 const depthPlate = (name: string) =>
-  `${RIVER_ASSET_ROOT}/underwater-depth/${name}`;
+  sceneArt(`${RIVER_ASSET_ROOT}/underwater-depth/${name}`);
 
 const fish = ["a05", "a06", "a07", "a08", "a09"] as const;
 

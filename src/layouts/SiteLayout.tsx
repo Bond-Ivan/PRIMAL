@@ -276,7 +276,7 @@ export function Header() {
     [],
   );
   const location = useLocation();
-  const { scrollY } = useScrollState();
+  const { scrolled } = useScrollState();
   useEffect(() => {
     setMenuOpen(false);
     setSettingsOpen(false);
@@ -284,9 +284,7 @@ export function Header() {
   }, [location.pathname]);
   return (
     <>
-      <header
-        className={`${styles.header} ${scrollY > 70 ? styles.scrolled : ""}`}
-      >
+      <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
         <Logo />
         <div className={styles.desktopNav}>
           <Navigation />

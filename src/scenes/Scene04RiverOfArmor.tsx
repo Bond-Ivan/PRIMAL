@@ -1,3 +1,4 @@
+import { sceneArt } from "./mobileArt";
 import { SceneryCanvas } from "./SceneryCanvas";
 import { riverPlanes } from "./river/riverConfig";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -39,9 +40,10 @@ import {
   type ChapterCopy,
 } from "./river/riverChapterTimeline";
 
-const asset = (name: string) => `${RIVER_ASSET_ROOT}/s04-${name}.webp`;
-const approved = (id: string) => `${RIVER_ASSET_ROOT}/s04-${id}.png`;
-const mask = (name: string) => `${RIVER_ASSET_ROOT}/s04-${name}.png`;
+const asset = (name: string) =>
+  sceneArt(`${RIVER_ASSET_ROOT}/s04-${name}.webp`);
+const approved = (id: string) => sceneArt(`${RIVER_ASSET_ROOT}/s04-${id}.png`);
+const mask = (name: string) => sceneArt(`${RIVER_ASSET_ROOT}/s04-${name}.png`);
 const copy: Record<ChapterCopy, { title: string; description: string }> = {
   river: {
     title: "River of Armor",

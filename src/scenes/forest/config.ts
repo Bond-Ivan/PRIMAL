@@ -1,3 +1,4 @@
+import { sceneArt } from "../mobileArt";
 export type ForestPhase = {
   id: string;
   title: string;
@@ -47,7 +48,7 @@ export const forestBoundaries = forestPhases
 export const forestPhaseAt = (progress: number) =>
   1 + forestBoundaries.filter((boundary) => progress >= boundary).length;
 export const forestAsset = (name: string) =>
-  `/assets-optimized/scene-02/${name}.webp`;
+  sceneArt(`/assets-optimized/scene-02/${name}.webp`);
 export const forestOriginal = (name: string) => `/scene-02/${name}.png`;
 
 export const forestAudioCues = [
