@@ -11,6 +11,7 @@ export const test = base.extend({
       const response = await goto(...args);
       if (new URL(page.url()).pathname === "/") {
         await page.locator("#dawn-of-titans").waitFor({ state: "attached" });
+        await page.locator(".expedition-loader").waitFor({ state: "detached" });
       }
       return response;
     };
@@ -19,6 +20,7 @@ export const test = base.extend({
       const response = await reload(...args);
       if (new URL(page.url()).pathname === "/") {
         await page.locator("#dawn-of-titans").waitFor({ state: "attached" });
+        await page.locator(".expedition-loader").waitFor({ state: "detached" });
       }
       return response;
     };

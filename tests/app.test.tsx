@@ -5,9 +5,15 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { afterAll, afterEach, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, expect, it } from "vitest";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { App } from "../src/app/App";
+
+// JSDOM never fetches or decodes image bytes. Real decoding is covered in
+// dawn-loading.spec.ts, including delayed frames and failed requests.
+beforeAll(() => {
+  HTMLImageElement.prototype.decode = async () => {};
+});
 
 afterEach(() => {
   cleanup();

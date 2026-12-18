@@ -38,38 +38,121 @@
       href="/assets-optimized/mobile/scene-01/sauropod-hero.webp"
       type="image/webp"
     />
+    <style>
+      html:has(.expedition-loader) {
+        overflow: hidden;
+        background: #091a18;
+      }
+      .expedition-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: 1.25rem;
+        padding: 2rem;
+        background: #091a18;
+        color: #c9a96c;
+        text-align: center;
+        font:
+          600 0.75rem/1.6 Arial,
+          sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        touch-action: none;
+      }
+      .expedition-loader strong {
+        color: #f4eee0;
+        font:
+          400 clamp(2rem, 6vw, 4rem) Georgia,
+          serif;
+        letter-spacing: 0.24em;
+        padding-left: 0.24em;
+      }
+      .expedition-loader span {
+        max-width: 34em;
+        min-height: 1.6em;
+      }
+      .expedition-loader button {
+        border: 1px solid currentColor;
+        padding: 0.8rem 1rem;
+        background: transparent;
+        color: #f4eee0;
+        cursor: pointer;
+      }
+    </style>
     <title>PRIMAL — Before Humanity</title>
   </head>
   <body>
     <div id="root">
-      <main
-        style="
-          min-height: 100vh;
-          padding: 12vh 7vw;
-          background: #091a18;
-          color: #f4eee0;
-          font-family: Georgia, serif;
-        "
-      >
-        <p style="color: #c9a96c; letter-spacing: 0.2em">
-          PRIMAL / BEFORE HUMANITY
-        </p>
-        <h1 style="font-size: clamp(3rem, 8vw, 7rem); font-weight: 400">
-          An expedition through prehistoric worlds.
-        </h1>
-        <p
+      <div class="expedition-loader">
+        <strong>PRIMAL</strong>
+        <span role="status">Preparing expedition</span>
+        <button hidden>Reload page</button>
+      </div>
+      <script>
+        // Keep the first paint in the saved language while the app downloads.
+        (() => {
+          const cover = document.querySelector(".expedition-loader");
+          const status = cover.querySelector("span");
+          const retry = cover.querySelector("button");
+          try {
+            const lang = localStorage.getItem("primal-language");
+            if (lang === "ru" || lang === "zh-Hans") {
+              document.documentElement.lang = lang;
+              status.textContent =
+                lang === "ru" ? "Подготовка экспедиции" : "正在准备远征";
+              retry.textContent =
+                lang === "ru" ? "Перезагрузить страницу" : "重新加载页面";
+            }
+          } catch {
+            // Storage can be disabled.
+          }
+          retry.onclick = () => window.location.reload();
+          setTimeout(() => {
+            if (cover.isConnected) retry.hidden = false;
+          }, 15000);
+        })();
+      </script>
+      <noscript>
+        <style>
+          .expedition-loader {
+            display: none;
+          }
+          html:has(.expedition-loader) {
+            overflow: auto;
+          }
+        </style>
+        <main
           style="
-            font:
-              1rem/1.6 Arial,
-              sans-serif;
-            max-width: 35rem;
+            min-height: 100vh;
+            padding: 12vh 7vw;
+            background: #091a18;
+            color: #f4eee0;
+            font-family: Georgia, serif;
           "
         >
-          The interactive experience is preparing. If it does not appear, reload
-          this page or visit the archive.
-        </p>
-        <a href="/archive" style="color: #c9a96c">Field archive</a>
-      </main>
+          <p style="color: #c9a96c; letter-spacing: 0.2em">
+            PRIMAL / BEFORE HUMANITY
+          </p>
+          <h1 style="font-size: clamp(3rem, 8vw, 7rem); font-weight: 400">
+            An expedition through prehistoric worlds.
+          </h1>
+          <p
+            style="
+              font:
+                1rem/1.6 Arial,
+                sans-serif;
+              max-width: 35rem;
+            "
+          >
+            The interactive experience is preparing. If it does not appear,
+            reload this page or visit the archive.
+          </p>
+          <a href="/archive" style="color: #c9a96c">Field archive</a>
+        </main>
+      </noscript>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

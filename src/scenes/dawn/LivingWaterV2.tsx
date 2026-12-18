@@ -1,79 +1,7 @@
 import { useEffect, useRef } from "react";
 import styles from "./Dawn.module.scss";
 
-const X = 448;
-const Y = 490;
-const WIDTH = 480;
-const HEIGHT = 284;
-const FRAME_WIDTH = 1672;
-const FRAME_HEIGHT = 941;
-
-function canvas(width = WIDTH, height = HEIGHT) {
-  const node = document.createElement("canvas");
-  node.width = width;
-  node.height = height;
-  return node;
-}
-
-async function image(name: string) {
-  const load = async (extension: "webp" | "png") => {
-    const node = new Image();
-    node.decoding = "async";
-    node.src =
-      extension === "webp"
-        ? `/assets-optimized/scene-01/${name}.webp`
-        : `/scene-01/${name}.png`;
-    await node.decode();
-    return node;
-  };
-  try {
-    return await load("webp");
-  } catch {
-    return load("png");
-  }
-}
-
-function cropMask(source: HTMLImageElement) {
-  const output = canvas();
-  const context = output.getContext("2d", { willReadFrequently: true })!;
-  context.drawImage(source, -X, -Y, FRAME_WIDTH, FRAME_HEIGHT);
-  const pixels = context.getImageData(0, 0, WIDTH, HEIGHT);
-  let clear = 0;
-  for (let index = 3; index < pixels.data.length; index += 4) {
-    if (pixels.data[index] < 8) clear++;
-  }
-  if (clear < WIDTH * HEIGHT * 0.01) {
-    for (let index = 0; index < pixels.data.length; index += 4) {
-      pixels.data[index + 3] = Math.round(
-        pixels.data[index] * 0.21 +
-          pixels.data[index + 1] * 0.72 +
-          pixels.data[index + 2] * 0.07,
-      );
-    }
-    context.putImageData(pixels, 0, 0);
-  }
-  return output;
-}
-
-let maskPromise: Promise<[HTMLCanvasElement, HTMLCanvasElement]> | undefined;
-function masks() {
-  maskPromise ??= Promise.all([
-    image("s01-waterfall-flow-mask"),
-    image("s01-waterfall-mist-mask"),
-  ])
-    .then(
-      ([flow, spray]) =>
-        [cropMask(flow), cropMask(spray)] as [
-          HTMLCanvasElement,
-          HTMLCanvasElement,
-        ],
-    )
-    .catch((error: unknown) => {
-      maskPromise = undefined;
-      throw error;
-    });
-  return maskPromise!;
-}
+import { WIDTH, HEIGHT, canvas, prepareWaterMasks } from "./waterMasks";
 
 export function LivingWaterV2({ active }: { active: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -90,7 +18,7 @@ export function LivingWaterV2({ active }: { active: boolean }) {
     let count = 0;
     const buffer = canvas();
     const paint = buffer.getContext("2d")!;
-    void masks()
+    void prepareWaterMasks()
       .then(([flowMask, sprayMask]) => {
         if (disposed) return;
         const visiblePixels = (mask: HTMLCanvasElement) => {

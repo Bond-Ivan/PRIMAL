@@ -1,3 +1,6 @@
+import { ExpeditionLoader } from "../components/ExpeditionLoader";
+import { useDawnReady } from "./dawn/useDawnReady";
+import { useLocation } from "react-router-dom";
 import { sceneArt } from "./mobileArt";
 import {
   useCallback,
@@ -7,7 +10,7 @@ import {
   useState,
   type RefObject,
 } from "react";
-import { chapterCount, getScene } from "../config/scenes";
+import { chapterCount, getScene, scenes } from "../config/scenes";
 import { useNearViewport } from "../hooks/useNearViewport";
 import { useIdleCamera } from "../animations/useIdleCamera";
 import { usePreferences } from "../features/preferences";
@@ -37,50 +40,22 @@ const dawnPlanes = [
   ['[data-layer="terrain-surface"] img'],
 ] as const;
 const scene = getScene(1);
-const critical = new Set([
-  "valley-base",
-  "sauropod-hero",
-  "tree-massive",
-  "canopy-top",
-  "dew-leaf",
-  "sunbeams",
-]);
-
-function SceneImage({
-  layer,
-  onBaseReady,
-}: {
-  layer: SceneLayerConfig;
-  onBaseReady: () => void;
-}) {
-  const [fallback, setFallback] = useState(false);
-  const [broken, setBroken] = useState(false);
-  if (broken) return null;
-  const img = (
-    <img
-      src={fallback || !layer.webSrc ? layer.src : sceneArt(layer.webSrc)}
-      alt=""
-      decoding="async"
-      loading={critical.has(layer.id) ? "eager" : "lazy"}
-      fetchPriority={layer.id === "valley-base" ? "high" : "auto"}
-      onLoad={layer.id === "valley-base" ? onBaseReady : undefined}
-      onError={() => {
-        if (layer.id === "valley-base") onBaseReady();
-        if (fallback) setBroken(true);
-        else setFallback(true);
-      }}
-    />
+function SceneImage({ layer }: { layer: SceneLayerConfig }) {
+  return (
+    <picture>
+      <img
+        src={layer.webSrc ? sceneArt(layer.webSrc) : layer.src}
+        data-fallback={layer.src}
+        alt=""
+        decoding="async"
+        loading="eager"
+        fetchPriority={layer.id === "valley-base" ? "high" : "auto"}
+      />
+    </picture>
   );
-  return <picture>{img}</picture>;
 }
 
-function Layer({
-  layer,
-  onBaseReady,
-}: {
-  layer: SceneLayerConfig;
-  onBaseReady: () => void;
-}) {
+function Layer({ layer }: { layer: SceneLayerConfig }) {
   return (
     <div
       className={`${styles.position} ${styles[layer.id] || ""}`}
@@ -90,7 +65,7 @@ function Layer({
       <div className={styles.scrollTransform} data-scroll-layer={layer.id}>
         <div className={styles.pointerTransform} data-pointer-layer={layer.id}>
           <div className={styles.microTransform} data-micro-layer={layer.id}>
-            <SceneImage layer={layer} onBaseReady={onBaseReady} />
+            <SceneImage layer={layer} />
           </div>
         </div>
       </div>
@@ -105,15 +80,7 @@ const distantLayer = scene.layers.find(
 const heroLayer = scene.layers.find((layer) => layer.id === "sauropod-hero")!;
 const worldLayerIds = new Set([baseLayer.id, distantLayer.id, heroLayer.id]);
 
-function DepthPlane({
-  name,
-  ready,
-  onLoaded,
-}: {
-  name: DawnDepthName;
-  ready: boolean;
-  onLoaded?: (name: string) => void;
-}) {
+function DepthPlane({ name, ready }: { name: DawnDepthName; ready: boolean }) {
   const asset = dawnDepth[name].asset;
   const src = sceneArt(`/assets-optimized/scene-01/${asset}.webp`);
   return (
@@ -129,8 +96,8 @@ function DepthPlane({
               src={src}
               alt=""
               decoding="async"
-              loading={onLoaded ? "eager" : "lazy"}
-              onLoad={() => onLoaded?.(name)}
+              loading="eager"
+              data-fallback={`/scene-01/${asset}.png`}
             />
           </picture>
         </div>
@@ -140,28 +107,22 @@ function DepthPlane({
 }
 
 function GroundedWorld({
-  baseReady,
-  onBaseReady,
   ambientActive,
   idleRef,
   depthReady,
-  onDepthLoaded,
 }: {
-  baseReady: boolean;
-  onBaseReady: () => void;
   ambientActive: boolean;
   idleRef: RefObject<HTMLDivElement | null>;
   depthReady: boolean;
-  onDepthLoaded: (name: string) => void;
 }) {
   return (
     <>
       {depthReady && (
         <SceneryCanvas planes={dawnPlanes} moving={ambientActive} />
       )}
-      <DepthPlane name="sky" ready={depthReady} onLoaded={onDepthLoaded} />
-      <DepthPlane name="distant" ready={depthReady} onLoaded={onDepthLoaded} />
-      <DepthPlane name="right" ready={depthReady} onLoaded={onDepthLoaded} />
+      <DepthPlane name="sky" ready={depthReady} />
+      <DepthPlane name="distant" ready={depthReady} />
+      <DepthPlane name="right" ready={depthReady} />
       <div className={styles.worldCamera} data-scroll-layer="world-camera">
         <div className={styles.worldIdle} ref={idleRef} data-idle-camera="dawn">
           <div
@@ -173,7 +134,7 @@ function GroundedWorld({
                 className={`${styles.valleyBase} ${depthReady ? styles.fallbackHidden : ""}`}
                 data-layer={baseLayer.id}
               >
-                <SceneImage layer={baseLayer} onBaseReady={onBaseReady} />
+                <SceneImage layer={baseLayer} />
               </div>
               <div
                 className={`${styles.terrainSurface} ${depthReady ? styles.depthReady : ""}`}
@@ -187,7 +148,7 @@ function GroundedWorld({
                   )}
                   alt=""
                   decoding="async"
-                  onLoad={() => onDepthLoaded("terrain")}
+                  data-fallback="/scene-01/s01-terrain-v2.png"
                 />
                 <LivingWaterV2 active={ambientActive && depthReady} />
               </div>
@@ -203,31 +164,29 @@ function GroundedWorld({
                     alt=""
                     decoding="async"
                     loading="eager"
-                    onLoad={() => onDepthLoaded("mist")}
+                    data-fallback="/scene-01/s01-valley-mist.png"
                   />
                 </picture>
               </div>
-              {baseReady && (
-                <div
-                  className={styles.distantFigure}
-                  data-layer={distantLayer.id}
-                >
-                  <span className={styles.ambientShadow} />
-                  <span
-                    className={`${styles.footShadow} ${styles.distantRear}`}
-                  />
-                  <span
-                    className={`${styles.footShadow} ${styles.distantFront}`}
-                  />
-                  <SceneImage layer={distantLayer} onBaseReady={onBaseReady} />
-                </div>
-              )}
+              <div
+                className={styles.distantFigure}
+                data-layer={distantLayer.id}
+              >
+                <span className={styles.ambientShadow} />
+                <span
+                  className={`${styles.footShadow} ${styles.distantRear}`}
+                />
+                <span
+                  className={`${styles.footShadow} ${styles.distantFront}`}
+                />
+                <SceneImage layer={distantLayer} />
+              </div>
               <div className={styles.heroFigure} data-layer={heroLayer.id}>
                 <span className={styles.ambientShadow} />
                 <span className={`${styles.footShadow} ${styles.heroRear}`} />
                 <span className={`${styles.footShadow} ${styles.heroMiddle}`} />
                 <span className={`${styles.footShadow} ${styles.heroFront}`} />
-                <SceneImage layer={heroLayer} onBaseReady={onBaseReady} />
+                <SceneImage layer={heroLayer} />
               </div>
               <div
                 className={styles.footOccluder}
@@ -243,9 +202,9 @@ function GroundedWorld({
           </div>
         </div>
       </div>
-      <DepthPlane name="side" ready={depthReady} onLoaded={onDepthLoaded} />
-      <DepthPlane name="fern" ready={depthReady} onLoaded={onDepthLoaded} />
-      <DepthPlane name="branch" ready={depthReady} onLoaded={onDepthLoaded} />
+      <DepthPlane name="side" ready={depthReady} />
+      <DepthPlane name="fern" ready={depthReady} />
+      <DepthPlane name="branch" ready={depthReady} />
     </>
   );
 }
@@ -270,13 +229,11 @@ export function Scene01DawnOfTitans() {
   const viewportRef = useRef<HTMLDivElement>(null);
   const panelScrollRef = useRef(0);
   const focusReturnRef = useRef<HTMLElement | null>(null);
-  const [baseReady, setBaseReady] = useState(false);
-  const [depthReady, setDepthReady] = useState(false);
-  const loadedDepth = useRef(new Set<string>());
-  const onDepthLoaded = useCallback((name: string) => {
-    loadedDepth.current.add(name);
-    if (loadedDepth.current.size === 8) setDepthReady(true);
-  }, []);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const { hash } = useLocation();
+  const opensDawn = !scenes.some(
+    (chapter) => chapter.id !== 1 && hash === "#" + chapter.slug,
+  );
   const [near, setNear] = useState(true);
   const [tabVisible, setTabVisible] = useState(!document.hidden);
   const [panel, setPanel] = useState<ActivePanel>(null);
@@ -291,6 +248,8 @@ export function Scene01DawnOfTitans() {
   const setScrollPaused = useScrollPause();
   const reduced = useReducedMotion();
   const animate = motionEnabled && quality === "full" && !reduced;
+  const loadPhase = useDawnReady(stageRef, animate && opensDawn);
+  const artReady = loadPhase === "painting" || loadPhase === "ready";
   const ambientActive = animate && near && tabVisible && panel === null;
   useIdleCamera(idleRef, animate, ambientActive, "dawn");
   const previouslyAnimated = useRef(animate);
@@ -390,7 +349,7 @@ export function Scene01DawnOfTitans() {
     )
       return;
     return startPointerMotion(sectionRef.current, scene.layers);
-  }, [sectionRef, animate, near, tabVisible, panel, baseReady]);
+  }, [sectionRef, animate, near, tabVisible, panel, artReady]);
   useEffect(() => {
     if (animate) return;
     sectionRef.current
@@ -414,7 +373,7 @@ export function Scene01DawnOfTitans() {
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
-    if (!animate || !baseReady || !section) return;
+    if (!animate || !artReady || !section) return;
     animatedEnd.current =
       section.offsetTop + section.offsetHeight - window.innerHeight;
     const cleanup = createDawnTimeline(section, (value) => {
@@ -443,7 +402,7 @@ export function Scene01DawnOfTitans() {
       delete section.dataset.timelineReady;
       cleanup();
     };
-  }, [sectionRef, animate, baseReady, exploreChapter]);
+  }, [sectionRef, animate, artReady, exploreChapter]);
 
   const begin = () => {
     const section = sectionRef.current;
@@ -461,28 +420,20 @@ export function Scene01DawnOfTitans() {
       data-panel-open={panel || "none"}
       aria-label="Dawn of Titans"
     >
+      {opensDawn && loadPhase !== "ready" && (
+        <ExpeditionLoader failed={loadPhase === "failed"} />
+      )}
       <div id="dawn-viewport" ref={viewportRef} className={styles.viewport}>
-        <div className={styles.stage} hidden={!resident}>
+        <div ref={stageRef} className={styles.stage} hidden={!resident}>
           <GroundedWorld
-            baseReady={baseReady}
-            onBaseReady={() => setBaseReady(true)}
             ambientActive={ambientActive}
             idleRef={idleRef}
-            depthReady={depthReady}
-            onDepthLoaded={onDepthLoaded}
+            depthReady={artReady}
           />
           {scene.layers
-            .filter(
-              (layer) =>
-                !worldLayerIds.has(layer.id) &&
-                (baseReady || critical.has(layer.id)),
-            )
+            .filter((layer) => !worldLayerIds.has(layer.id))
             .map((layer) => (
-              <Layer
-                key={layer.id}
-                layer={layer}
-                onBaseReady={() => setBaseReady(true)}
-              />
+              <Layer key={layer.id} layer={layer} />
             ))}
           <div
             className={`${styles.position} ${styles.extraLeaf}`}
@@ -501,7 +452,7 @@ export function Scene01DawnOfTitans() {
                   <img
                     src="/source-library/assets/vegetation/large-leaf-plant.png"
                     alt=""
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
                 </div>
@@ -513,7 +464,7 @@ export function Scene01DawnOfTitans() {
         <HotspotOverlay
           viewportRef={viewportRef}
           active={
-            baseReady &&
+            artReady &&
             (!animate || hotspotsVisible) &&
             (panel === null || panel === "note")
           }

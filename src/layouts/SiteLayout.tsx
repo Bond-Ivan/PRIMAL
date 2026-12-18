@@ -1,3 +1,4 @@
+import { ExpeditionLoader } from "../components/ExpeditionLoader";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { IconButton, Logo } from "../components/Primitives";
@@ -342,6 +343,7 @@ export function Header() {
 
 export function SiteLayout() {
   const { motionEnabled, quality } = usePreferences();
+  const { pathname } = useLocation();
   return (
     <div data-quality={quality}>
       <ScrollRuntime motionEnabled={motionEnabled && quality === "full"}>
@@ -352,9 +354,13 @@ export function SiteLayout() {
             <main id="main">
               <Suspense
                 fallback={
-                  <div className={styles.routeLoading} role="status">
-                    Preparing expedition
-                  </div>
+                  pathname === "/" ? (
+                    <ExpeditionLoader />
+                  ) : (
+                    <div className={styles.routeLoading} role="status">
+                      Preparing expedition
+                    </div>
+                  )
                 }
               >
                 <Outlet />
