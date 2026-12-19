@@ -3,6 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/webp"
+      href="/PRIMAL/assets-optimized/ui/volume-ammonite.webp"
+    />
     <meta name="theme-color" content="#091a18" />
     <meta
       name="description"
@@ -12,7 +17,7 @@
       rel="preload"
       as="image"
       media="(min-width: 701px) and (pointer: fine), (min-width: 1025px)"
-      href="/PRIMAL/assets-optimized/scene-01/s01-dawn-titans-base.webp"
+      href="/PRIMAL/assets-optimized/scene-01/s01-terrain-v2.webp"
       type="image/webp"
       fetchpriority="high"
     />
@@ -20,14 +25,14 @@
       rel="preload"
       as="image"
       media="(min-width: 701px) and (pointer: fine), (min-width: 1025px)"
-      href="/PRIMAL/assets-optimized/scene-01/sauropod-hero.webp"
-      type="image/webp"
+      href="/PRIMAL/assets-optimized/scene-01/sauropod-hero.avif"
+      type="image/avif"
     />
     <link
       rel="preload"
       as="image"
       media="(max-width: 700px), (pointer: coarse) and (max-width: 1024px)"
-      href="/PRIMAL/assets-optimized/mobile/scene-01/s01-dawn-titans-base.webp"
+      href="/PRIMAL/assets-optimized/mobile/scene-01/s01-terrain-v2.webp"
       type="image/webp"
       fetchpriority="high"
     />
@@ -35,8 +40,22 @@
       rel="preload"
       as="image"
       media="(max-width: 700px), (pointer: coarse) and (max-width: 1024px)"
-      href="/PRIMAL/assets-optimized/mobile/scene-01/sauropod-hero.webp"
+      href="/PRIMAL/assets-optimized/mobile/scene-01/sauropod-hero.avif"
+      type="image/avif"
+    />
+    <link
+      rel="preload"
+      as="image"
       type="image/webp"
+      media="(prefers-reduced-motion: no-preference)"
+      href="/PRIMAL/assets-optimized/scene-01/s01-waterfall-flow-mask.webp"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      media="(prefers-reduced-motion: no-preference)"
+      href="/PRIMAL/assets-optimized/scene-01/s01-waterfall-mist-mask.webp"
     />
     <style>
       html:has(.expedition-loader) {
@@ -83,11 +102,30 @@
       }
     </style>
     <title>PRIMAL — Before Humanity</title>
-    <script type="module" crossorigin src="/PRIMAL/assets/index-D3YMbJtH.js"></script>
+    <script type="module" crossorigin src="/PRIMAL/assets/index-DyTVHvpu.js"></script>
     <link rel="modulepreload" crossorigin href="/PRIMAL/assets/react-vendor-DLbDc2jR.js">
     <link rel="modulepreload" crossorigin href="/PRIMAL/assets/motion-vendor-Jiz4vAvE.js">
-    <link rel="stylesheet" crossorigin href="/PRIMAL/assets/index-iJB4_GSP.css">
-  </head>
+    <link rel="stylesheet" crossorigin href="/PRIMAL/assets/index-D1it7eEh.css">
+  <link rel="modulepreload" crossorigin href="/PRIMAL/assets/ExpeditionPage-CArxTFEJ.js" />
+    <link rel="preload" as="style" crossorigin href="/PRIMAL/assets/ExpeditionPage-DY3qzIS1.css" />
+    <link rel="preload" as="style" crossorigin href="/PRIMAL/assets/KingScaleComparison-Cot0xQCP.css" />
+    <link rel="modulepreload" crossorigin href="/PRIMAL/assets/KingScaleComparison-Dj34KWa0.js" />
+    <link rel="modulepreload" crossorigin href="/PRIMAL/assets/progress-CgcD7KJO.js" />
+    <script>
+  (() => {
+    try {
+      const language = localStorage.getItem("primal-language");
+      const locales = {"ru":"/PRIMAL/assets/ru-bIg44mZz.js","zh-Hans":"/PRIMAL/assets/zh-Hans-DXEx4nI1.js"};
+      if (!Object.hasOwn(locales, language)) return;
+      const link = document.createElement("link");
+      link.rel = "modulepreload";
+      link.crossOrigin = "";
+      link.href = locales[language];
+      document.head.append(link);
+    } catch { /* Storage is optional. */ }
+  })();
+</script>
+    </head>
   <body>
     <div id="root">
       <div class="expedition-loader">

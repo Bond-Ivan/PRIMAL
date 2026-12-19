@@ -87,40 +87,40 @@
       "original": "/scene-01/tree-massive.png",
       "originalSha256": "077e4d8119f8a3e756ab2466c07ccb466331ed780d12ebabe7c3524cdb3ec525",
       "webp": "/assets-optimized/scene-01/tree-massive.webp",
-      "webpBytes": 732128,
-      "webpSha256": "d90e324b161837d48d4369f830682af9f4ed2c895112423039111f28901153b3"
+      "webpBytes": 405030,
+      "webpSha256": "89ac3b387781c8e9a0e6dc2ebe70146162a67d114d3929188a7fdca875310880"
     },
     {
       "layer": "canopy-top",
       "original": "/scene-01/s01-canopy-top.png",
       "originalSha256": "85bf0383c925e508eba6dbd58cb3c7fc8d6e4ac237eeb380af1e1000c49b728c",
       "webp": "/assets-optimized/scene-01/s01-canopy-top.webp",
-      "webpBytes": 526224,
-      "webpSha256": "8dfa9a5e2c344800b55feb8ecc55aad13eb0a5a923addb89d3feb2f1080e186a"
+      "webpBytes": 288252,
+      "webpSha256": "2bcffc162104f477d92b246237e21215582d40b8270161a038a3078146929d79"
     },
     {
       "layer": "fern-left",
       "original": "/scene-01/fern-bush.png",
       "originalSha256": "336c9271483ad1340276c04c45881e2c9b3683112d7586e78b1affc3a9bef121",
       "webp": "/assets-optimized/scene-01/fern-bush.webp",
-      "webpBytes": 666460,
-      "webpSha256": "22e4f3a2f403a0ce5fcc571d0a2af354ab7445631bf40dc0a4fbf1831cec9d06"
+      "webpBytes": 303066,
+      "webpSha256": "43b0dc3a388b683d44876cc4481a1967d26eef761a97724e050512561dbe4627"
     },
     {
       "layer": "foreground-right",
       "original": "/scene-01/s01-foreground-right.png",
       "originalSha256": "9f83e6729bd24fb9de6b06851369c5264ef3f54134b3a1b9f0a8f105c02d4cb4",
       "webp": "/assets-optimized/scene-01/s01-foreground-right.webp",
-      "webpBytes": 577074,
-      "webpSha256": "67dfe2a0d7f99f8bb9e59d957625878803864974afedfa916e5bbed757977d7b"
+      "webpBytes": 270492,
+      "webpSha256": "1297fecdadd3b74474d1cbd606b00131656e21ad74bb3de842d7efc302299e99"
     },
     {
       "layer": "dew-leaf",
       "original": "/scene-01/dew-leaf.png",
       "originalSha256": "1dd1e4e3a309c0f9ac7de948bf70ef064ea2877627b08ef454679803d81fb0bf",
       "webp": "/assets-optimized/scene-01/dew-leaf.webp",
-      "webpBytes": 464906,
-      "webpSha256": "1d37f88248da66b4abb4a5a673e9be0006c37b8f9b58bafa1f92441abc3d9ae7"
+      "webpBytes": 232116,
+      "webpSha256": "c6bf99518f156d481e8c3f1296d192c3980b8a01e653ee07d52c597604a52afe"
     },
     {
       "layer": "pollen",
