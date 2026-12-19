@@ -7,10 +7,9 @@ test("routes, assets and settings render without console errors", async ({
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator('[data-layer="valley-base"] img')).toHaveAttribute(
-    "src",
-    /s01-dawn-titans-base\.png/,
-  );
+  await expect(
+    page.locator('[data-layer="terrain-surface"] img'),
+  ).toHaveAttribute("src", /s01-terrain-v2\.webp/);
   await page.getByRole("button", { name: "Open settings" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.getByRole("button", { name: "Close" }).click();

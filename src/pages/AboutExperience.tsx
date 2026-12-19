@@ -302,7 +302,6 @@ export function AboutExperience() {
               className={styles.world}
               href={`${import.meta.env.BASE_URL}#${scene.slug}`}
               key={scene.id}
-              aria-label={`Explore chapter ${scene.id}: ${scene.title}`}
             >
               {scene.id === 4 ? (
                 <RiverLandscape />

@@ -44,7 +44,11 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     }
   });
   useEffect(() => {
-    localStorage.setItem("primal-preferences", JSON.stringify(value));
+    try {
+      localStorage.setItem("primal-preferences", JSON.stringify(value));
+    } catch {
+      // Keep using the in-memory preferences in private or quota-limited tabs.
+    }
   }, [value]);
   return (
     <Context.Provider

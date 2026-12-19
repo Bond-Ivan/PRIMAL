@@ -45,21 +45,6 @@
   z-index: 0;
   transform-origin: 59% 84%;
 }
-.valleyBase {
-  position: absolute;
-  inset: -3%;
-  overflow: hidden;
-}
-.valleyBase picture,
-.valleyBase img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.valleyBase img {
-  object-fit: cover;
-  object-position: 54% center;
-}
 .waterCanvas {
   position: absolute;
   z-index: 1;
@@ -162,7 +147,8 @@
   width: 11%;
   filter: brightness(0.7) saturate(0.68) blur(0.8px);
 }
-.footOccluder img {
+.footOccluder picture,
+.footOccluder picture img {
   display: block;
   width: 100%;
   height: auto;
@@ -488,12 +474,8 @@
 .static .chapterCopy {
   opacity: 1;
   visibility: visible;
-  top: 61%;
   bottom: auto;
   max-width: 25rem;
-}
-.static .chapterCopy h2 {
-  font-size: clamp(2rem, 3vw, 3.5rem);
 }
 .static .chapterCopy > p:last-child {
   display: none;
@@ -502,9 +484,6 @@
   opacity: 1;
   visibility: visible;
   transform: none;
-}
-.static .heroCopy {
-  top: 17%;
 }
 @media (min-width: 2000px) {
   .heroCopy,
@@ -548,13 +527,6 @@
 @media (max-width: 700px) {
   .scene {
     height: 215svh;
-  }
-  .static,
-  .static .viewport {
-    min-height: 43rem;
-  }
-  .valley-base img {
-    object-position: 61% center;
   }
   .distantFigure {
     width: 25%;
@@ -656,12 +628,6 @@
     bottom: 5.6rem;
     right: 1.4rem;
   }
-  .static .heroCopy {
-    top: 16%;
-  }
-  .static .chapterCopy {
-    top: 56%;
-  }
 }
 @media (max-width: 360px) {
   .heroCopy h1 {
@@ -676,15 +642,9 @@
   }
 }
 @media (max-width: 680px) and (max-height: 650px) {
-  .static .chapterCopy {
-    top: 65%;
-  }
   .static .chapterCopy .overline {
     font-size: 0.6rem;
     margin-bottom: 0.25rem;
-  }
-  .static .chapterCopy h2 {
-    font-size: 1.5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -699,12 +659,12 @@
 
 @media (max-width: 680px) {
   :global(:lang(ru)) .heroCopy {
-    top: max(8.3rem, 19svh);
+    top: clamp(5rem, 19svh, 23%);
     max-width: calc(100% - 2rem);
     left: 1rem;
   }
   :global(:lang(ru)) .heroCopy h1 {
-    font-size: clamp(3rem, 12vw, 4.8rem);
+    font-size: clamp(2.6rem, 12vw, 4.8rem);
     line-height: 1.06;
     letter-spacing: -0.045em;
   }
@@ -772,20 +732,10 @@
 .worldCamera {
   z-index: 5;
 }
-.valleyBase,
 .terrainSurface,
 .valleyMist {
   position: absolute;
   inset: 0;
-}
-.valleyBase {
-  overflow: visible;
-}
-.valleyBase img {
-  object-fit: fill;
-}
-.fallbackHidden {
-  visibility: hidden;
 }
 .valleyMist {
   opacity: 0;
@@ -911,16 +861,14 @@
 @media (prefers-reduced-motion: reduce) {
   .depthPlane,
   .terrainSurface,
-  .valleyMist,
-  .fallbackHidden {
+  .valleyMist {
     transition: none;
   }
 }
 
 .static .depthPlane,
 .static .terrainSurface,
-.static .valleyMist,
-.static .fallbackHidden {
+.static .valleyMist {
   transition: none;
 }
 
@@ -928,5 +876,104 @@
   .viewport {
     position: sticky;
     top: 0;
+  }
+}
+
+// Keep both title lines, the entry button and the progress rail in view.
+@media (max-height: 540px) and (orientation: landscape) {
+  .scene .heroCopy,
+  .scene .chapterCopy {
+    top: max(4.25rem, 21svh);
+    left: 5%;
+    max-width: 62%;
+  }
+  .scene .heroCopy h1,
+  .scene .chapterCopy h2 {
+    font-size: clamp(1.75rem, min(7vw, 10svh), 3.25rem);
+    line-height: 1;
+  }
+  .overline {
+    margin-bottom: 0.45rem;
+    font-size: 0.62rem;
+  }
+  .scene .heroCopy .intro,
+  .chapterCopy > p:last-child {
+    margin: 0.6rem 0 0.8rem;
+    max-width: 25rem;
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+  .begin {
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    gap: 1rem;
+    font-size: 0.7rem;
+  }
+  .bottomRail {
+    bottom: max(0.65rem, env(safe-area-inset-bottom));
+  }
+  .era {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) and (max-height: 670px) {
+  .scene .heroCopy {
+    top: 4.75rem;
+  }
+  .overline {
+    margin-bottom: 0.6rem;
+  }
+  .intro {
+    margin: 0.7rem 0 1rem;
+    line-height: 1.35;
+  }
+}
+
+// In still mode both titles are present at once. Let the text determine
+// their vertical positions, with room below for the exploration controls.
+.scene.static,
+.static .viewport {
+  min-height: 45rem;
+}
+.static .viewport {
+  padding-top: clamp(6rem, 13svh, 10rem);
+}
+.scene.static .heroCopy,
+.scene.static .chapterCopy {
+  position: relative;
+  top: auto;
+  width: fit-content;
+}
+.scene.static .heroCopy h1 {
+  font-size: min(12vw, 9svh, 6rem);
+  line-height: 1;
+}
+.static .intro {
+  margin: 0.9rem 0 1.15rem;
+}
+.scene.static .chapterCopy {
+  margin-top: 1.5rem;
+}
+.static .overline {
+  margin-bottom: 0.55rem;
+}
+.scene.static .chapterCopy h2 {
+  font-size: clamp(1.65rem, 4svh, 3.2rem);
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .static .viewport {
+    padding-top: 4.25rem;
+  }
+  .scene.static,
+  .static .viewport {
+    min-height: 33rem;
+  }
+  .scene .chapterCopy h2 {
+    font-size: 8svh;
+  }
+  .scene .chapterCopy > p:last-child {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
   }
 }

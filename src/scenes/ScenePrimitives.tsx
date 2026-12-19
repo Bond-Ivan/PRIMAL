@@ -58,8 +58,13 @@ export function SceneProgress() {
         1,
         document.documentElement.scrollHeight - innerHeight,
       );
-      if (bar.current)
-        bar.current.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / max))})`;
+      if (!bar.current) return;
+      const progress = Math.min(1, Math.max(0, scrollY / max));
+      bar.current.style.transform = `scaleX(${progress})`;
+      const meter = bar.current.parentElement;
+      const percent = String(Math.round(progress * 100));
+      if (meter && meter.getAttribute("aria-valuenow") !== percent)
+        meter.setAttribute("aria-valuenow", percent);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -70,7 +75,11 @@ export function SceneProgress() {
     };
   }, []);
   return (
-    <div className={styles.progress} aria-label="Expedition progress">
+    <div
+      className={styles.progress}
+      role="progressbar"
+      aria-label="Expedition progress"
+    >
       <span ref={bar} />
     </div>
   );
@@ -89,7 +98,7 @@ export function ChapterNavigation() {
           key={scene.id}
           href={`#${scene.slug}`}
           title={scene.title}
-          aria-label={`Go to ${scene.title}`}
+          aria-label={`${String(scene.id).padStart(2, "0")} · ${scene.title}`}
           aria-current={activeId === scene.id ? "location" : undefined}
         >
           {String(scene.id).padStart(2, "0")}

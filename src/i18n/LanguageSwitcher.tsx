@@ -52,7 +52,7 @@ export function LanguageSwitcher({
         ref={trigger}
         type="button"
         className={styles.trigger}
-        aria-label="Language"
+        aria-label={`Language · ${labels[current].code}`}
         aria-expanded={open}
         aria-controls="primal-language-menu"
         onClick={() => onOpenChange(!open)}

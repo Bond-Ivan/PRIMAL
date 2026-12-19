@@ -111,7 +111,7 @@ function Exhibit({
             </Link>
             <a
               href={`${import.meta.env.BASE_URL}#${chapter.slug}`}
-              aria-label={`Explore ${entry.displayName} in Chapter ${String(chapter.id).padStart(2, "0")}: ${chapter.title}`}
+              aria-label={`Explore chapter ${String(chapter.id).padStart(2, "0")} · ${entry.displayName} · ${chapter.title}`}
             >
               Explore chapter <span aria-hidden="true">↗</span>
             </a>

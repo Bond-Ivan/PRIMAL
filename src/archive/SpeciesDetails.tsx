@@ -432,7 +432,7 @@ export function SpeciesDetails({ entry }: { entry: SpeciesEntry }) {
                   left: `${(art.anatomyAnchors?.[note.id]?.x ?? note.anchor.x) * 100}%`,
                   top: `${(art.anatomyAnchors?.[note.id]?.y ?? note.anchor.y) * 100}%`,
                 }}
-                aria-label={`Open field note: ${note.label}`}
+                aria-label={`${pad(markerIndex + 1)} ${note.label}`}
                 onClick={(event) => openNote(note.id, event.currentTarget)}
               >
                 <span className={styles.markerNumber}>
@@ -463,7 +463,6 @@ export function SpeciesDetails({ entry }: { entry: SpeciesEntry }) {
               <button
                 type="button"
                 onClick={(event) => openNote(note.id, event.currentTarget)}
-                aria-label={`Open field note: ${note.title}`}
               >
                 <span className={styles.noteThumb}>
                   <img

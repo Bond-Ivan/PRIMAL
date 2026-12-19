@@ -13,7 +13,7 @@ test("Dawn progresses, reverses, responds to pointer and restores Field Note foc
   await expect(
     section.locator('[data-layer="sauropod-hero"] img'),
   ).toBeVisible();
-  await expect.poll(() => section.locator("img").count()).toBe(21);
+  await expect.poll(() => section.locator("img").count()).toBe(20);
   await expect(section.locator('[data-layer="vignette"]')).toHaveCount(0);
   await expect(section).toHaveAttribute("data-timeline-ready", "true");
   await page.getByRole("button", { name: /begin expedition/i }).click();
@@ -59,7 +59,7 @@ test("Dawn progresses, reverses, responds to pointer and restores Field Note foc
         (node as HTMLImageElement).naturalWidth > 0,
     })),
   );
-  expect(images).toHaveLength(21);
+  expect(images).toHaveLength(20);
   expect(images.filter((image) => !image.loaded)).toEqual([]);
   const grouped = await section.evaluate((node) => {
     const scrollParent = (id: string) =>
@@ -68,7 +68,6 @@ test("Dawn progresses, reverses, responds to pointer and restores Field Note foc
         ?.closest("[data-scroll-layer]")
         ?.getAttribute("data-scroll-layer");
     return {
-      valley: scrollParent("valley-base"),
       terrain: scrollParent("terrain-surface"),
       distant: scrollParent("sauropod-upright"),
       hero: scrollParent("sauropod-hero"),
@@ -90,7 +89,6 @@ test("Dawn progresses, reverses, responds to pointer and restores Field Note foc
     section.locator('[data-layer="s01-near-riverbank"]'),
   ).toHaveCount(0);
   expect(grouped).toEqual({
-    valley: "world-camera",
     terrain: "world-camera",
     distant: "world-camera",
     hero: "world-camera",
@@ -159,7 +157,7 @@ test("responsive scene, persisted motion setting and routes", async ({
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect.poll(() => page.locator("#dawn-of-titans img").count()).toBe(21);
+  await expect.poll(() => page.locator("#dawn-of-titans img").count()).toBe(20);
   await expect(page.locator("#dawn-of-titans")).toHaveAttribute(
     "data-timeline-ready",
     "true",
@@ -286,7 +284,7 @@ test("titles transition separately and the giant stays in mobile and tablet fram
       .locator('[data-layer="sauropod-hero"] img')
       .boundingBox();
     const tabletBase = await section
-      .locator('[data-layer="valley-base"]')
+      .locator('[data-layer="terrain-surface"]')
       .boundingBox();
     expect(tabletGiant).not.toBeNull();
     expect(tabletBase).not.toBeNull();

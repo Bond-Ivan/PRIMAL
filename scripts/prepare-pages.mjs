@@ -1,11 +1,4 @@
-import {
-  copyFile,
-  mkdir,
-  readFile,
-  readdir,
-  unlink,
-  writeFile,
-} from "node:fs/promises";
+import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const base = process.env.VITE_BASE_PATH || "/";
@@ -47,7 +40,51 @@ async function prepare(directory) {
 }
 
 await prepare("dist");
-await copyFile("dist/index.html", "dist/404.html");
+// Secondary entry points should not download the opening scene.
+const home = await readFile("dist/index.html", "utf8");
+const secondary = home.replace(
+  /<link\b[^>]*href="[^"]*\/scene-01\/[^"]*"[^>]*>/g,
+  "",
+);
+await writeFile("dist/404.html", secondary);
+
+// Start the route's script, styles and saved language with the entry bundle.
+// A preloaded stylesheet stays inactive until Vite imports the route.
+const assets = await readdir("dist/assets");
+const links = assets
+  .filter((name) =>
+    /^(ExpeditionPage|KingScaleComparison|progress)-.*\.(js|css)$/.test(name),
+  )
+  .map((name) => {
+    const rel = name.endsWith(".js")
+      ? 'rel="modulepreload"'
+      : 'rel="preload" as="style"';
+    return `<link ${rel} crossorigin href="${base}assets/${name}" />`;
+  });
+const locales = Object.fromEntries(
+  assets.flatMap((name) => {
+    const match = /^(ru|zh-Hans)-.*\.js$/.exec(name);
+    return match ? [[match[1], base + "assets/" + name]] : [];
+  }),
+);
+const localeHint = `<script>
+  (() => {
+    try {
+      const language = localStorage.getItem("primal-language");
+      const locales = ${JSON.stringify(locales)};
+      if (!Object.hasOwn(locales, language)) return;
+      const link = document.createElement("link");
+      link.rel = "modulepreload";
+      link.crossOrigin = "";
+      link.href = locales[language];
+      document.head.append(link);
+    } catch { /* Storage is optional. */ }
+  })();
+</script>`;
+await writeFile(
+  "dist/index.html",
+  home.replace("</head>", [...links, localeHint, "</head>"].join("\n    ")),
+);
 const speciesSource = await readFile("src/archive/species.ts", "utf8");
 const speciesSlugs = [
   ...speciesSource.matchAll(/^\s*slug: "([a-z0-9-]+)",/gm),
@@ -60,7 +97,7 @@ for (const route of [
 ]) {
   const directory = join("dist", route);
   await mkdir(directory, { recursive: true });
-  await copyFile("dist/index.html", join(directory, "index.html"));
+  await writeFile(join(directory, "index.html"), secondary);
 }
 await writeFile("dist/.nojekyll", "");
 console.log(

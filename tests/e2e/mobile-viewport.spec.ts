@@ -85,12 +85,12 @@ test("touch chapters fill the changing viewport and meet at their edges", async 
   }
   expect(
     [...paths].some((path) =>
-      path.endsWith("/mobile/scene-01/sauropod-hero.webp"),
+      path.endsWith("/mobile/scene-01/sauropod-hero.avif"),
     ),
   ).toBe(true);
   expect(
     [...paths].filter((path) =>
-      /\/scene-01\/.*\.png$|\/assets-optimized\/scene-01\/sauropod-hero.webp$/.test(
+      /\/scene-01\/.*\.png$|\/assets-optimized\/scene-01\/sauropod-hero\.(avif|webp)$/.test(
         path,
       ),
     ),

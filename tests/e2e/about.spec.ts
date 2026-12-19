@@ -30,7 +30,7 @@ test("About presents the project and connects every chapter", async ({
   for (const [index, [title, slug]] of chapterLinks.entries()) {
     await expect(
       page.getByRole("link", {
-        name: `Explore chapter ${index + 1}: ${title}`,
+        name: new RegExp(`^0${index + 1}.*${title}$`, "i"),
       }),
     ).toHaveAttribute("href", `/#${slug}`);
   }
@@ -58,7 +58,7 @@ test("gallery and final action land at their expedition positions", async ({
   for (const [index, [title, slug]] of chapterLinks.entries()) {
     await page.goto("/about");
     await page
-      .getByRole("link", { name: `Explore chapter ${index + 1}: ${title}` })
+      .getByRole("link", { name: new RegExp(`^0${index + 1}.*${title}$`, "i") })
       .click();
     await expect(page).toHaveURL(new RegExp(`#${slug}$`));
     await expect

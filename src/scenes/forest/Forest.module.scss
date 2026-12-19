@@ -1,3 +1,5 @@
+@use "../compact";
+
 .scene {
   position: relative;
   height: 400svh;
@@ -865,5 +867,26 @@
   .playing .streamMist,
   .playing .dew i {
     animation: none;
+  }
+}
+
+@include compact.chapter;
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .copy .detail {
+    display: none;
+  }
+  .actions {
+    left: 5vw;
+    right: 5vw;
+    bottom: calc(3rem + env(safe-area-inset-bottom));
+    max-width: none;
+    flex-wrap: nowrap;
+  }
+  .actions button {
+    min-height: 44px;
+    flex: 1;
+    padding: 0.35rem;
+    font-size: 0.62rem;
   }
 }

@@ -9,7 +9,7 @@ import styles from "./Primitives.module.scss";
 
 export function Logo() {
   return (
-    <Link className={styles.logo} to="/" aria-label="PRIMAL home">
+    <Link className={styles.logo} to="/">
       PRIMAL<span>BEFORE HUMANITY</span>
     </Link>
   );

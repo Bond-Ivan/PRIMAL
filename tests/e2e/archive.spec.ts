@@ -32,7 +32,7 @@ test("archive searches, filters, resets and links to the expedition", async ({
   await page.getByRole("button", { name: "Clear filters" }).click();
   const link = page
     .locator("[data-species='tyrannosaurus-rex']")
-    .getByRole("link", { name: /Explore Tyrannosaurus rex/ });
+    .getByRole("link", { name: /Explore chapter 06 · Tyrannosaurus rex/ });
   await expect(link).toHaveAttribute("href", "/#the-king-of-the-cretaceous");
 });
 
@@ -92,7 +92,7 @@ test("navigation releases expedition scenes and restores chapters and bridges", 
     .click();
   await page
     .locator("[data-species='tyrannosaurus-rex']")
-    .getByRole("link", { name: /Explore Tyrannosaurus rex/ })
+    .getByRole("link", { name: /Explore chapter 06 · Tyrannosaurus rex/ })
     .click();
   await expect(page).toHaveURL(/#the-king-of-the-cretaceous$/);
   await expect(page.locator("#the-king-of-the-cretaceous")).toBeAttached();

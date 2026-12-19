@@ -44,7 +44,7 @@ test("Chapter 04 is one shorter sticky story and reverses every internal beat", 
   await expect(page.locator('nav[aria-label="Chapters"] a')).toHaveCount(6);
   await expect(
     page.locator(
-      'nav[aria-label="Chapters"] a[aria-label="Go to River of Armor"]',
+      'nav[aria-label="Chapters"] a[aria-label="04 · River of Armor"]',
     ),
   ).toHaveCount(1);
   const height = await chapter.evaluate(

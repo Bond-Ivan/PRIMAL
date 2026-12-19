@@ -54,6 +54,7 @@ export type FieldNoteContent = {
   sources: { label: string; url: string }[];
   anchor: { image: "hero" | "valley"; x: number; y: number };
   mobileAnchor?: { image: "hero" | "valley"; x: number; y: number };
+  portraitTabletAnchor?: { image: "hero" | "valley"; x: number; y: number };
   tabletAnchor?: { image: "hero" | "valley"; x: number; y: number };
 };
 
@@ -127,6 +128,7 @@ export const fieldNotes: readonly FieldNoteContent[] = [
     anchor: { image: "valley", x: 0.77, y: 0.73 },
     mobileAnchor: { image: "valley", x: 0.59, y: 0.72 },
     tabletAnchor: { image: "valley", x: 0.65, y: 0.72 },
+    portraitTabletAnchor: { image: "valley", x: 0.62, y: 0.72 },
   },
 ];
 

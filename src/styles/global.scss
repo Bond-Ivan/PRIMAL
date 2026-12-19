@@ -23,6 +23,11 @@ body {
   margin: 0;
   min-width: 320px;
 }
+// Keep the footer below the fold while the lazy route mounts under its cover.
+#main {
+  min-height: 100vh;
+  min-height: 100svh;
+}
 button,
 input {
   font: inherit;

@@ -509,7 +509,7 @@
     width: min(760px, 88vw);
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 540px) and (orientation: landscape) {
   .kingActions .mobileDiscoveryList > div {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1282,4 +1282,22 @@
 :global([data-motion="off"]) .progressTrack span,
 :global([data-motion="off"]) .modeSwitch::before {
   transition: none;
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .explorationActions {
+    bottom: calc(3rem + env(safe-area-inset-bottom));
+    left: 5vw;
+    right: 5vw;
+  }
+  .exploreHint {
+    display: none;
+  }
+  .mobileDiscoveryList {
+    margin-top: 0;
+  }
+  .mobileDiscoveryList[open] {
+    background: #071a15f5;
+    max-height: 44svh;
+  }
 }

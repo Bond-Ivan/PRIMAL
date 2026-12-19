@@ -40,18 +40,46 @@ const dawnPlanes = [
   ['[data-layer="terrain-surface"] img'],
 ] as const;
 const scene = getScene(1);
-function SceneImage({ layer }: { layer: SceneLayerConfig }) {
+// Keep the full WebP/PNG path available on older browsers or a failed decode.
+function DawnImage({
+  src,
+  fallback,
+  avif = src.replace(/\.webp$/, ".avif"),
+}: {
+  src: string;
+  fallback?: string;
+  avif?: string | null;
+}) {
+  // React creates the img before attaching it to picture. If src is set
+  // then, WebKit downloads both formats. Assign it only once attached.
+  const attach = useCallback(
+    (image: HTMLImageElement | null) => {
+      if (image && image.getAttribute("src") !== src) image.src = src;
+    },
+    [src],
+  );
   return (
     <picture>
+      {avif && <source type="image/avif" srcSet={avif} />}
       <img
-        src={layer.webSrc ? sceneArt(layer.webSrc) : layer.src}
-        data-fallback={layer.src}
+        src={avif ? undefined : src}
+        ref={avif ? attach : undefined}
+        data-fallback={fallback}
         alt=""
         decoding="async"
         loading="eager"
-        fetchPriority={layer.id === "valley-base" ? "high" : "auto"}
       />
     </picture>
+  );
+}
+
+function SceneImage({ layer }: { layer: SceneLayerConfig }) {
+  return (
+    <DawnImage
+      src={layer.webSrc ? sceneArt(layer.webSrc) : layer.src}
+      fallback={layer.src}
+      avif={layer.id === "pollen" || !layer.webSrc ? null : undefined}
+    />
   );
 }
 
@@ -73,12 +101,11 @@ function Layer({ layer }: { layer: SceneLayerConfig }) {
   );
 }
 
-const baseLayer = scene.layers.find((layer) => layer.id === "valley-base")!;
 const distantLayer = scene.layers.find(
   (layer) => layer.id === "sauropod-upright",
 )!;
 const heroLayer = scene.layers.find((layer) => layer.id === "sauropod-hero")!;
-const worldLayerIds = new Set([baseLayer.id, distantLayer.id, heroLayer.id]);
+const worldLayerIds = new Set(["valley-base", distantLayer.id, heroLayer.id]);
 
 function DepthPlane({ name, ready }: { name: DawnDepthName; ready: boolean }) {
   const asset = dawnDepth[name].asset;
@@ -91,15 +118,11 @@ function DepthPlane({ name, ready }: { name: DawnDepthName; ready: boolean }) {
     >
       <div className={styles.depthPointer} data-pointer-layer={`v2-${name}`}>
         <div className={styles.registeredFrame}>
-          <picture>
-            <img
-              src={src}
-              alt=""
-              decoding="async"
-              loading="eager"
-              data-fallback={`/scene-01/${asset}.png`}
-            />
-          </picture>
+          <DawnImage
+            src={src}
+            avif={name === "branch" ? null : undefined}
+            fallback={`/scene-01/${asset}.png`}
+          />
         </div>
       </div>
     </div>
@@ -131,12 +154,6 @@ function GroundedWorld({
           >
             <div className={styles.registeredFrame}>
               <div
-                className={`${styles.valleyBase} ${depthReady ? styles.fallbackHidden : ""}`}
-                data-layer={baseLayer.id}
-              >
-                <SceneImage layer={baseLayer} />
-              </div>
-              <div
                 className={`${styles.terrainSurface} ${depthReady ? styles.depthReady : ""}`}
                 data-layer="terrain-surface"
                 data-terrain="river ridge jungle cliff bank"
@@ -156,17 +173,12 @@ function GroundedWorld({
                 className={`${styles.valleyMist} ${depthReady ? styles.depthReady : ""}`}
                 data-layer="s01-valley-mist"
               >
-                <picture>
-                  <img
-                    src={sceneArt(
-                      "/assets-optimized/scene-01/s01-valley-mist.webp",
-                    )}
-                    alt=""
-                    decoding="async"
-                    loading="eager"
-                    data-fallback="/scene-01/s01-valley-mist.png"
-                  />
-                </picture>
+                <DawnImage
+                  src={sceneArt(
+                    "/assets-optimized/scene-01/s01-valley-mist.webp",
+                  )}
+                  fallback="/scene-01/s01-valley-mist.png"
+                />
               </div>
               <div
                 className={styles.distantFigure}
@@ -192,10 +204,9 @@ function GroundedWorld({
                 className={styles.footOccluder}
                 data-world-detail="fern-rock-cluster"
               >
-                <img
+                <DawnImage
                   src="/source-library/assets/geology/fern-rock-cluster.png"
-                  alt=""
-                  decoding="async"
+                  avif="/assets-optimized/scene-01/fern-rock-cluster.avif"
                 />
               </div>
             </div>
@@ -449,11 +460,9 @@ export function Scene01DawnOfTitans() {
                 data-pointer-layer="extra-leaf"
               >
                 <div className={styles.microTransform}>
-                  <img
+                  <DawnImage
                     src="/source-library/assets/vegetation/large-leaf-plant.png"
-                    alt=""
-                    loading="eager"
-                    decoding="async"
+                    avif="/assets-optimized/scene-01/large-leaf-plant.avif"
                   />
                 </div>
               </div>

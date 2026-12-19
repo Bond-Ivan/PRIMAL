@@ -1,3 +1,5 @@
+@use "../compact";
+
 .scene {
   position: relative;
   height: 650svh;
@@ -473,3 +475,5 @@
     animation-duration: 0.25s;
   }
 }
+
+@include compact.chapter;

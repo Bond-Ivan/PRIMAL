@@ -1,3 +1,5 @@
+@use "../compact";
+
 .scene {
   position: relative;
   height: 320svh;
@@ -563,5 +565,14 @@
   .overline {
     opacity: max(var(--ocean-intro-opacity, 1), var(--ocean-finale-opacity, 0));
     transition: opacity 0.2s ease;
+  }
+}
+
+@include compact.chapter;
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .ancientCopy,
+  .leviathanCopy {
+    top: 1.15rem;
   }
 }

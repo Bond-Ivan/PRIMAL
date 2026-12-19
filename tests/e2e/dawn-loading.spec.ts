@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 for (const [file, width] of [
-  ["large-leaf-plant.png", 1440],
+  ["large-leaf-plant.avif", 1440],
   ["s01-overhanging-branch.webp", 390],
   ["s01-waterfall-flow-mask.webp", 1280],
 ] as const) {
@@ -20,7 +20,7 @@ for (const [file, width] of [
     await requested;
     const images = page.locator("#dawn-viewport img");
     const loader = page.locator(".expedition-loader");
-    await expect(images).toHaveCount(21);
+    await expect(images).toHaveCount(20);
     await expect
       .poll(() =>
         images.evaluateAll(
@@ -33,7 +33,7 @@ for (const [file, width] of [
             ).length,
         ),
       )
-      .toBeGreaterThanOrEqual(20);
+      .toBeGreaterThanOrEqual(file.includes("waterfall") ? 20 : 19);
     await expect(loader).toBeVisible();
     await expect(page.locator("#root")).toHaveJSProperty("inert", true);
     expect(
@@ -84,7 +84,7 @@ test("offers a reload if both versions fail, then recovers", async ({
   await page.unroute("**/s01-terrain-v2.*");
   await retry.click();
   await page.waitForLoadState("domcontentloaded");
-  await expect(page.locator("#dawn-viewport img")).toHaveCount(21);
+  await expect(page.locator("#dawn-viewport img")).toHaveCount(20);
   await expect(page.locator(".expedition-loader")).toHaveCount(0);
 });
 
@@ -111,4 +111,63 @@ test("waits for decoding even after every image has loaded", async ({
   await expect(page.locator(".expedition-loader")).toBeVisible();
   await page.evaluate(() => window.dispatchEvent(new Event("release-decode")));
   await expect(page.locator(".expedition-loader")).toHaveCount(0);
+});
+
+test("downloads only the selected layers and no hidden panorama", async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on("request", (r) => requests.push(new URL(r.url()).pathname));
+  await page.goto("/");
+  const images = page.locator("#dawn-viewport img");
+  await expect(images).toHaveCount(20);
+  await expect(page.locator(".expedition-loader")).toHaveCount(0);
+  expect(
+    requests.filter((path) => path.includes("s01-dawn-titans-base")),
+  ).toEqual([]);
+  expect(
+    requests.filter((path) => path.includes("sauropod-hero.")),
+  ).toHaveLength(1);
+  expect(
+    await images.evaluateAll(
+      (nodes) =>
+        nodes.filter((image) =>
+          (image as HTMLImageElement).currentSrc.endsWith(".avif"),
+        ).length,
+    ),
+  ).toBe(17);
+});
+
+test("recovers every AVIF layer from its WebP or PNG before opening", async ({
+  page,
+}) => {
+  await page.route("**/*.avif", (route) => route.abort());
+  await page.goto("/");
+  const images = page.locator("#dawn-viewport img");
+  await expect(images).toHaveCount(20);
+  await expect(page.locator(".expedition-loader")).toHaveCount(0);
+  expect(
+    await images.evaluateAll((nodes) =>
+      nodes.every(
+        (node) =>
+          node instanceof HTMLImageElement &&
+          node.complete &&
+          node.naturalWidth > 0 &&
+          /\.(webp|png)$/.test(node.currentSrc),
+      ),
+    ),
+  ).toBe(true);
+});
+
+test("recovers the animal from the original if both codecs fail", async ({
+  page,
+}) => {
+  await page.route(/sauropod-hero\.(avif|webp)$/, (route) => route.abort());
+  await page.goto("/");
+  const hero = page.locator('[data-layer="sauropod-hero"] img');
+  await expect(hero).toHaveAttribute("src", /sauropod-hero\.png$/);
+  await expect(page.locator(".expedition-loader")).toHaveCount(0);
+  expect(
+    await hero.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+  ).toBeGreaterThan(0);
 });

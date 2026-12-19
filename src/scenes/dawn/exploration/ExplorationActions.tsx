@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import styles from "./Exploration.module.scss";
 
 function CompareIcon() {
@@ -51,6 +52,7 @@ export function ExplorationActions({
   notes?: readonly { id: string; label: string }[];
   onNoteSelect?: (id: string, trigger: HTMLButtonElement) => void;
 }) {
+  const { i18n } = useTranslation();
   return (
     <div
       className={`${styles.explorationActions} ${variant ? styles.wideActions : ""} ${variant === "king" ? styles.kingActions : ""} ${visible ? styles.actionsVisible : ""}`}
@@ -121,7 +123,9 @@ export function ExplorationActions({
             {variant === "river" || variant === "ocean" || variant === "king"
               ? "Field notes"
               : "Anatomical discoveries"}{" "}
-            · {notes.length} {notes.length === 1 ? "note" : "notes"}
+            · {notes.length}
+            {i18n.language === "en" &&
+              (notes.length === 1 ? " note" : " notes")}
           </summary>
           <div>
             {notes.map((note) => (

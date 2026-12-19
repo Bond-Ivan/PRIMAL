@@ -95,7 +95,7 @@ export function InterChapterTransition({
       data-kind={transition.kind}
       aria-hidden="true"
     >
-      <div className={styles.atmosphere} />
+      <div className={styles.atmosphere} data-near={near} />
       <span ref={ref} className={styles.loadSentinel} />
       {near && <div className={styles.texture} />}
       <div className={styles.light} />

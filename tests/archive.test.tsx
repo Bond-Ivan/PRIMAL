@@ -128,6 +128,8 @@ it("renders the collection, updates counts and clears an empty result", () => {
     within(rex as HTMLElement).getByRole("link", { name: /Explore exhibit/ }),
   ).toHaveAttribute("href", "/archive/tyrannosaurus-rex");
   expect(
-    within(rex as HTMLElement).getByRole("link", { name: /Chapter 06/ }),
+    within(rex as HTMLElement).getByRole("link", {
+      name: /Explore chapter 06 · Tyrannosaurus rex/,
+    }),
   ).toHaveAttribute("href", "/#the-king-of-the-cretaceous");
 });

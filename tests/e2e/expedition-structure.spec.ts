@@ -53,7 +53,7 @@ test("six ordered chapters, counters, archive and navigation fit the target view
   await page.goto("/archive", { waitUntil: "domcontentloaded" });
   await expect(page.locator("[data-species]")).toHaveCount(9);
   await expect(
-    page.getByRole("link", { name: /Explore .* in Chapter/ }),
+    page.getByRole("link", { name: /Explore chapter 0[1-6] · .+/ }),
   ).toHaveCount(9);
 
   await page.goto("/#river-of-armor", { waitUntil: "domcontentloaded" });
@@ -132,7 +132,7 @@ test("actual document scroll drives six-chapter progress and the river hands off
   for (const [slug, title] of chapters) {
     await seek(page, slug);
     await expect(
-      sidebar.getByRole("link", { name: `Go to ${title}` }),
+      sidebar.getByRole("link", { name: new RegExp(`^0[1-6] · ${title}$`) }),
     ).toHaveAttribute("aria-current", "location");
     await expect
       .poll(() =>

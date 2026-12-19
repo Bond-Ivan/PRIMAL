@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { sceneArt } from "../scenes/mobileArt";
 import { speciesBySlug } from "../archive/species";
 import { exhibitArt } from "../archive/exhibits";
 import { useScrollPause } from "./ScrollRuntime";
@@ -18,7 +19,7 @@ type Phase = "idle" | "outgoing" | "covered" | "incoming";
 type RouteKind = "expedition" | "archive" | "species" | "about" | "other";
 
 const chapterImages: Record<string, string> = {
-  "dawn-of-titans": "/assets-optimized/scene-01/s01-dawn-titans-base.webp",
+  "dawn-of-titans": sceneArt("/assets-optimized/scene-01/s01-terrain-v2.webp"),
   "the-ancient-forest":
     "/assets-optimized/scene-02/s02-forest-entrance-base-960.webp",
   "masters-of-the-sky": "/assets-optimized/scene-03/s03-sky-base.webp",

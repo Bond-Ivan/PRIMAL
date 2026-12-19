@@ -33,7 +33,7 @@ test("chapter links retain the deployed base path across site routes", async ({
 
   await page.goto(new URL("archive", root).toString());
   await page
-    .getByRole("link", { name: /Explore Sauropod in Chapter 01/ })
+    .getByRole("link", { name: /Explore chapter 01 · Sauropod/ })
     .click();
   await expect(page).toHaveURL(new URL("#dawn-of-titans", root).toString());
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

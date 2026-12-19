@@ -31,7 +31,7 @@ export function HotspotOverlay({
         '[data-layer="sauropod-hero"] img',
       );
       const valley = viewport.querySelector<HTMLImageElement>(
-        '[data-layer="terrain-surface"] img, [data-layer="valley-base"] img',
+        '[data-layer="terrain-surface"] img',
       );
       const bounds = viewport.getBoundingClientRect();
       const markers =
@@ -59,11 +59,15 @@ export function HotspotOverlay({
         const note = fieldNotes.find(
           (item) => item.id === marker.dataset.hotspot,
         );
+        const tabletAnchor =
+          bounds.height > bounds.width
+            ? (note?.portraitTabletAnchor ?? note?.tabletAnchor)
+            : note?.tabletAnchor;
         const anchor =
           mobile && note?.mobileAnchor
             ? note.mobileAnchor
-            : tablet && note?.tabletAnchor
-              ? note.tabletAnchor
+            : tablet && tabletAnchor
+              ? tabletAnchor
               : note?.anchor;
         const image = anchor?.image === "hero" ? hero : valley;
         if (!note || !image || !image.naturalWidth) {

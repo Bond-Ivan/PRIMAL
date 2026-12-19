@@ -27,9 +27,12 @@
   pointer-events: none;
 }
 
-.atmosphere {
+.atmosphere[data-near="true"] {
   mask-image: url("/assets-optimized/transitions/atmosphere-mask.png");
   mask-size: 100% 100%;
+}
+
+.atmosphere {
   background:
     radial-gradient(
       ellipse 38% 86% at 13% 48%,
